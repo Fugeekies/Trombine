@@ -10,10 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -23,15 +26,51 @@ import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 
-/** The friends linked to [friend], family first: a touch opens their sheet, the pen changes the link. */
+private const val FACES = 3
+
+/** On the sheet, beside the portrait: the faces of the linked friends, or the way to add a first one. */
 @Composable
-fun LinkSection(friend: Friend, friends: List<Friend>, onOpen: (String) -> Unit, onEdit: (String) -> Unit, onAdd: () -> Unit) {
+fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val linked = friend.linkedFriends(friends)
+    Row(
+        modifier.heightIn(min = 44.dp).clip(CircleShape).background(Color.White).clickable(role = Role.Button, onClick = onClick)
+            .padding(start = if (linked.isEmpty()) 12.dp else 5.dp, end = 14.dp),
+        Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+    ) {
+        if (linked.isEmpty()) GlyphIcon(Glyph.PEOPLE, 20.dp)
+        else Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) {
+            linked.take(FACES).forEach {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White).padding(2.dp).clip(CircleShape).background(it.card.color), Alignment.BottomCenter) {
+                    Avatar(it.look, AvatarCrop.BUST, Modifier.size(29.dp, 30.dp))
+                }
+            }
+        }
+        Text(
+            if (linked.isEmpty()) stringResource(R.string.add_link) else pluralStringResource(R.plurals.links, linked.size, linked.size),
+            fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+        )
+    }
+}
+
+/** Family first. */
+private fun Friend.linkedFriends(friends: List<Friend>): List<Friend> =
+    links.sortedBy { it.kind }.map { it.friendId }.distinct().mapNotNull { id -> friends.find { it.id == id } }
+
+/** The friends linked to [friend]: a touch opens their sheet, the pen changes the link. */
+@Composable
+fun LinksPanel(
+    friend: Friend, friends: List<Friend>, onOpen: (String) -> Unit, onEdit: (String) -> Unit, onAdd: () -> Unit, onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val resources = LocalResources.current
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionTitle(stringResource(R.string.links_title))
-        val linked = friend.links.groupBy { it.friendId }.entries.sortedBy { (_, links) -> links.minOf { it.kind } }
-        linked.forEach { (id, links) ->
-            val other = friends.find { it.id == id } ?: return@forEach
+    BottomPanel(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.links_title), Modifier.weight(1f).semantics { heading() }, style = title(24.sp))
+            RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
+        }
+        friend.linkedFriends(friends).forEach { other ->
+            val id = other.id
+            val links = friend.links.filter { it.friendId == id }
             val name = other.displayName(resources)
             Row(
                 Modifier.fillMaxWidth().height(IntrinsicSize.Min).heightIn(min = 64.dp).clip(RoundedCornerShape(18.dp)).background(other.card.color)

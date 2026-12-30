@@ -77,6 +77,11 @@
 
     <!-- Liens entre amis -->
     <string name="links_title">Liens</string>
+    <plurals name="links">
+        <item quantity="one">%d lien</item>
+        <item quantity="many">%d liens</item>
+        <item quantity="other">%d liens</item>
+    </plurals>
     <string name="add_link">Ajouter un lien</string>
     <string name="edit_link">Modifier le lien avec %s</string>
     <string name="delete_link">Supprimer ce lien</string>

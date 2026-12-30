@@ -137,7 +137,7 @@ class JourneyTest {
     @Test fun `add a family link, seen from both sheets`() {
         start(FRIENDS)
         compose.runOnIdle { model.openFriend("yasmine") }
-        text("Ajouter un lien").performScrollTo().performClick()
+        text("Ajouter un lien").performClick()
         text("Jules").performScrollTo().performClick()
         text("Qui est Jules pour Yasmine ?").assertIsDisplayed()
         text("Enregistrer").assertIsNotEnabled()
@@ -147,8 +147,10 @@ class JourneyTest {
         compose.waitForIdle()
         assertEquals(listOf(Link("jules", LinkKind.PARENT), Link("jules", LinkKind.CLOSE_FRIENDS)), saved("yasmine").links)
         text("Parent, amis très proches").performScrollTo().performClick()
+        text("1 lien").performClick()
         text("Enfant, amis très proches").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { model.back() }
+        text("1 lien").performClick()
         text("Parent, amis très proches").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { model.back() }
         text("Mes amis").assertIsDisplayed()
@@ -157,6 +159,7 @@ class JourneyTest {
     @Test fun `change then delete a link`() {
         start(FRIENDS)
         compose.runOnIdle { model.openFriend("ines") }
+        text("3 liens").performClick()
         button("Modifier le lien avec Malo").performScrollTo().performClick()
         text("Connaissances").performScrollTo().performClick()
         text("Enregistrer").performScrollTo().performClick()

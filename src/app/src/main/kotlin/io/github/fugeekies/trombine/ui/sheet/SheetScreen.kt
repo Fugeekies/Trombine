@@ -48,6 +48,8 @@ fun SheetScreen(
     // Index of the detail being written: a position in the list, NEW or CLOSED.
     var editing by rememberSaveable(friend.id) { mutableIntStateOf(CLOSED) }
     var identity by rememberSaveable(friend.id) { mutableStateOf(false) }
+    // The list of links stays open under the panel that changes one.
+    var listing by rememberSaveable(friend.id) { mutableStateOf(false) }
     var linking by rememberSaveable(friend.id) { mutableStateOf(false) }
     // The friend whose link is being changed, null for a new link.
     var linkedId by rememberSaveable(friend.id) { mutableStateOf<String?>(null) }
@@ -66,8 +68,11 @@ fun SheetScreen(
                 drawRect(Color.White, Offset(0f, size.height * .6f), Size(size.width, size.height * .4f))
             }.verticalScroll(scroll),
         ) {
-            Header(friend, today, onDraw, onBack) { identity = true }
-            Paper(friend, friends, onChange, onOpen, ::editLink) { editing = it }
+            Header(friend, friends, today, onDraw, onBack, { identity = true }) {
+                listing = true
+                if (friend.links.isEmpty()) editLink(null)
+            }
+            Paper(friend, onChange) { editing = it }
         }
         if (identity) {
             BackHandler { identity = false }
@@ -92,6 +97,9 @@ fun SheetScreen(
                 onClose = { linking = false },
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
+        } else if (listing && friend.links.isNotEmpty()) {
+            BackHandler { listing = false }
+            LinksPanel(friend, friends, onOpen, ::editLink, { editLink(null) }, { listing = false }, Modifier.align(Alignment.BottomCenter))
         } else if (editing == CLOSED) {
             PillButton(
                 stringResource(R.string.note_detail), { editing = NEW },
@@ -119,7 +127,9 @@ fun SheetScreen(
 }
 
 @Composable
-private fun Header(friend: Friend, today: LocalDate, onDraw: () -> Unit, onBack: () -> Unit, onIdentity: () -> Unit) {
+private fun Header(
+    friend: Friend, friends: List<Friend>, today: LocalDate, onDraw: () -> Unit, onBack: () -> Unit, onIdentity: () -> Unit, onLinks: () -> Unit,
+) {
     val resources = LocalResources.current
     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 8.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
@@ -141,9 +151,10 @@ private fun Header(friend: Friend, today: LocalDate, onDraw: () -> Unit, onBack:
                 (mainTraits(resources, friend.look) + heightText(resources, friend.look.height)).forEach {
                     Text(it, Modifier.padding(vertical = 2.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
+                if (friends.size > 1) LinksPill(friend, friends, onLinks, Modifier.padding(top = 8.dp))
             }
             // Bigger than its place: the feet are hidden by the paper, as if the friend stood behind it.
-            Box(Modifier.width(180.dp).height(292.dp)) {
+            Box(Modifier.align(Alignment.Bottom).width(180.dp).height(292.dp)) {
                 Avatar(friend.look, AvatarCrop.FULL, Modifier.requiredSize(188.dp, 376.dp).offset(y = (-16).dp), hello(friend.id))
             }
         }
@@ -162,9 +173,7 @@ private fun hello(id: String): Pose {
 }
 
 @Composable
-private fun Paper(
-    friend: Friend, friends: List<Friend>, onChange: ((Friend) -> Friend) -> Unit, onOpen: (String) -> Unit, onLink: (String?) -> Unit, onEdit: (Int) -> Unit,
-) {
+private fun Paper(friend: Friend, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit) {
     Box {
         Column(
             Modifier.fillMaxWidth().heightIn(min = 400.dp).clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Color.White)
@@ -173,11 +182,7 @@ private fun Paper(
         ) {
             if (friend.details.isEmpty()) Text(stringResource(R.string.empty_sheet), color = Palette.Muted)
             val byKind = friend.details.withIndex().groupBy { it.value.kind }
-            DetailKind.entries.forEach { kind ->
-                byKind[kind]?.let { Section(kind, it, onChange, onEdit) }
-                // Nothing comes before the allergies.
-                if (kind == DetailKind.ALLERGY && friends.size > 1) LinkSection(friend, friends, onOpen, onLink) { onLink(null) }
-            }
+            DetailKind.entries.forEach { kind -> byKind[kind]?.let { Section(kind, it, onChange, onEdit) } }
         }
         PaperClip(Palette.Coral, 30.dp, Modifier.align(Alignment.TopEnd).offset((-30).dp, (-24).dp))
     }
