@@ -1,0 +1,157 @@
+# Release of Trombine, started by hand from the Actions tab (docs/development.md, "Releases"): the next version is
+# computed from the latest vX.Y.Z tag, the signed APK is built, then the tag and the GitHub release are created.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Type de version à publier (incrémente le dernier tag vX.Y.Z)"
+        required: true
+        type: choice
+        default: Mineur
+        options:
+          - Majeur
+          - Mineur
+          - Patch
+      publish:
+        description: "Publier la release (décoché : APK en artefact seulement, pour essayer)"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Two releases started in a row would compute the same next version from the same latest tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      previous_tag: ${{ steps.version.outputs.previous-tag }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 # Tags are needed to find the latest version
+
+      - name: Branche publiée
+        env:
+          PUBLISH: ${{ inputs.publish }}
+          REF: ${{ github.ref }}
+        run: |
+          if [[ "$PUBLISH" == "true" && "$REF" != "refs/heads/main" ]]; then
+            echo "::error::Une release se publie depuis main seulement (branche choisie : $REF)."
+            exit 1
+          fi
+
+      - name: Version suivante
+        id: version
+        uses: Fugeekies/CI-Tools/actions/next-version@v2
+        with:
+          bump: ${{ inputs.bump }}
+
+  android:
+    name: APK signée
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6.5.0
+
+      - name: Plateforme Android 37.1
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
+
+      # A release never ships with a red test.
+      - name: Tests et lint
+        run: ./gradlew check --console=plain
+
+      # The stable key lives in the repository secrets only, never in the code.
+      - name: Clé de signature
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "::error::Secret ANDROID_KEYSTORE_BASE64 absent : l'APK ne peut pas être signée (docs/development.md, « Releases »)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+
+      - name: APK signée
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          ./gradlew :app:assembleRelease "-Ptrombine.version=$VERSION" --console=plain
+          mkdir -p output
+          cp src/app/build/outputs/apk/release/app-release.apk "output/Trombine-$VERSION.apk"
+
+      # Another key would keep every phone from updating: the certificate must be the one of the first release.
+      - name: Vérification de la signature
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          CERTIFICATE: "7c3611d9aa336faa27a216af8882384e8e282006a4eeab39e1bd64f5c4ceca06"
+        run: |
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$apksigner" verify --print-certs "output/Trombine-$VERSION.apk" | tee certificate.txt
+          if ! grep -q "certificate SHA-256 digest: $CERTIFICATE" certificate.txt; then
+            echo "::error::L'APK n'est pas signée avec la clé de Trombine."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Trombine-apk
+          path: output/Trombine-*.apk
+          if-no-files-found: error
+
+  release:
+    name: Publication
+    needs: [version, android]
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Creates the tag and the release
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: Trombine-apk
+          path: output
+
+      # Pinned to a commit: this action writes to the repository.
+      - name: Notes de version, tag et release
+        uses: Fugeekies/CI-Tools/actions/publish-release@f9f0ff63356821909d0b2c8d7160627af66169aa953585f6a40ced7402a855c2 # v2.1.0
+        with:
+          tag: v${{ needs.version.outputs.version }}
+          previous-tag: ${{ needs.version.outputs.previous_tag }}
+          title: Trombine v${{ needs.version.outputs.version }}
+          files: output/*
+          introduction: |
+            ## Installation
+
+            Pour Android 8.0 et plus. Télécharge `Trombine-${{ needs.version.outputs.version }}.apk` depuis le téléphone et ouvre-le (autorise l'installation d'applications inconnues si Android le demande).
+
+            Une nouvelle version s'installe par-dessus l'ancienne et garde tes fiches.

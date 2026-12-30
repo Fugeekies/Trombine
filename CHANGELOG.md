@@ -9,6 +9,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 - Animaux : chien, chat, lapin, hamster et cochon d'Inde à dessiner, avec leur fiche (goûts, santé, cadeaux, notes, vétérinaire), leur race et la personne avec qui ils vivent. Filtre Tous, Amis ou Animaux au-dessus de la liste.
 - Interface en anglais, allemand, italien et espagnol, en plus du français. Trombine suit la langue du téléphone, en anglais pour les autres langues, ou celle choisie dans Réglages › Langue.
 - Guide d'utilisation dans les cinq langues (`docs/guide/`).
+- Workflow « Release », lancé à la main : tests, APK signée avec une clé stable et publication dans les Releases de GitHub.
 - Site de présentation et page de confidentialité dans les cinq langues (`site/`).
 - Fiche rangée en six onglets à trombones de couleur (Goûts, Allergies, Tailles, Cadeaux, Notes, Contact), ou en pochettes avec aperçu, au choix dans Réglages.
 - Téléphone et adresse d'un ami, avec « Appeler » et « Itinéraire ».

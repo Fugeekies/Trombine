@@ -27,6 +27,24 @@ Un champ de texte dans une fenêtre `AlertDialog` bloque ces tests : utiliser `B
 
 La CI vérifie le guide. En local, depuis ce dépôt : `perl ../CI-Tools/actions/guide-check/check_guide.pl . docs/guide`.
 
+## Releases
+
+### Publier une version
+
+1. Dans une PR, passer la section `## [Unreleased]` du `CHANGELOG.md` sous le numéro de la version. Pour la première, mettre aussi à jour la page « Installation » du guide, le site et `README.md`, qui disent que l'application n'est pas publiée.
+2. Sur GitHub : **Actions › Release › Run workflow**, branche `main`, type **Majeur**, **Mineur** ou **Patch**. Sans tag, la première version est `v0.1.0` en Mineur.
+3. Le workflow lance les tests, compile l'APK signée, vérifie sa signature, puis crée le tag et la release avec l'APK et les notes tirées des PR fusionnées.
+
+Pour essayer sans rien publier : décocher **Publier**. L'APK reste dans les artefacts du run, et une autre branche que `main` est permise.
+
+### Clé de signature
+
+Android n'installe une mise à jour que si elle a la même clé que la version installée. Celle de Trombine est dans les secrets du dépôt (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`), jamais dans le code. GitHub ne permet pas de relire un secret : garder aussi le fichier et son mot de passe hors du PC.
+
+`release.yml` contient l'empreinte publique de la clé et refuse une APK signée autrement.
+
+Une compilation locale est signée avec la clé de débogage du PC. Pour passer un téléphone de cette version à une release : enregistrer une sauvegarde dans Réglages, désinstaller, installer la release, reprendre la sauvegarde.
+
 ## Après chaque clone
 
 `git config core.hooksPath .githooks` active les hooks Git communs.
