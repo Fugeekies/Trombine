@@ -32,8 +32,8 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 - [ ] **Nom :** vérifier « Trombine » dans les stores et à l'INPI.
 
 ### Jalon 3 — Publication
-- [ ] **Clé de signature :** une clé stable, dans les secrets du dépôt.
-- [ ] **Release :** workflow « Release » lancé à la main, APK signée dans les Releases de GitHub.
+- [x] **Clé de signature :** une clé stable, dans les secrets du dépôt.
+- [x] **Release :** workflow « Release » lancé à la main, APK signée dans les Releases de GitHub.
 - [ ] **Première version publiée**, avec l'accord de l'utilisateur.
 - [ ] **Play Store.**
 
