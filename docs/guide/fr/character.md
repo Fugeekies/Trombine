@@ -2,7 +2,7 @@
 
 # Dessiner un ami
 
-Sur **Amis**, touche **+**. Écris son prénom en haut, puis passe d'un onglet à l'autre :
+Sur **Amis**, touche **+**, puis **Un ami**. Écris son prénom en haut, puis passe d'un onglet à l'autre :
 
 | Onglet | Ce que tu choisis |
 |---|---|

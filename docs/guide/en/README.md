@@ -13,6 +13,7 @@ Trombine helps you remember your friends: you draw them, then note their allergi
 ## Next steps
 
 - [Link your friends together](links.md)
+- [Add the pets](pets.md)
 - [Search and plan gifts](search.md)
 - [Settings, reminders and backup](settings.md)
 - [Frequently asked questions](faq.md)

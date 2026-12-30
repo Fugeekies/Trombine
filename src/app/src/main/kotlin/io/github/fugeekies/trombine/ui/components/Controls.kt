@@ -84,6 +84,7 @@ fun PlainField(
     keyboard: KeyboardOptions = KeyboardOptions.Default,
     actions: KeyboardActions = KeyboardActions.Default,
     singleLine: Boolean = true,
+    padding: Dp = 18.dp,
 ) {
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
@@ -95,7 +96,7 @@ fun PlainField(
             Row(
                 Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(25.dp)).background(background)
                     .border(3.dp, if (focused) Palette.Blue else Color.Transparent, RoundedCornerShape(25.dp))
-                    .padding(horizontal = 18.dp, vertical = 10.dp),
+                    .padding(horizontal = padding, vertical = 10.dp),
                 Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
             ) {
                 glyph?.let { GlyphIcon(it, 20.dp) }

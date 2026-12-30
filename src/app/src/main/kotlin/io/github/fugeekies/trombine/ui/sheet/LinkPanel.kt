@@ -40,17 +40,24 @@ private const val MANY_FRIENDS = 8
 @Composable
 fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave: (String, List<LinkKind>) -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val resources = LocalResources.current
-    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedBy { normalize(it.displayName(resources)) } }
+    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id && !(friend.isPet && it.isPet) }.sortedBy { normalize(it.displayName(resources)) } }
     var otherId by rememberSaveable { mutableStateOf(initialId) }
     var family by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.FAMILY)) }
     var relation by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.RELATION)) }
     var filter by rememberSaveable { mutableStateOf("") }
     val other = others.find { it.id == otherId }
+    // Between an animal and a person, there is a single possible link.
+    val home = (if (friend.isPet) LinkKind.HUMAN else LinkKind.PET).takeIf { other != null && it.fits(friend, other) }
 
     BottomPanel(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val question = if (other == null) stringResource(R.string.link_choose)
-            else stringResource(R.string.link_question, other.displayName(resources), friend.displayName(resources))
+            val name = friend.displayName(resources)
+            val question = when {
+                other == null -> if (friend.isPet) stringResource(R.string.link_home_choose, name) else stringResource(R.string.link_choose)
+                home == LinkKind.HUMAN -> stringResource(R.string.link_home, name, other.displayName(resources))
+                home == LinkKind.PET -> stringResource(R.string.link_home, other.displayName(resources), name)
+                else -> stringResource(R.string.link_question, other.displayName(resources), name)
+            }
             Text(question, Modifier.weight(1f).semantics { heading() }, style = title(20.sp))
             if (initialId != null) RoundButton(Glyph.BIN, stringResource(R.string.delete_link), { onSave(initialId, emptyList()) })
             RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
@@ -72,11 +79,14 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
             }
         }
         if (other != null) {
-            Kinds(LinkGroup.FAMILY, family) { family = it }
-            Kinds(LinkGroup.RELATION, relation) { relation = it }
+            if (home == null) {
+                Kinds(LinkGroup.FAMILY, family) { family = it }
+                Kinds(LinkGroup.RELATION, relation) { relation = it }
+            }
+            val kinds = home?.let(::listOf) ?: listOfNotNull(family, relation)
             PillButton(
-                stringResource(R.string.ok), { onSave(other.id, listOfNotNull(family, relation)) },
-                Modifier.align(Alignment.End), enabled = family != null || relation != null,
+                stringResource(R.string.ok), { onSave(other.id, kinds) },
+                Modifier.align(Alignment.End), enabled = kinds.isNotEmpty(),
             )
         }
     }
@@ -92,7 +102,7 @@ private fun FriendTile(friend: Friend, selected: Boolean, onSelect: () -> Unit) 
             .selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(top = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Avatar(friend.look, AvatarCrop.BUST, Modifier.size(70.dp, 72.dp))
+        Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(70.dp, 72.dp))
         Text(
             friend.displayName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
             fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,

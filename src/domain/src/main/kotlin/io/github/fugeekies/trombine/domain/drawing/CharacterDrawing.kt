@@ -11,10 +11,7 @@ import io.github.fugeekies.trombine.domain.Mark
 import io.github.fugeekies.trombine.domain.Mouth
 import io.github.fugeekies.trombine.domain.SkinTone
 import io.github.fugeekies.trombine.domain.Top
-import kotlin.math.roundToInt
 
-private const val INK = 0x221a3d
-private const val WHITE = 0xffffff
 private const val CENTER = 100f
 
 /** Port of docs/design/mockups/avatar.js: same shapes, same numbers. */
@@ -67,7 +64,7 @@ private class CharacterDrawing(private val look: Look, private val pose: Pose) {
             addAll(onHead(hairBehindFace()))
             addAll(onHead(head()))
         }
-        return Drawing(shapes, headY)
+        return Drawing(shapes, Drawing.Frame(0f, 0f, 200f, 400f), Drawing.Frame(32f, headY - 87f, 136f, 145f))
     }
 
     private fun onHead(shapes: List<Shape>) = shapes.map { it.copy(dx = CENTER, dy = headY) }
@@ -294,28 +291,4 @@ private class CharacterDrawing(private val look: Look, private val pose: Pose) {
         const val PARTED_HAIR = "M-42 8C-49-38-28-58 0-58S49-38 42 8C39-12 26-26 4-36-6-24-34-18-42 8Z"
         val FRECKLES = listOf(-26f to 10f, -20f to 13f, -23f to 17f, 20f to 13f, 26f to 10f, 23f to 17f, -15f to 10f, 15f to 10f)
     }
-}
-
-/** Two decimals at most: never an exponent, which path parsers read differently. */
-private fun n(value: Float): String = ((value * 100).roundToInt() / 100f).toString().removeSuffix(".0")
-
-private fun line(path: String, color: Int, width: Float) = Shape(path, stroke = color, strokeWidth = width)
-
-private fun circle(x: Float, y: Float, r: Float) = ellipse(x, y, r, r)
-
-private fun ellipse(x: Float, y: Float, rx: Float, ry: Float) =
-    "M${n(x - rx)} ${n(y)}A${n(rx)} ${n(ry)} 0 1 1 ${n(x + rx)} ${n(y)}A${n(rx)} ${n(ry)} 0 1 1 ${n(x - rx)} ${n(y)}Z"
-
-private fun rect(x: Float, y: Float, w: Float, h: Float) = "M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}Z"
-
-private fun roundRect(x: Float, y: Float, w: Float, h: Float, r: Float) =
-    "M${n(x + r)} ${n(y)}h${n(w - 2 * r)}a${n(r)} ${n(r)} 0 0 1 ${n(r)} ${n(r)}v${n(h - 2 * r)}a${n(r)} ${n(r)} 0 0 1 ${n(-r)} ${n(r)}" +
-        "h${n(2 * r - w)}a${n(r)} ${n(r)} 0 0 1 ${n(-r)} ${n(-r)}v${n(2 * r - h)}a${n(r)} ${n(r)} 0 0 1 ${n(r)} ${n(-r)}Z"
-
-private fun dark(color: Int, amount: Float) = mix(color, 0x2b1450, amount)
-
-private fun mix(from: Int, to: Int, amount: Float): Int = listOf(16, 8, 0).fold(0) { color, shift ->
-    val a = from shr shift and 0xff
-    val b = to shr shift and 0xff
-    color or ((a * (1 - amount) + b * amount).roundToInt() shl shift)
 }

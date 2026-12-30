@@ -13,10 +13,10 @@ Français, anglais, allemand, italien et espagnol, comme TimeFlies.
 
 ### Jalon 7 — Les animaux
 Dessiner les animaux et noter ce qu'il faut retenir sur eux. Choix du 30/12/2026 : chaque animal a sa propre fiche, dans la liste avec les amis, reliée à son humain.
-- [ ] **Maquette :** chien, chat, lapin, hamster et cochon d'Inde, éditeur, fiche et liste, à valider.
-- [ ] **Éditeur :** animal, oreilles, pelage, couleurs, yeux, accessoire et corpulence.
-- [ ] **Fiche et liste :** notes en onglets, lien avec son humain, recherche, sauvegarde.
-- [ ] **Traductions, guide et site**, dans les cinq langues.
+- [x] **Maquette :** chien, chat, lapin, hamster et cochon d'Inde, éditeur, fiche et liste, validée le 30/12/2026.
+- [x] **Éditeur :** animal, oreilles, pelage, couleurs, yeux, accessoire et corpulence.
+- [x] **Fiche et liste :** notes en onglets, lien avec son humain, recherche, sauvegarde.
+- [x] **Traductions, guide et site**, dans les cinq langues.
 - [ ] **Essai sur un téléphone.**
 
 ### Jalon 1 — Première version Android

@@ -17,7 +17,6 @@
 
     <!-- Friends -->
     <string name="friends_title">My friends</string>
-    <string name="add_friend">New friend</string>
     <string name="search_label">Search all profiles</string>
     <string name="search_hint">Peanuts, cycling, green eyes…</string>
     <string name="search_nobody">Nobody yet. Try “peanuts”, “cycling” or “green eyes”.</string>
@@ -276,4 +275,77 @@
     <string name="reminder_gifts">Ideas: %s</string>
     <string name="reminder_no_gift">No gift idea noted yet.</string>
     <string name="reminder_private">A birthday is coming up</string>
+
+    <!-- Animals -->
+    <string name="filter_all">All</string>
+    <string name="filter_pets">Pets</string>
+    <string name="add">Add</string>
+    <string name="add_who">Who are you adding?</string>
+    <string name="add_person">A friend</string>
+    <string name="add_pet">A pet</string>
+    <string name="unnamed_pet">New pet</string>
+    <string name="pet_name">Name</string>
+    <string name="breed">Breed</string>
+    <string name="kind_likes">Loves</string>
+    <string name="kind_game">Games</string>
+    <string name="kind_care">Care</string>
+    <string name="kind_vet">Vet</string>
+    <string name="category_health">Health</string>
+    <string name="link_human">Lives with</string>
+    <string name="link_pet">Pet</string>
+    <string name="lives_with">Lives with %s</string>
+    <string name="add_human">Lives with…</string>
+    <string name="link_home_choose">Who does %s live with?</string>
+    <string name="link_home">%1$s lives with %2$s</string>
+    <string name="pet_tab_species">Animal</string>
+    <string name="pet_tab_ears">Ears</string>
+    <string name="pet_tab_coat">Coat</string>
+    <string name="pet_tab_size">Size</string>
+    <string name="pet_accessory">Accessory</string>
+    <string name="coat_pattern">Pattern</string>
+    <string name="fur_length">Length</string>
+    <string name="second_color">Second colour</string>
+    <string name="pet_small">Small</string>
+    <string name="pet_big">Big</string>
+    <string name="pet_round">Round</string>
+    <string name="species_dog">dog</string>
+    <string name="species_cat">cat</string>
+    <string name="species_rabbit">rabbit</string>
+    <string name="species_hamster">hamster</string>
+    <string name="species_guinea_pig">guinea pig</string>
+    <string name="ears_floppy">floppy</string>
+    <string name="ears_upright">upright</string>
+    <string name="ears_folded">folded</string>
+    <string name="ears_pointed">pointed</string>
+    <string name="ears_tufted">tufted</string>
+    <string name="ears_one_folded">one folded</string>
+    <string name="ears_round">round</string>
+    <string name="ears_petal">petal</string>
+    <string name="coat_plain">plain</string>
+    <string name="coat_bib">light belly</string>
+    <string name="coat_blaze">blaze</string>
+    <string name="coat_patches">patches</string>
+    <string name="coat_stripes">stripes</string>
+    <string name="fur_short">short</string>
+    <string name="fur_long">long</string>
+    <string name="fur_black">black</string>
+    <string name="fur_chocolate">chocolate</string>
+    <string name="fur_brown">brown</string>
+    <string name="fur_ginger">ginger</string>
+    <string name="fur_golden">golden</string>
+    <string name="fur_cream">cream</string>
+    <string name="fur_grey">grey</string>
+    <string name="fur_white">white</string>
+    <string name="eyes_amber">amber</string>
+    <string name="eyes_black">black</string>
+    <string name="pet_mouth_happy">happy</string>
+    <string name="pet_mouth_tongue">tongue</string>
+    <string name="wear_collar">collar</string>
+    <string name="wear_bandana">bandana</string>
+    <string name="wear_bow">bow</string>
+    <string name="look_fur">%s coat</string>
+    <plurals name="lives_with_count">
+        <item quantity="one">Lives with %d person</item>
+        <item quantity="other">Lives with %d people</item>
+    </plurals>
 </resources>

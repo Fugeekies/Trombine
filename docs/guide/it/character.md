@@ -2,7 +2,7 @@
 
 # Disegnare un amico
 
-In **Amici**, tocca **+**. Scrivi il nome in alto, poi passa da una scheda all'altra:
+In **Amici**, tocca **+**, poi **Un amico**. Scrivi il nome in alto, poi passa da una scheda all'altra:
 
 | Scheda | Cosa scegli |
 |---|---|

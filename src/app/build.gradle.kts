@@ -1,3 +1,5 @@
+import java.time.Duration
+
 // Android app: screens, birthday reminders, lock and composition root.
 plugins {
     alias(libs.plugins.android.application)
@@ -49,6 +51,8 @@ android {
         unitTests.all {
             it.maxHeapSize = "2g"
             it.maxParallelForks = 2
+            // A failed search in a screen test can print for ever: better a clear failure.
+            it.timeout = Duration.ofMinutes(8)
             // Where the screen tests write their pictures, to compare them with the mock-ups.
             it.systemProperty("trombine.screens", layout.buildDirectory.dir("screens").get().asFile.path)
         }

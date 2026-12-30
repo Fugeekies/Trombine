@@ -12,7 +12,7 @@ class FriendsFileTest {
     private val friends = List(30) {
         Friend(
             "f$it", "Zoé \"$it\"", "n", Birthday(1 + it % 28, 1 + it % 12, if (it % 2 == 0) null else 1990), CardColor.entries[it % 6],
-            Look.random(Random(it)), DetailKind.entries.map { k -> Detail(k, "ligne\n$k", 0x1f6b4a.takeIf { _ -> k == DetailKind.COLOR }, it % 3 == 0) },
+            Look.random(Random(it)), DetailKind.entries.filter { it.forPeople }.map { k -> Detail(k, "ligne\n$k", 0x1f6b4a.takeIf { _ -> k == DetailKind.COLOR }, it % 3 == 0) },
         )
     }.link("f1", "f2", listOf(LinkKind.PARENT, LinkKind.CLOSE_FRIENDS)).link("f7", "f1", listOf(LinkKind.COUPLE))
 
@@ -33,7 +33,7 @@ class FriendsFileTest {
     }
 
     @Test fun `other files are refused`() {
-        for (text in listOf("", "[]", "{}", "null", "{\"app\":\"other\",\"version\":1,\"friends\":[]}", "{\"app\":\"trombine\",\"version\":2,\"friends\":[]}")) {
+        for (text in listOf("", "[]", "{}", "null", "{\"app\":\"other\",\"version\":1,\"friends\":[]}", "{\"app\":\"trombine\",\"version\":3,\"friends\":[]}")) {
             assertFailsWith<UnreadableBackupException>(text) { FriendsJson.read(text) }
         }
     }
@@ -49,5 +49,19 @@ class FriendsFileTest {
     @Test fun `a link of a later version is left out`() {
         val linked = listOf(Friend("a"), Friend("b")).link("a", "b", listOf(LinkKind.COUSIN))
         assertEquals(listOf(Friend("a"), Friend("b")), FriendsJson.read(FriendsJson.write(linked).replace("cousin", "later")))
+    }
+
+    @Test fun `animals are read back, with their look and the person they live with`() {
+        val pets = List(20) { Friend("p$it", "Biscotte", breed = "Beagle", pet = PetLook.random(Random(it)), details = listOf(Detail(DetailKind.CARE, "Vaccin"), Detail(DetailKind.VET, "02"))) }
+        val all = (friends + pets).link("p3", "f1", listOf(LinkKind.HUMAN))
+        assertEquals(all, FriendsJson.read(FriendsJson.write(all)))
+        assertTrue("\"version\": 2" in FriendsJson.write(all) && "\"version\": 1" in FriendsJson.write(friends))
+    }
+
+    @Test fun `what an animal cannot have falls back`() {
+        val text = FriendsJson.write(listOf(Friend("p", pet = PetLook(Species.CAT, PetEars.TUFTED), details = listOf(Detail(DetailKind.CARE, "Vaccin")))))
+        val read = FriendsJson.read(text.replace("\"cat\"", "\"hamster\"").replace("\"care\"", "\"size\"")).single()
+        assertEquals(PetLook(Species.HAMSTER), read.pet)
+        assertEquals(listOf(Detail(DetailKind.NOTE, "Vaccin")), read.details)
     }
 }

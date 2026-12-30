@@ -10,6 +10,8 @@ import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.domain.FriendRepository
 import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.domain.Look
+import io.github.fugeekies.trombine.domain.PetLook
+import io.github.fugeekies.trombine.domain.Portrait
 import io.github.fugeekies.trombine.domain.link
 import io.github.fugeekies.trombine.domain.nextCardColor
 import io.github.fugeekies.trombine.domain.without
@@ -21,6 +23,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 enum class Tab { FRIENDS, GIFTS, SETTINGS }
+
+/** What the list of friends shows. */
+enum class ListFilter { ALL, PEOPLE, PETS }
 
 /** What is on screen and the friends behind it. Every change is saved at once, one after the other. */
 class TrombineViewModel(
@@ -37,6 +42,7 @@ class TrombineViewModel(
 
     var tab by mutableStateOf(Tab.FRIENDS)
     var query by mutableStateOf("")
+    var filter by mutableStateOf(ListFilter.ALL)
     var openId by mutableStateOf<String?>(null)
         private set
     var drawing by mutableStateOf(false)
@@ -46,7 +52,7 @@ class TrombineViewModel(
     /** The sheets passed through to reach the open one. */
     private var trail = emptyList<String>()
 
-    private val undoStack = mutableStateListOf<Look>()
+    private val undoStack = mutableStateListOf<Portrait>()
     val canUndo: Boolean get() = undoStack.isNotEmpty()
 
     /** A friend just created with "+", as it was at first: leaving it untouched removes it. */
@@ -86,12 +92,13 @@ class TrombineViewModel(
         drawing = true
     }
 
-    fun create() {
+    fun create(pet: Boolean = false) {
         val list = friends ?: return
-        val friend = Friend(UUID.randomUUID().toString(), card = nextCardColor(list))
+        val friend = Friend(UUID.randomUUID().toString(), card = nextCardColor(list), pet = if (pet) PetLook() else null)
         created = friend
         damaged = false
         replaceAll(listOf(friend) + list)
+        filter = ListFilter.ALL
         trail = emptyList()
         openId = friend.id
         draw()
@@ -135,19 +142,22 @@ class TrombineViewModel(
         if (next != list) replaceAll(next)
     }
 
-    fun setLook(look: Look) {
+    fun setLook(look: Portrait) {
         val friend = open ?: return
-        if (friend.look == look) return
+        if (friend.portrait == look) return
         if (undoStack.size == MAX_UNDO) undoStack.removeAt(0)
-        undoStack.add(friend.look)
-        update(friend.id) { it.copy(look = look) }
+        undoStack.add(friend.portrait)
+        update(friend.id) { it.with(look) }
     }
 
-    fun randomLook() = setLook(Look.random(Random.Default))
+    fun randomLook() {
+        val friend = open ?: return
+        setLook(if (friend.isPet) PetLook.random(Random.Default) else Look.random(Random.Default))
+    }
 
     fun undo() {
         val look = undoStack.removeLastOrNullSafe() ?: return
-        openId?.let { id -> update(id) { it.copy(look = look) } }
+        openId?.let { id -> update(id) { it.with(look) } }
     }
 
     fun delete(id: String) {
@@ -172,7 +182,7 @@ class TrombineViewModel(
     }
 
     /** List.removeLast() of Java 21 does not exist on the older phones. */
-    private fun MutableList<Look>.removeLastOrNullSafe(): Look? = if (isEmpty()) null else removeAt(size - 1)
+    private fun MutableList<Portrait>.removeLastOrNullSafe(): Portrait? = if (isEmpty()) null else removeAt(size - 1)
 
     private companion object {
         const val MAX_UNDO = 40

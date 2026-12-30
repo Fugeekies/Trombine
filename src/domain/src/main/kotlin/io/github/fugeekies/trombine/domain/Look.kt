@@ -75,6 +75,9 @@ enum class Top(override val id: String) : Option {
 
 enum class Bottom(override val id: String) : Option { JEANS("jeans"), BLACK("black"), SHORTS("shorts") }
 
+/** What an editor draws: a person ([Look]) or an animal ([PetLook]). */
+sealed interface Portrait
+
 /** Everything the character editor lets you choose. */
 data class Look(
     val skin: SkinTone = SkinTone.LIGHT,
@@ -95,7 +98,7 @@ data class Look(
     val height: Int = 172,
     /** From 0 (slim) to 100 (broad). */
     val build: Int = 35,
-) {
+) : Portrait {
     companion object {
         val HEIGHTS = 145..200
         val BUILDS = 0..100

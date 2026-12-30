@@ -15,7 +15,6 @@
 
     <!-- Friends -->
     <string name="friends_title">Meine Freunde</string>
-    <string name="add_friend">Neuer Freund</string>
     <string name="search_label">Alle Profile durchsuchen</string>
     <string name="search_hint">Erdnüsse, Rad, grüne Augen…</string>
     <string name="search_nobody">Noch niemand. Versuch es mit „Erdnüsse“, „Rad“ oder „grüne Augen“.</string>
@@ -274,4 +273,77 @@
     <string name="reminder_gifts">Ideen: %s</string>
     <string name="reminder_no_gift">Noch keine Geschenkidee notiert.</string>
     <string name="reminder_private">Bald ist ein Geburtstag</string>
+
+    <!-- Animals -->
+    <string name="filter_all">Alle</string>
+    <string name="filter_pets">Tiere</string>
+    <string name="add">Hinzufügen</string>
+    <string name="add_who">Wen möchtest du hinzufügen?</string>
+    <string name="add_person">Einen Freund</string>
+    <string name="add_pet">Ein Tier</string>
+    <string name="unnamed_pet">Neues Tier</string>
+    <string name="pet_name">Name</string>
+    <string name="breed">Rasse</string>
+    <string name="kind_likes">Liebt</string>
+    <string name="kind_game">Spiele</string>
+    <string name="kind_care">Pflege</string>
+    <string name="kind_vet">Tierarztpraxis</string>
+    <string name="category_health">Gesundheit</string>
+    <string name="link_human">Lebt bei</string>
+    <string name="link_pet">Tier</string>
+    <string name="lives_with">Lebt bei %s</string>
+    <string name="add_human">Lebt bei…</string>
+    <string name="link_home_choose">Bei wem lebt %s?</string>
+    <string name="link_home">%1$s lebt bei %2$s</string>
+    <string name="pet_tab_species">Tier</string>
+    <string name="pet_tab_ears">Ohren</string>
+    <string name="pet_tab_coat">Fell</string>
+    <string name="pet_tab_size">Größe</string>
+    <string name="pet_accessory">Accessoire</string>
+    <string name="coat_pattern">Muster</string>
+    <string name="fur_length">Länge</string>
+    <string name="second_color">Zweite Farbe</string>
+    <string name="pet_small">Klein</string>
+    <string name="pet_big">Groß</string>
+    <string name="pet_round">Rund</string>
+    <string name="species_dog">Hund</string>
+    <string name="species_cat">Katze</string>
+    <string name="species_rabbit">Kaninchen</string>
+    <string name="species_hamster">Hamster</string>
+    <string name="species_guinea_pig">Meerschwein</string>
+    <string name="ears_floppy">hängend</string>
+    <string name="ears_upright">stehend</string>
+    <string name="ears_folded">geknickt</string>
+    <string name="ears_pointed">spitz</string>
+    <string name="ears_tufted">buschig</string>
+    <string name="ears_one_folded">eins geknickt</string>
+    <string name="ears_round">rund</string>
+    <string name="ears_petal">abstehend</string>
+    <string name="coat_plain">einfarbig</string>
+    <string name="coat_bib">heller Bauch</string>
+    <string name="coat_blaze">Blesse</string>
+    <string name="coat_patches">Flecken</string>
+    <string name="coat_stripes">Streifen</string>
+    <string name="fur_short">kurz</string>
+    <string name="fur_long">lang</string>
+    <string name="fur_black">schwarz</string>
+    <string name="fur_chocolate">schokobraun</string>
+    <string name="fur_brown">braun</string>
+    <string name="fur_ginger">rot</string>
+    <string name="fur_golden">golden</string>
+    <string name="fur_cream">creme</string>
+    <string name="fur_grey">grau</string>
+    <string name="fur_white">weiß</string>
+    <string name="eyes_amber">bernsteinfarbene</string>
+    <string name="eyes_black">schwarze</string>
+    <string name="pet_mouth_happy">fröhlich</string>
+    <string name="pet_mouth_tongue">Zunge</string>
+    <string name="wear_collar">Halsband</string>
+    <string name="wear_bandana">Halstuch</string>
+    <string name="wear_bow">Schleife</string>
+    <string name="look_fur">Fell %s</string>
+    <plurals name="lives_with_count">
+        <item quantity="one">Lebt bei %d Person</item>
+        <item quantity="other">Lebt bei %d Personen</item>
+    </plurals>
 </resources>

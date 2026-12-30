@@ -33,3 +33,20 @@ class MemoryRepository(var saved: List<Friend>, private val damaged: Boolean = f
         saved = friends
     }
 }
+
+/** The animals of docs/design/mockups/animaux.html, each with the friend it lives with. */
+val PETS = listOf(
+    Friend("biscotte", "Biscotte", birthday = Birthday(6, 2, 2021), card = CardColor.SKY, breed = "Beagle",
+        pet = PetLook(Species.DOG, coat = Coat.BLAZE, wear = PetWear.BANDANA, mouth = PetMouth.TONGUE),
+        details = d(LIKES_EATING, "Carottes", "Fromage") + d(DISLIKES, "L’orage") + d(GAME, "Balle qui couine") + d(ALLERGY, "Poulet") + d(CARE, "Vaccin en mars", "Antipuces chaque mois") +
+            d(GIFT, "Tapis de fouille") + d(NOTE, "Se promène à 18 h", "Tire un peu en laisse") + d(VET, "02 61 91 27 40")),
+    Friend("pixel", "Pixel", birthday = Birthday(19, 5, 2019), card = CardColor.PINK, breed = "Européen",
+        pet = PetLook(Species.CAT, coat = Coat.STRIPES, furColor = FurColor.GINGER, eyes = PetEyeColor.GREEN, wear = PetWear.COLLAR, wearColor = ClothColor.BLUE), details = d(GIFT, "Arbre à chat")),
+    Friend("caramel", "Caramel", birthday = Birthday(2, 4, 2023), card = CardColor.YELLOW, breed = "Bélier",
+        pet = PetLook(Species.RABBIT, PetEars.FLOPPY, Coat.BIB, furColor = FurColor.GOLDEN, wear = PetWear.BOW, wearColor = ClothColor.PURPLE)),
+    Friend("noisette", "Noisette", card = CardColor.MINT, pet = PetLook(Species.HAMSTER, coat = Coat.BIB, furColor = FurColor.GOLDEN, eyes = PetEyeColor.BLACK)),
+    Friend("popcorn", "Popcorn", card = CardColor.LILAC, pet = PetLook(Species.GUINEA_PIG, coat = Coat.PATCHES, fur = FurLength.LONG, furColor = FurColor.WHITE, secondColor = FurColor.BROWN, eyes = PetEyeColor.BLACK)),
+)
+
+val EVERYONE = (FRIENDS + PETS).link("biscotte", "malo", listOf(LinkKind.HUMAN)).link("pixel", "ines", listOf(LinkKind.HUMAN)).link("caramel", "awa", listOf(LinkKind.HUMAN))
+    .link("noisette", "theo", listOf(LinkKind.HUMAN)).link("popcorn", "yasmine", listOf(LinkKind.HUMAN))

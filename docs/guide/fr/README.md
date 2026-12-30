@@ -13,6 +13,7 @@ Trombine t'aide à te souvenir de tes amis : tu les dessines, puis tu notes leur
 ## Ensuite
 
 - [Relier tes amis entre eux](links.md)
+- [Ajouter les animaux](pets.md)
 - [Chercher et préparer les cadeaux](search.md)
 - [Réglages, rappels et sauvegarde](settings.md)
 - [Questions fréquentes](faq.md)

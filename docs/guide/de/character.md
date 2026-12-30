@@ -2,7 +2,7 @@
 
 # Einen Freund zeichnen
 
-Tippe bei **Freunde** auf **+**. Schreib oben den Vornamen und geh dann von Reiter zu Reiter:
+Tippe bei **Freunde** auf **+**, dann auf **Einen Freund**. Schreib oben den Vornamen und geh dann von Reiter zu Reiter:
 
 | Reiter | Was du auswählst |
 |---|---|

@@ -7,7 +7,7 @@ import io.github.fugeekies.trombine.domain.*
 import java.time.format.TextStyle
 import java.util.Locale
 
-fun Friend.displayName(resources: Resources): String = name.ifBlank { resources.getString(R.string.unnamed) }
+fun Friend.displayName(resources: Resources): String = name.ifBlank { resources.getString(if (isPet) R.string.unnamed_pet else R.string.unnamed) }
 
 fun Birthday.dateText(resources: Resources): String {
     val month = java.time.Month.of(month).getDisplayName(TextStyle.FULL, Locale.forLanguageTag(resources.getString(R.string.language_tag)))
@@ -38,7 +38,16 @@ private fun mainTraits(resources: Resources, look: Look): List<String> = listOf(
 ).map { it.replaceFirstChar(Char::uppercase) }
 
 /** Everything the search can find in a drawing. */
-fun searchableTraits(resources: Resources, look: Look): List<String> = mainTraits(resources, look) + listOfNotNull(
+fun searchableTraits(resources: Resources, portrait: Portrait): List<String> = when (portrait) {
+    is Look -> characterTraits(resources, portrait)
+    is PetLook -> listOf(
+        resources.getString(portrait.species.label()),
+        resources.getString(R.string.look_fur, resources.getString(portrait.furColor.label())),
+        resources.getString(R.string.look_eyes, resources.getString(portrait.eyes.label())),
+    ).map { it.replaceFirstChar(Char::uppercase) }
+}
+
+private fun characterTraits(resources: Resources, look: Look): List<String> = mainTraits(resources, look) + listOfNotNull(
     R.string.look_glasses.takeIf { look.glasses != Glasses.NONE },
     when (look.beard) {
         Beard.NONE -> null
@@ -49,9 +58,9 @@ fun searchableTraits(resources: Resources, look: Look): List<String> = mainTrait
 ).map(resources::getString)
 
 @StringRes
-fun DetailKind.label(): Int = when (this) {
+fun DetailKind.label(pet: Boolean): Int = when (this) {
     DetailKind.ALLERGY -> R.string.kind_allergy
-    DetailKind.LIKES_EATING -> R.string.kind_likes_eating
+    DetailKind.LIKES_EATING -> if (pet) R.string.kind_likes else R.string.kind_likes_eating
     DetailKind.DISLIKES -> R.string.kind_dislikes
     DetailKind.COLOR -> R.string.kind_color
     DetailKind.SIZE -> R.string.kind_size
@@ -60,12 +69,16 @@ fun DetailKind.label(): Int = when (this) {
     DetailKind.NOTE -> R.string.kind_note
     DetailKind.PHONE -> R.string.kind_phone
     DetailKind.ADDRESS -> R.string.kind_address
+    DetailKind.GAME -> R.string.kind_game
+    DetailKind.CARE -> R.string.kind_care
+    DetailKind.VET -> R.string.kind_vet
 }
 
 @StringRes
 fun LinkGroup.label(): Int = when (this) {
     LinkGroup.FAMILY -> R.string.link_family
     LinkGroup.RELATION -> R.string.link_relation
+    LinkGroup.HOME -> R.string.link_pet
 }
 
 @StringRes
@@ -81,6 +94,8 @@ fun LinkKind.label(): Int = when (this) {
     LinkKind.COUPLE -> R.string.link_couple
     LinkKind.CLOSE_FRIENDS -> R.string.link_close_friends
     LinkKind.ACQUAINTANCES -> R.string.link_acquaintances
+    LinkKind.HUMAN -> R.string.link_human
+    LinkKind.PET -> R.string.link_pet
 }
 
 /** Name of an editor option, shown under its tile or read aloud for a colour. */
@@ -183,6 +198,62 @@ fun Option.label(): Int = when (this) {
         Bottom.JEANS -> R.string.bottom_jeans
         Bottom.BLACK -> R.string.bottom_black
         Bottom.SHORTS -> R.string.bottom_shorts
+    }
+    is Species -> when (this) {
+        Species.DOG -> R.string.species_dog
+        Species.CAT -> R.string.species_cat
+        Species.RABBIT -> R.string.species_rabbit
+        Species.HAMSTER -> R.string.species_hamster
+        Species.GUINEA_PIG -> R.string.species_guinea_pig
+    }
+    is PetEars -> when (this) {
+        PetEars.FLOPPY -> R.string.ears_floppy
+        PetEars.UPRIGHT -> R.string.ears_upright
+        PetEars.FOLDED -> R.string.ears_folded
+        PetEars.POINTED -> R.string.ears_pointed
+        PetEars.TUFTED -> R.string.ears_tufted
+        PetEars.ONE_FOLDED -> R.string.ears_one_folded
+        PetEars.ROUND -> R.string.ears_round
+        PetEars.PETAL -> R.string.ears_petal
+    }
+    is Coat -> when (this) {
+        Coat.PLAIN -> R.string.coat_plain
+        Coat.BIB -> R.string.coat_bib
+        Coat.BLAZE -> R.string.coat_blaze
+        Coat.PATCHES -> R.string.coat_patches
+        Coat.STRIPES -> R.string.coat_stripes
+    }
+    is FurLength -> when (this) {
+        FurLength.SHORT -> R.string.fur_short
+        FurLength.LONG -> R.string.fur_long
+    }
+    is FurColor -> when (this) {
+        FurColor.BLACK -> R.string.fur_black
+        FurColor.CHOCOLATE -> R.string.fur_chocolate
+        FurColor.BROWN -> R.string.fur_brown
+        FurColor.GINGER -> R.string.fur_ginger
+        FurColor.GOLDEN -> R.string.fur_golden
+        FurColor.CREAM -> R.string.fur_cream
+        FurColor.GREY -> R.string.fur_grey
+        FurColor.WHITE -> R.string.fur_white
+    }
+    is PetEyeColor -> when (this) {
+        PetEyeColor.BROWN -> R.string.eyes_brown
+        PetEyeColor.AMBER -> R.string.eyes_amber
+        PetEyeColor.GREEN -> R.string.eyes_green
+        PetEyeColor.BLUE -> R.string.eyes_blue
+        PetEyeColor.BLACK -> R.string.eyes_black
+    }
+    is PetMouth -> when (this) {
+        PetMouth.HAPPY -> R.string.pet_mouth_happy
+        PetMouth.TONGUE -> R.string.pet_mouth_tongue
+        PetMouth.CALM -> R.string.mouth_calm
+    }
+    is PetWear -> when (this) {
+        PetWear.NONE -> R.string.none_m
+        PetWear.COLLAR -> R.string.wear_collar
+        PetWear.BANDANA -> R.string.wear_bandana
+        PetWear.BOW -> R.string.wear_bow
     }
     else -> error("No label for $this")
 }

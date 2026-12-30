@@ -1,6 +1,7 @@
 package io.github.fugeekies.trombine.domain
 
-enum class LinkGroup { FAMILY, RELATION }
+/** [HOME] is between an animal and a person, the others between two people. */
+enum class LinkGroup { FAMILY, RELATION, HOME }
 
 /** What the other friend is to the one whose sheet is open, in display order. */
 enum class LinkKind(override val id: String, val group: LinkGroup) : Option {
@@ -14,7 +15,11 @@ enum class LinkKind(override val id: String, val group: LinkGroup) : Option {
     COUSIN("cousin", LinkGroup.FAMILY),
     COUPLE("couple", LinkGroup.RELATION),
     CLOSE_FRIENDS("close-friends", LinkGroup.RELATION),
-    ACQUAINTANCES("acquaintances", LinkGroup.RELATION);
+    ACQUAINTANCES("acquaintances", LinkGroup.RELATION),
+
+    /** The person an animal lives with, seen from the sheet of the animal. */
+    HUMAN("human", LinkGroup.HOME),
+    PET("pet", LinkGroup.HOME);
 
     /** The same link, read from the other sheet. */
     val inverse: LinkKind
@@ -25,8 +30,17 @@ enum class LinkKind(override val id: String, val group: LinkGroup) : Option {
             GRANDCHILD -> GRANDPARENT
             UNCLE_AUNT -> NEPHEW_NIECE
             NEPHEW_NIECE -> UNCLE_AUNT
+            HUMAN -> PET
+            PET -> HUMAN
             SIBLING, COUSIN, COUPLE, CLOSE_FRIENDS, ACQUAINTANCES -> this
         }
+}
+
+/** Whether this can be what [other] is to [holder]. Nothing links two animals. */
+fun LinkKind.fits(holder: Friend, other: Friend): Boolean = when (this) {
+    LinkKind.HUMAN -> holder.isPet && !other.isPet
+    LinkKind.PET -> !holder.isPet && other.isPet
+    else -> !holder.isPet && !other.isPet
 }
 
 /** The friend [friendId] is the [kind] of the friend holding this link. */
@@ -34,11 +48,13 @@ data class Link(val friendId: String, val kind: LinkKind)
 
 /**
  * Replaces every link between [id] and [otherId] by [kinds], on both sheets: a link always exists on the two sides.
- * Two friends have at most one link of each group, a brother can also be a close friend.
+ * Kinds that make no sense between them are left out. Two friends have at most one link of each group, a brother can also be a close friend.
  */
 fun List<Friend>.link(id: String, otherId: String, kinds: Collection<LinkKind>): List<Friend> {
-    if (id == otherId || none { it.id == id } || none { it.id == otherId }) return this
-    val kept = kinds.distinctBy { it.group }
+    if (id == otherId) return this
+    val holder = find { it.id == id } ?: return this
+    val other = find { it.id == otherId } ?: return this
+    val kept = kinds.filter { it.fits(holder, other) }.distinctBy { it.group }
     return map { friend ->
         when (friend.id) {
             id -> friend.withLinks(otherId, kept)
@@ -57,7 +73,10 @@ fun List<Friend>.without(id: String): List<Friend> =
 
 /** Friends read from a file someone may have edited: links to nobody are dropped, one-sided ones get their other side. */
 fun List<Friend>.withMendedLinks(): List<Friend> {
-    val written = associate { it.id to it.links.filter { link -> link.friendId != it.id } }
+    val byId = associateBy { it.id }
+    val written = associate { friend ->
+        friend.id to friend.links.filter { link -> link.friendId != friend.id && byId[link.friendId]?.let { link.kind.fits(friend, it) } != false }
+    }
     return map { friend ->
         val received = written.flatMap { (id, links) -> links.filter { it.friendId == friend.id }.map { Link(id, it.kind.inverse) } }
         val own = written.getValue(friend.id).filter { it.friendId in written }
@@ -72,3 +91,10 @@ fun List<Friend>.withMendedLinks(): List<Friend> {
 }
 
 private fun keys(friends: Map<String, *>): Map<String, Int> = friends.keys.withIndex().associate { it.value to it.index }
+
+/** The order of the list: each animal right after the first person it lives with, the others where they are. */
+fun List<Friend>.petsBesideTheirHuman(): List<Friend> {
+    val people = filter { !it.isPet }.map { it.id }.toSet()
+    val humanOf = filter { it.isPet }.associate { pet -> pet.id to pet.links.firstOrNull { it.kind == LinkKind.HUMAN && it.friendId in people }?.friendId }
+    return filter { humanOf[it.id] == null }.flatMap { friend -> listOf(friend) + filter { humanOf[it.id] == friend.id } }
+}
