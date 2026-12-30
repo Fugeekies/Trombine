@@ -37,7 +37,7 @@ fun GiftsScreen(friends: List<Friend>, today: LocalDate, onToggle: (friendId: St
                     Avatar(friend.look, AvatarCrop.BUST, Modifier.size(86.dp, 92.dp))
                     Column(Modifier.weight(1f).padding(top = 12.dp)) {
                         Text(friend.displayName(resources), style = title(19.sp))
-                        friend.birthday?.let { Text(stringResource(R.string.gift_date, it.dateText(), inDays(resources, it.next(today).inDays)), fontSize = 14.sp) }
+                        friend.birthday?.let { Text(stringResource(R.string.gift_date, it.dateText(resources), inDays(resources, it.next(today).inDays)), fontSize = 14.sp) }
                         friend.details.forEachIndexed { index, detail ->
                             if (detail.kind == DetailKind.GIFT) GiftLine(detail.text, detail.done, { onToggle(friend.id, index) })
                         }

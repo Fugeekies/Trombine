@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dates follow the language of the texts, not the one of the phone. -->
+    <string name="language_tag">es</string>
+    <string name="birthday_date">%1$d de %2$s</string>
+    <string name="birthday_date_first">1 de %2$s</string>
+
+    <string name="tab_friends">Amigos</string>
+    <string name="tab_gifts">Regalos</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="back">Atrás</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">Guardar</string>
+    <string name="unnamed">Nuevo amigo</string>
+
+    <!-- Friends -->
+    <string name="friends_title">Mis amigos</string>
+    <string name="add_friend">Nuevo amigo</string>
+    <string name="search_label">Buscar en todas las fichas</string>
+    <string name="search_hint">Cacahuetes, bici, ojos verdes…</string>
+    <string name="search_nobody">Nadie por ahora. Prueba con «cacahuetes», «bici» u «ojos verdes».</string>
+    <string name="empty_title">Dibuja a tu primer amigo</string>
+    <string name="empty_text">Después, anota lo que hay que recordar: alergias, gustos, ideas de regalo.</string>
+    <string name="next_birthday">%1$s %2$s</string>
+    <string name="next_birthday_age">%1$s, %2$s %3$s</string>
+    <plurals name="years">
+        <item quantity="one">%d año</item>
+        <item quantity="many">%d años</item>
+        <item quantity="other">%d años</item>
+    </plurals>
+    <string name="today">hoy</string>
+    <string name="tomorrow">mañana</string>
+    <string name="in_days">en %d días</string>
+    <plurals name="gift_ideas">
+        <item quantity="one">%d idea de regalo anotada</item>
+        <item quantity="many">%d ideas de regalo anotadas</item>
+        <item quantity="other">%d ideas de regalo anotadas</item>
+    </plurals>
+    <string name="no_gift_idea">Ninguna idea de regalo</string>
+    <string name="match">%1$s: %2$s</string>
+    <string name="match_look">Físico</string>
+    <string name="match_name">Nombre</string>
+    <string name="damaged">No se han podido leer tus fichas. El archivo dañado se guarda aparte en el teléfono. Si tienes una copia de seguridad, recupérala en Ajustes.</string>
+
+    <!-- Profile -->
+    <string name="draw">Dibujar</string>
+    <string name="edit_identity">Editar los datos</string>
+    <string name="nickname">«%s»</string>
+    <string name="empty_sheet">Ficha vacía. ¡Anota un primer detalle!</string>
+    <string name="note_detail">Anotar un detalle</string>
+    <string name="detail_hint">Escribe un detalle…</string>
+    <string name="detail_label">Detalle que anotar</string>
+    <string name="save_detail">Guardar el detalle</string>
+    <string name="edit_detail">Editar</string>
+    <string name="delete_detail">Eliminar este detalle</string>
+    <string name="close">Cerrar</string>
+    <string name="swatch_none">Sin color</string>
+    <string name="identity_title">Datos</string>
+    <string name="first_name">Nombre</string>
+    <string name="nickname_label">Apodo</string>
+    <string name="birthday_label">Cumpleaños</string>
+    <string name="day">Día</string>
+    <string name="month">Mes</string>
+    <string name="year">Año</string>
+    <string name="birthday_help">El año es opcional.</string>
+    <string name="birthday_invalid">Esta fecha no existe.</string>
+    <string name="delete_friend">Eliminar esta ficha</string>
+    <string name="delete_friend_title">¿Eliminar la ficha «%s»?</string>
+    <string name="delete_friend_text">El dibujo y todo lo que has anotado se borrarán del teléfono. Es definitivo.</string>
+    <string name="delete">Eliminar</string>
+
+    <string name="kind_allergy">Alergias</string>
+    <string name="kind_likes_eating">Le encanta comer</string>
+    <string name="kind_dislikes">No le gusta</string>
+    <string name="kind_color">Colores favoritos</string>
+    <string name="kind_size">Tallas</string>
+    <string name="kind_hobby">Aficiones</string>
+    <string name="kind_gift">Ideas de regalo</string>
+    <string name="kind_note">Varios</string>
+    <string name="kind_phone">Teléfono</string>
+    <string name="kind_address">Dirección</string>
+
+    <!-- Profile layout -->
+    <string name="category_tastes">Gustos</string>
+    <string name="category_sizes">Tallas</string>
+    <string name="category_gifts">Regalos</string>
+    <string name="category_notes">Notas</string>
+    <string name="category_contact">Contacto</string>
+    <string name="nothing_yet">Nada por ahora.</string>
+    <string name="back_to_sheet">Volver a la ficha</string>
+    <string name="call">Llamar</string>
+    <string name="directions">Cómo llegar</string>
+    <string name="no_app">Ninguna aplicación del teléfono puede hacerlo.</string>
+
+    <!-- Links between friends -->
+    <string name="links_title">Vínculos</string>
+    <plurals name="links">
+        <item quantity="one">%d vínculo</item>
+        <item quantity="many">%d vínculos</item>
+        <item quantity="other">%d vínculos</item>
+    </plurals>
+    <string name="add_link">Añadir un vínculo</string>
+    <string name="edit_link">Editar el vínculo con %s</string>
+    <string name="delete_link">Eliminar este vínculo</string>
+    <string name="open_sheet">Abrir la ficha</string>
+    <string name="link_choose">¿Un vínculo con quién?</string>
+    <string name="link_question">¿Quién es %1$s para %2$s?</string>
+    <string name="link_filter">Buscar un amigo</string>
+    <string name="link_family">Familia</string>
+    <string name="link_relation">Relación</string>
+    <string name="link_parent">Padre o madre</string>
+    <string name="link_child">Hijo o hija</string>
+    <string name="link_sibling">Hermano o hermana</string>
+    <string name="link_grandparent">Abuelo o abuela</string>
+    <string name="link_grandchild">Nieto o nieta</string>
+    <string name="link_uncle_aunt">Tío o tía</string>
+    <string name="link_nephew_niece">Sobrino o sobrina</string>
+    <string name="link_cousin">Primo o prima</string>
+    <string name="link_couple">En pareja</string>
+    <string name="link_close_friends">Amigos muy cercanos</string>
+    <string name="link_acquaintances">Conocidos</string>
+
+    <!-- Editor -->
+    <string name="undo">Deshacer</string>
+    <string name="random">Al azar</string>
+    <string name="done">Listo</string>
+    <string name="tab_hair">Pelo</string>
+    <string name="tab_face">Cara</string>
+    <string name="tab_body">Cuerpo</string>
+    <string name="tab_clothes">Ropa</string>
+    <string name="tab_accessories">Accesorios</string>
+    <string name="group_haircut">Corte</string>
+    <string name="group_color">Color</string>
+    <string name="group_skin">Piel</string>
+    <string name="group_shape">Forma</string>
+    <string name="group_eyes">Ojos</string>
+    <string name="group_mouth">Boca</string>
+    <string name="group_beard">Barba</string>
+    <string name="group_marks">Detalles</string>
+    <string name="group_height">Altura</string>
+    <string name="group_build">Complexión</string>
+    <string name="group_top">Arriba</string>
+    <string name="group_bottom">Abajo</string>
+    <string name="group_glasses">Gafas</string>
+    <string name="group_head">Cabeza</string>
+    <string name="small">Bajo</string>
+    <string name="tall">Alto</string>
+    <string name="slim">Delgado</string>
+    <string name="broad">Ancho</string>
+    <string name="metres">%1$d,%2$02d m</string>
+
+    <string name="none_m">ninguno</string>
+    <string name="none_f">ninguna</string>
+    <string name="hair_shaved">rapado</string>
+    <string name="hair_short">corto</string>
+    <string name="hair_quiff">tupé</string>
+    <string name="hair_curly">rizado</string>
+    <string name="hair_afro">afro</string>
+    <string name="hair_bob">media melena</string>
+    <string name="hair_long">largo</string>
+    <string name="hair_bun">moño</string>
+    <string name="hair_ponytail">coleta</string>
+    <string name="hair_braids">trenzas</string>
+    <string name="face_round">redonda</string>
+    <string name="face_long">alargada</string>
+    <string name="face_square">cuadrada</string>
+    <string name="face_heart">corazón</string>
+    <string name="mouth_smile">sonrisa</string>
+    <string name="mouth_laugh">risa</string>
+    <string name="mouth_smirk">pícara</string>
+    <string name="mouth_calm">tranquila</string>
+    <string name="beard_moustache">bigote</string>
+    <string name="beard_short">corta</string>
+    <string name="beard_long">larga</string>
+    <string name="mark_freckles">pecas</string>
+    <string name="mark_mole">lunar</string>
+    <string name="mark_earrings">pendientes</string>
+    <string name="glasses_round">redondas</string>
+    <string name="glasses_square">cuadradas</string>
+    <string name="glasses_sun">de sol</string>
+    <string name="head_beanie">gorro</string>
+    <string name="head_cap">gorra</string>
+    <string name="head_headband">cinta</string>
+    <string name="head_veil">velo</string>
+    <string name="top_tshirt">camiseta</string>
+    <string name="top_stripes">rayas</string>
+    <string name="top_hoodie">sudadera</string>
+    <string name="top_jacket">chaqueta</string>
+    <string name="top_dress">vestido</string>
+    <string name="bottom_jeans">vaqueros</string>
+    <string name="bottom_black">negro</string>
+    <string name="bottom_shorts">cortos</string>
+
+    <string name="skin_porcelain">muy clara</string>
+    <string name="skin_light">clara</string>
+    <string name="skin_golden">dorada</string>
+    <string name="skin_tan">morena</string>
+    <string name="skin_brown">marrón</string>
+    <string name="skin_deep">oscura</string>
+    <string name="hair_color_black">negro</string>
+    <string name="hair_color_brown">castaño oscuro</string>
+    <string name="hair_color_chestnut">castaño</string>
+    <string name="hair_color_blond">rubio</string>
+    <string name="hair_color_light_blond">rubio claro</string>
+    <string name="hair_color_red">pelirrojo</string>
+    <string name="hair_color_grey">gris</string>
+    <string name="hair_color_pink">rosa</string>
+    <string name="hair_color_blue">azul</string>
+    <string name="eyes_brown">marrones</string>
+    <string name="eyes_hazel">avellana</string>
+    <string name="eyes_green">verdes</string>
+    <string name="eyes_blue">azules</string>
+    <string name="eyes_grey">grises</string>
+    <string name="cloth_coral">coral</string>
+    <string name="cloth_blue">azul</string>
+    <string name="cloth_yellow">amarillo</string>
+    <string name="cloth_green">verde</string>
+    <string name="cloth_purple">violeta</string>
+    <string name="cloth_white">blanco</string>
+    <string name="cloth_pink">rosa</string>
+    <string name="cloth_night">azul noche</string>
+
+    <string name="look_hair">Pelo %s</string>
+    <string name="look_no_hair">Cabeza rapada</string>
+    <string name="look_veil">Velo</string>
+    <string name="look_eyes">Ojos %s</string>
+    <string name="look_glasses">Gafas</string>
+    <string name="look_beard">Barba</string>
+    <string name="look_moustache">Bigote</string>
+    <string name="look_freckles">Pecas</string>
+
+    <!-- Gifts -->
+    <string name="gifts_title">Ideas de regalo</string>
+    <string name="gift_date">%1$s, %2$s</string>
+    <string name="gifts_empty">Ninguna idea por ahora. Anótalas en las fichas de tus amigos: estarán todas aquí, por orden de cumpleaños.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="safe_title">Sin cuenta, nada que crear</string>
+    <string name="safe_text">Tus fichas se quedan en este teléfono. Nadie más las ve.</string>
+    <string name="export_title">Guardar mis fichas</string>
+    <string name="export_text">Un archivo para guardar donde quieras</string>
+    <string name="export_done">Copia guardada. El archivo no está cifrado: guárdalo en un lugar seguro.</string>
+    <string name="export_failed">No se ha podido guardar la copia.</string>
+    <string name="import_title">Recuperar una copia</string>
+    <string name="import_text">Para cambiar de teléfono</string>
+    <string name="import_confirm_title">¿Sustituir tus fichas?</string>
+    <plurals name="friends_count">
+        <item quantity="one">%d ficha</item>
+        <item quantity="many">%d fichas</item>
+        <item quantity="other">%d fichas</item>
+    </plurals>
+    <string name="import_confirm_text">En la copia: %1$s. En este teléfono: %2$s, que se borrarán.</string>
+    <string name="import_replace">Sustituir</string>
+    <string name="import_done">Fichas recuperadas.</string>
+    <string name="import_failed">Este archivo no es una copia de Trombine, o viene de una versión más reciente.</string>
+    <string name="save_failed">No se han podido guardar tus cambios. Comprueba que quede espacio en el teléfono.</string>
+    <string name="sheet_style_title">Diseño de las fichas</string>
+    <string name="style_tabs">Pestañas</string>
+    <string name="style_folders">Carpetas</string>
+    <string name="style_tabs_text">Una categoría a la vez</string>
+    <string name="style_folders_text">Un vistazo a cada categoría</string>
+    <string name="reminders_title">Avisos de cumpleaños</string>
+    <string name="reminders_text">7 días antes y el mismo día</string>
+    <string name="reminders_denied">Permite las notificaciones de Trombine en los ajustes del teléfono.</string>
+    <string name="lock_title">Bloquear Trombine</string>
+    <string name="lock_text">Huella o código del teléfono</string>
+    <string name="lock_unavailable">Configura primero un código o una huella en los ajustes del teléfono.</string>
+    <string name="unlock">Desbloquear</string>
+    <string name="unlock_prompt">Abre tus fichas</string>
+
+    <!-- Reminders -->
+    <string name="channel_birthdays">Cumpleaños</string>
+    <string name="reminder_today">Hoy es el cumpleaños de %s</string>
+    <string name="reminder_early">Cumpleaños cerca: %1$s, %2$s</string>
+    <string name="reminder_gifts">Ideas: %s</string>
+    <string name="reminder_no_gift">Ninguna idea de regalo anotada por ahora.</string>
+    <string name="reminder_private">Se acerca un cumpleaños</string>
+</resources>

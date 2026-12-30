@@ -164,7 +164,7 @@ private fun <T> Swatches(title: Int, options: List<T>, selected: T, onSelect: (T
     SectionTitle(group, Modifier.padding(vertical = 8.dp))
     FlowRow(Modifier.selectableGroup().padding(bottom = 12.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
         options.forEach { option ->
-            val name = "$group : ${stringResource(option.label())}"
+            val name = stringResource(R.string.match, group, stringResource(option.label()))
             Swatch(option.color, option == selected, name) { onSelect(option) }
         }
     }

@@ -7,14 +7,11 @@ import io.github.fugeekies.trombine.domain.*
 import java.time.format.TextStyle
 import java.util.Locale
 
-/** The interface only exists in French for now: dates follow it, not the phone. */
-private val LOCALE: Locale = Locale.FRENCH
-
 fun Friend.displayName(resources: Resources): String = name.ifBlank { resources.getString(R.string.unnamed) }
 
-fun Birthday.dateText(): String {
-    val month = java.time.Month.of(month).getDisplayName(TextStyle.FULL, LOCALE)
-    return "${if (day == 1) "1er" else day} $month"
+fun Birthday.dateText(resources: Resources): String {
+    val month = java.time.Month.of(month).getDisplayName(TextStyle.FULL, Locale.forLanguageTag(resources.getString(R.string.language_tag)))
+    return resources.getString(if (day == 1) R.string.birthday_date_first else R.string.birthday_date, day, month)
 }
 
 fun inDays(resources: Resources, days: Int): String = when (days) {
@@ -38,7 +35,7 @@ private fun mainTraits(resources: Resources, look: Look): List<String> = listOf(
         else -> resources.getString(R.string.look_hair, resources.getString(look.hairColor.label()))
     },
     resources.getString(R.string.look_eyes, resources.getString(look.eyes.label())),
-)
+).map { it.replaceFirstChar(Char::uppercase) }
 
 /** Everything the search can find in a drawing. */
 fun searchableTraits(resources: Resources, look: Look): List<String> = mainTraits(resources, look) + listOfNotNull(

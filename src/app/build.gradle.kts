@@ -33,6 +33,11 @@ android {
         }
     }
 
+    androidResources {
+        // On Android 13 and later, the language of Trombine alone can be chosen in the settings of the phone.
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         compose = true
     }

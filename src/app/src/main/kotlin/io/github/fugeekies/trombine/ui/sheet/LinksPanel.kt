@@ -79,7 +79,7 @@ fun LinksPanel(
                 Avatar(other.look, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(56.dp, 58.dp))
                 Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
                     Text(name, style = title(17.sp))
-                    Text(links.sortedBy { it.kind }.joinToString(", ") { resources.getString(it.kind.label()) }.asSentence(), fontSize = 15.sp)
+                    Text(links.sortedBy { it.kind }.joinToString(", ") { resources.getString(it.kind.label()) }.asSentence(resources.getString(R.string.language_tag)), fontSize = 15.sp)
                 }
                 Box(
                     Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button) { onEdit(id) }
@@ -99,5 +99,5 @@ fun LinksPanel(
     }
 }
 
-/** "Frère ou sœur, Amis très proches" reads better with a single capital. */
-private fun String.asSentence() = lowercase().replaceFirstChar(Char::uppercase)
+/** "Frère ou sœur, amis très proches" reads better with a single capital, but German nouns keep theirs. */
+private fun String.asSentence(language: String) = if (language == "de") this else lowercase().replaceFirstChar(Char::uppercase)
