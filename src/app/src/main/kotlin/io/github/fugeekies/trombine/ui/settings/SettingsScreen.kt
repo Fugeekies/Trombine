@@ -1,0 +1,67 @@
+package io.github.fugeekies.trombine.ui.settings
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.fugeekies.trombine.R
+import io.github.fugeekies.trombine.ui.Palette
+import io.github.fugeekies.trombine.ui.components.ScreenTitle
+import io.github.fugeekies.trombine.ui.title
+
+/** What the settings can do; the activity does it, since each one talks to the system. */
+data class SettingsActions(
+    val reminders: Boolean = false,
+    val lock: Boolean = false,
+    val onExport: () -> Unit = {},
+    val onImport: () -> Unit = {},
+    val onReminders: (Boolean) -> Unit = {},
+    val onLock: (Boolean) -> Unit = {},
+)
+
+@Composable
+fun SettingsScreen(actions: SettingsActions) {
+    Column(Modifier.fillMaxSize()) {
+        ScreenTitle(stringResource(R.string.settings_title), Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, bottom = 22.dp)) {
+            Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(26.dp)).background(Palette.Yellow).padding(18.dp)) {
+                Image(painterResource(R.drawable.logo_face), null, Modifier.offset((-8).dp, (-6).dp).size(92.dp))
+                Text(stringResource(R.string.safe_title), style = title(23.sp))
+                Text(stringResource(R.string.safe_text), Modifier.padding(top = 6.dp))
+            }
+            Line(R.string.export_title, R.string.export_text, Modifier.clickable(role = Role.Button, onClick = actions.onExport))
+            Line(R.string.import_title, R.string.import_text, Modifier.clickable(role = Role.Button, onClick = actions.onImport))
+            Line(R.string.reminders_title, R.string.reminders_text, Modifier.toggleable(actions.reminders, role = Role.Switch, onValueChange = actions.onReminders), actions.reminders)
+            Line(R.string.lock_title, R.string.lock_text, Modifier.toggleable(actions.lock, role = Role.Switch, onValueChange = actions.onLock), actions.lock)
+        }
+    }
+}
+
+@Composable
+private fun Line(title: Int, text: Int, action: Modifier, checked: Boolean? = null) {
+    Row(Modifier.fillMaxWidth().then(action).padding(vertical = 14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(title), fontWeight = FontWeight.Bold)
+            Text(stringResource(text), color = Palette.Muted, fontSize = 15.sp)
+        }
+        if (checked != null) Switch(checked, null)
+    }
+    HorizontalDivider(thickness = 2.dp, color = Palette.Field)
+}

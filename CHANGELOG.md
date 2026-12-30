@@ -6,4 +6,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Added
 
-- Maquette : éditeur de personnage, fiches, recherche, idées cadeaux, logo et film de présentation.
+- Éditeur de personnage : cheveux, visage, taille, corpulence, habits et accessoires, avec annulation et tirage au hasard.
+- Fiches : allergies, goûts, couleurs, tailles, passe-temps, idées cadeaux et notes, avec surnom et anniversaire.
+- Recherche dans toutes les fiches, apparence comprise. Les allergies passent en premier, en rouge.
+- Liste des idées cadeaux par ordre d'anniversaire.
+- Rappels d'anniversaire, 7 jours avant puis le jour même.
+- Sauvegarde et reprise des fiches par fichier, et verrouillage par empreinte ou code.
+- Maquette : prototype cliquable, logo et film de présentation.

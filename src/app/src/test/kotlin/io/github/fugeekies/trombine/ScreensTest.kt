@@ -1,0 +1,53 @@
+package io.github.fugeekies.trombine
+
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.ui.*
+import io.github.fugeekies.trombine.ui.settings.SettingsActions
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+/** Draws every screen of the mock-up into build/screens, to compare them side by side. */
+@RunWith(RobolectricTestRunner::class)
+class ScreensTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun draw(name: String, friends: List<Friend> = FRIENDS, damaged: Boolean = false, steps: (TrombineViewModel) -> Unit = {}) {
+        val model = TrombineViewModel(MemoryRepository(friends, damaged), Dispatchers.Unconfined)
+        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(reminders = true)) } }
+        compose.waitForIdle()
+        steps(model)
+        compose.waitForIdle()
+        val folder = File(System.getProperty("trombine.screens")!!).apply { mkdirs() }
+        File(folder, "$name.png").outputStream().use { compose.onAllNodes(isRoot()).onFirst().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun home() = draw("home")
+    @Test fun empty() = draw("empty", emptyList())
+    @Test fun damaged() = draw("damaged", emptyList(), damaged = true)
+    @Test fun sheet() = draw("sheet") { it.openFriend("ines") }
+    @Test fun search() = draw("search") { it.query = "arachides" }
+    @Test fun gifts() = draw("gifts") { it.tab = Tab.GIFTS }
+    @Test fun settings() = draw("settings") { it.tab = Tab.SETTINGS }
+    @Test fun editorHair() = draw("editor-hair") { it.openFriend("ines"); it.draw() }
+    @Test fun editorAccessories() = draw("editor-accessories") { it.openFriend("awa"); it.draw(); tap("Accessoires") }
+    @Test fun editorBody() = draw("editor-body") { it.openFriend("malo"); it.draw(); tap("Corps") }
+    @Test fun editorClothes() = draw("editor-clothes") { it.openFriend("theo"); it.draw(); tap("Habits") }
+    @Test fun identity() = draw("identity") { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithContentDescription("Modifier l’identité").performClick() }
+    @Test fun newFriend() = draw("new-friend") { it.create() }
+    @Test fun detail() = draw("detail") { it.openFriend("ines"); tap("Noter un détail") }
+
+    private fun tap(text: String) {
+        compose.waitForIdle()
+        compose.onNodeWithText(text).performScrollToIfPossible().performClick()
+    }
+
+    private fun SemanticsNodeInteraction.performScrollToIfPossible() = also { runCatching { it.performScrollTo() } }
+}

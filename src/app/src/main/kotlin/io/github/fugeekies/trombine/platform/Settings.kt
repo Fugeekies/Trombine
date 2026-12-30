@@ -1,0 +1,21 @@
+package io.github.fugeekies.trombine.platform
+
+import android.content.Context
+import java.time.LocalDate
+
+/** The two switches and the last day the reminders ran. */
+class Settings(context: Context) {
+    private val store = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    var reminders: Boolean
+        get() = store.getBoolean("reminders", false)
+        set(value) = store.edit().putBoolean("reminders", value).apply()
+
+    var lock: Boolean
+        get() = store.getBoolean("lock", false)
+        set(value) = store.edit().putBoolean("lock", value).apply()
+
+    var lastReminderCheck: LocalDate?
+        get() = store.getLong("last-reminder-check", Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE }?.let(LocalDate::ofEpochDay)
+        set(value) = store.edit().apply { if (value == null) remove("last-reminder-check") else putLong("last-reminder-check", value.toEpochDay()) }.apply()
+}

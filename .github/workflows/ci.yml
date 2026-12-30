@@ -1,0 +1,47 @@
+# Tests, lint and compilation of every pull request that is ready for review (drafts are skipped), and of main.
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests et compilation
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6.5.0
+
+      - name: Plateforme Android 37.1
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
+
+      - name: Tests, lint et compilation
+        run: ./gradlew check :app:assembleDebug :app:assembleRelease --console=plain
+
+      - name: Images des écrans et rapports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ecrans-et-rapports
+          path: |
+            src/app/build/screens/
+            src/*/build/reports/
+          if-no-files-found: ignore

@@ -1,0 +1,48 @@
+package io.github.fugeekies.trombine.data
+
+import io.github.fugeekies.trombine.domain.*
+import java.io.File
+import java.nio.file.Files
+import kotlin.random.Random
+import kotlin.test.*
+
+class FriendsFileTest {
+    private val directory: File = Files.createTempDirectory("trombine").toFile()
+    private val repository = FileFriendRepository(directory)
+    private val friends = List(30) {
+        Friend(
+            "f$it", "Zoé \"$it\"", "n", Birthday(1 + it % 28, 1 + it % 12, if (it % 2 == 0) null else 1990), CardColor.entries[it % 6],
+            Look.random(Random(it)), DetailKind.entries.map { k -> Detail(k, "ligne\n$k", 0x1f6b4a.takeIf { _ -> k == DetailKind.COLOR }, it % 3 == 0) },
+        )
+    }
+
+    @AfterTest fun clean() { directory.deleteRecursively() }
+
+    @Test fun `what is saved is read back`() {
+        assertEquals(LoadedFriends(emptyList()), repository.load())
+        repository.save(emptyList())
+        repository.save(friends)
+        assertEquals(LoadedFriends(friends), FileFriendRepository(directory).load())
+        assertEquals(listOf("friends.json"), directory.list()!!.toList())
+    }
+
+    @Test fun `a damaged file is set aside`() {
+        File(directory, "friends.json").writeText("{\"app\":\"trom")
+        assertTrue(repository.load().damaged)
+        assertTrue(directory.list()!!.single().startsWith("friends-damaged-"))
+    }
+
+    @Test fun `other files are refused`() {
+        for (text in listOf("", "[]", "{}", "null", "{\"app\":\"other\",\"version\":1,\"friends\":[]}", "{\"app\":\"trombine\",\"version\":2,\"friends\":[]}")) {
+            assertFailsWith<UnreadableBackupException>(text) { FriendsJson.read(text) }
+        }
+    }
+
+    @Test fun `unknown options fall back without losing the text`() {
+        val text = FriendsJson.write(listOf(Friend("a", details = listOf(Detail(DetailKind.HOBBY, "Vélo")))))
+            .replace("\"hobby\"", "\"later\"").replace("\"short\"", "\"later\"").replace("172", "999")
+        val friend = FriendsJson.read(text).single()
+        assertEquals(Detail(DetailKind.NOTE, "Vélo"), friend.details.single())
+        assertEquals(Look(height = 200), friend.look)
+    }
+}

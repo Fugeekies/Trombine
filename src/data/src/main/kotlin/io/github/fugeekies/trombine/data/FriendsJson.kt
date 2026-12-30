@@ -1,0 +1,104 @@
+package io.github.fugeekies.trombine.data
+
+import io.github.fugeekies.trombine.domain.*
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+
+private const val APP = "trombine"
+private const val VERSION = 1
+
+/** The same JSON serves the file kept on the phone and the backups. */
+object FriendsJson : BackupFormat {
+    private val json = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+        encodeDefaults = false
+    }
+
+    override fun write(friends: List<Friend>): String =
+        json.encodeToString(FileDto(APP, VERSION, friends.map(FriendDto::of)))
+
+    override fun read(text: String): List<Friend> {
+        val file = try {
+            json.decodeFromString<FileDto>(text.removePrefix("\uFEFF"))
+        } catch (e: SerializationException) {
+            throw UnreadableBackupException("Not a Trombine file", e)
+        } catch (e: IllegalArgumentException) {
+            throw UnreadableBackupException("Not a Trombine file", e)
+        }
+        if (file.app != APP) throw UnreadableBackupException("Not a Trombine file")
+        if (file.version > VERSION) throw UnreadableBackupException("Written by a newer version")
+        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }
+    }
+}
+
+@Serializable
+private data class FileDto(val app: String, val version: Int, val friends: List<FriendDto>)
+
+@Serializable
+private data class FriendDto(
+    val id: String,
+    val name: String = "",
+    val nickname: String = "",
+    val birthday: BirthdayDto? = null,
+    val card: String = "",
+    val look: LookDto,
+    val details: List<DetailDto> = emptyList(),
+) {
+    fun toFriend() = Friend(
+        id, name, nickname,
+        birthday?.takeIf { Birthday.isValid(it.day, it.month, it.year) }?.let { Birthday(it.day, it.month, it.year) },
+        option(card, CardColor.PINK), look.toLook(), details.map(DetailDto::toDetail),
+    )
+
+    companion object {
+        fun of(f: Friend) = FriendDto(
+            f.id, f.name, f.nickname, f.birthday?.let { BirthdayDto(it.day, it.month, it.year) },
+            f.card.id, LookDto.of(f.look), f.details.map { DetailDto(it.kind.id, it.text, it.color?.let(::hex), it.done) },
+        )
+    }
+}
+
+@Serializable
+private data class BirthdayDto(val day: Int, val month: Int, val year: Int? = null)
+
+@Serializable
+private data class DetailDto(val kind: String, val text: String, val color: String? = null, val done: Boolean = false) {
+    // An unknown kind becomes a note: its text must not disappear.
+    fun toDetail() = Detail(option(kind, DetailKind.NOTE), text, color?.removePrefix("#")?.toIntOrNull(16)?.and(0xffffff), done)
+}
+
+@Serializable
+private data class LookDto(
+    val skin: String, val face: String, val hair: String, @SerialName("hair-color") val hairColor: String,
+    val eyes: String, val mouth: String, val beard: String, val mark: String, val glasses: String,
+    val headwear: String, @SerialName("headwear-color") val headwearColor: String,
+    val top: String, @SerialName("top-color") val topColor: String, val bottom: String,
+    val height: Int, val build: Int,
+) {
+    fun toLook(): Look {
+        val d = Look()
+        return Look(
+            option(skin, d.skin), option(face, d.face), option(hair, d.hair), option(hairColor, d.hairColor),
+            option(eyes, d.eyes), option(mouth, d.mouth), option(beard, d.beard), option(mark, d.mark),
+            option(glasses, d.glasses), option(headwear, d.headwear), option(headwearColor, d.headwearColor),
+            option(top, d.top), option(topColor, d.topColor), option(bottom, d.bottom),
+            height.coerceIn(Look.HEIGHTS), build.coerceIn(Look.BUILDS),
+        )
+    }
+
+    companion object {
+        fun of(l: Look) = LookDto(
+            l.skin.id, l.face.id, l.hair.id, l.hairColor.id, l.eyes.id, l.mouth.id, l.beard.id, l.mark.id, l.glasses.id,
+            l.headwear.id, l.headwearColor.id, l.top.id, l.topColor.id, l.bottom.id, l.height, l.build,
+        )
+    }
+}
+
+private fun hex(rgb: Int) = "#%06x".format(rgb)
+
+/** An option this version does not know (file of a later one) falls back on the default. */
+private inline fun <reified T> option(id: String, default: T): T where T : Enum<T>, T : Option =
+    enumValues<T>().find { it.id == id } ?: default
