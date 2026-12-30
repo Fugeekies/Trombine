@@ -20,6 +20,11 @@ class Settings(context: Context) {
         get() = store.getBoolean("folders", false)
         set(value) = store.edit().putBoolean("folders", value).apply()
 
+    /** Only used before Android 13, see [Language]. */
+    var language: String
+        get() = store.getString("language", null).orEmpty()
+        set(value) = store.edit().putString("language", value).apply()
+
     var lastReminderCheck: LocalDate?
         get() = store.getLong("last-reminder-check", Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE }?.let(LocalDate::ofEpochDay)
         set(value) = store.edit().apply { if (value == null) remove("last-reminder-check") else putLong("last-reminder-check", value.toEpochDay()) }.apply()

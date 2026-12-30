@@ -2,6 +2,7 @@ package io.github.fugeekies.trombine
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -36,6 +37,7 @@ import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.domain.UnreadableBackupException
 import io.github.fugeekies.trombine.platform.AppLock
 import io.github.fugeekies.trombine.platform.BirthdayReminders
+import io.github.fugeekies.trombine.platform.Language
 import io.github.fugeekies.trombine.ui.LockScreen
 import io.github.fugeekies.trombine.ui.Palette
 import io.github.fugeekies.trombine.ui.TrombineApp
@@ -59,6 +61,7 @@ class MainActivity : FragmentActivity() {
     private var reminders by mutableStateOf(false)
     private var lock by mutableStateOf(false)
     private var folders by mutableStateOf(false)
+    private var language by mutableStateOf("")
     private var toImport by mutableStateOf<List<Friend>?>(null)
 
     /** The file picker is another app: coming back from it must not ask for the code again. */
@@ -79,12 +82,18 @@ class MainActivity : FragmentActivity() {
         if (granted) switchReminders(true) else toast(R.string.reminders_denied)
     }
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        Language.override(base)?.let(::applyOverrideConfiguration)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val bars = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(bars, bars)
         reminders = app.settings.reminders
         folders = app.settings.folders
+        language = Language.get(this)
         // A phone whose code was removed can no longer ask for it: the sheets must stay reachable.
         lock = app.settings.lock && AppLock.available(this)
         applySecrecy()
@@ -93,7 +102,7 @@ class MainActivity : FragmentActivity() {
             TrombineTheme {
                 if (lock && !model.unlocked) LockScreen(::unlock)
                 else {
-                    TrombineApp(model, today, SettingsActions(reminders, lock, ::pickExport, ::pickImport, ::switchReminders, ::switchLock, folders, ::chooseFolders))
+                    TrombineApp(model, today, SettingsActions(reminders, lock, ::pickExport, ::pickImport, ::switchReminders, ::switchLock, folders, ::chooseFolders, language, ::chooseLanguage))
                     toImport?.let { ImportDialog(it) }
                     if (model.saveFailed) {
                         LaunchedEffect(Unit) {
@@ -146,6 +155,12 @@ class MainActivity : FragmentActivity() {
     private fun chooseFolders(on: Boolean) {
         folders = on
         app.settings.folders = on
+    }
+
+    private fun chooseLanguage(tag: String) {
+        if (tag == language) return
+        language = tag
+        if (Language.set(this, tag)) recreate()
     }
 
     /** With the lock on, the sheets do not show in the list of recent apps either. */

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo Trombine"><rect width="512" height="512" rx="116" fill="#3d5af1"/>
+<path d="M109 236H403V300H109Z" fill="#ffd23f"/><circle cx="112" cy="300" r="32" fill="#ffd23f"/><circle cx="400" cy="300" r="32" fill="#ffd23f"/>
+<path d="M256 128C352 128 400 192 400 284 400 380 338 446 256 446S112 380 112 284C112 192 160 128 256 128Z" fill="#ffd23f"/>
+<path d="M104 288C84 150 150 70 268 72 296 72 318 62 332 46 350 66 352 88 344 104 400 134 424 200 408 288 398 246 382 218 356 200 290 226 206 218 160 184 130 212 112 246 104 288Z" fill="#221a3d"/>
+<ellipse cx="200" cy="292" rx="17" ry="22" fill="#221a3d"/><ellipse cx="312" cy="292" rx="17" ry="22" fill="#221a3d"/>
+<path d="M190 356Q256 416 322 356" fill="none" stroke="#221a3d" stroke-width="22" stroke-linecap="round"/>
+<g transform="translate(318 146) rotate(58) scale(1.350)"><path d="M0 22V-16A13 13 0 0 1 26-16V30A20 20 0 0 1-14 30V-18" fill="none" stroke="#ffffff" stroke-width="10.500" stroke-linecap="round"/></g></svg>

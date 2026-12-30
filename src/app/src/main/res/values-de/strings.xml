@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dates follow the language of the texts, not the one of the phone. -->
+    <string name="language_tag">de</string>
+    <string name="birthday_date">%1$d. %2$s</string>
+    <string name="birthday_date_first">1. %2$s</string>
+
+    <string name="tab_friends">Freunde</string>
+    <string name="tab_gifts">Geschenke</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="ok">Speichern</string>
+    <string name="unnamed">Neuer Freund</string>
+
+    <!-- Friends -->
+    <string name="friends_title">Meine Freunde</string>
+    <string name="add_friend">Neuer Freund</string>
+    <string name="search_label">Alle Profile durchsuchen</string>
+    <string name="search_hint">Erdnüsse, Rad, grüne Augen…</string>
+    <string name="search_nobody">Noch niemand. Versuch es mit „Erdnüsse“, „Rad“ oder „grüne Augen“.</string>
+    <string name="empty_title">Zeichne deinen ersten Freund</string>
+    <string name="empty_text">Dann notiere, was du dir merken willst: Allergien, Vorlieben, Geschenkideen.</string>
+    <string name="next_birthday">%1$s %2$s</string>
+    <string name="next_birthday_age">%1$s, %2$s %3$s</string>
+    <plurals name="years">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahre</item>
+    </plurals>
+    <string name="today">heute</string>
+    <string name="tomorrow">morgen</string>
+    <string name="in_days">in %d Tagen</string>
+    <plurals name="gift_ideas">
+        <item quantity="one">%d Geschenkidee notiert</item>
+        <item quantity="other">%d Geschenkideen notiert</item>
+    </plurals>
+    <string name="no_gift_idea">Keine Geschenkidee</string>
+    <string name="match">%1$s: %2$s</string>
+    <string name="match_look">Aussehen</string>
+    <string name="match_name">Name</string>
+    <string name="damaged">Deine Profile konnten nicht gelesen werden. Die beschädigte Datei bleibt getrennt auf dem Handy erhalten. Wenn du eine Sicherung hast, stelle sie in den Einstellungen wieder her.</string>
+
+    <!-- Profile -->
+    <string name="draw">Zeichnen</string>
+    <string name="edit_identity">Angaben ändern</string>
+    <string name="nickname">„%s“</string>
+    <string name="empty_sheet">Leeres Profil. Notiere ein erstes Detail!</string>
+    <string name="note_detail">Detail notieren</string>
+    <string name="detail_hint">Schreib ein Detail…</string>
+    <string name="detail_label">Zu notierendes Detail</string>
+    <string name="save_detail">Detail speichern</string>
+    <string name="edit_detail">Ändern</string>
+    <string name="delete_detail">Dieses Detail löschen</string>
+    <string name="close">Schließen</string>
+    <string name="swatch_none">Ohne Farbpunkt</string>
+    <string name="identity_title">Angaben</string>
+    <string name="first_name">Vorname</string>
+    <string name="nickname_label">Spitzname</string>
+    <string name="birthday_label">Geburtstag</string>
+    <string name="day">Tag</string>
+    <string name="month">Monat</string>
+    <string name="year">Jahr</string>
+    <string name="birthday_help">Das Jahr ist freiwillig.</string>
+    <string name="birthday_invalid">Dieses Datum gibt es nicht.</string>
+    <string name="delete_friend">Dieses Profil löschen</string>
+    <string name="delete_friend_title">Profil „%s“ löschen?</string>
+    <string name="delete_friend_text">Die Zeichnung und alle deine Notizen werden vom Handy gelöscht. Das ist endgültig.</string>
+    <string name="delete">Löschen</string>
+
+    <string name="kind_allergy">Allergien</string>
+    <string name="kind_likes_eating">Isst gern</string>
+    <string name="kind_dislikes">Mag nicht</string>
+    <string name="kind_color">Lieblingsfarben</string>
+    <string name="kind_size">Größen</string>
+    <string name="kind_hobby">Hobbys</string>
+    <string name="kind_gift">Geschenkideen</string>
+    <string name="kind_note">Sonstiges</string>
+    <string name="kind_phone">Telefon</string>
+    <string name="kind_address">Adresse</string>
+
+    <!-- Profile layout -->
+    <string name="category_tastes">Vorlieben</string>
+    <string name="category_sizes">Größen</string>
+    <string name="category_gifts">Geschenke</string>
+    <string name="category_notes">Notizen</string>
+    <string name="category_contact">Kontakt</string>
+    <string name="nothing_yet">Noch nichts.</string>
+    <string name="back_to_sheet">Zurück zum Profil</string>
+    <string name="call">Anrufen</string>
+    <string name="directions">Route</string>
+    <string name="no_app">Keine App auf diesem Handy kann das.</string>
+
+    <!-- Links between friends -->
+    <string name="links_title">Verbindungen</string>
+    <plurals name="links">
+        <item quantity="one">%d verbunden</item>
+        <item quantity="other">%d verbunden</item>
+    </plurals>
+    <string name="add_link">Verbindung hinzufügen</string>
+    <string name="edit_link">Verbindung mit %s ändern</string>
+    <string name="delete_link">Diese Verbindung löschen</string>
+    <string name="open_sheet">Profil öffnen</string>
+    <string name="link_choose">Eine Verbindung mit wem?</string>
+    <string name="link_question">Wer ist %1$s für %2$s?</string>
+    <string name="link_filter">Freund suchen</string>
+    <string name="link_family">Familie</string>
+    <string name="link_relation">Beziehung</string>
+    <string name="link_parent">Elternteil</string>
+    <string name="link_child">Kind</string>
+    <string name="link_sibling">Bruder oder Schwester</string>
+    <string name="link_grandparent">Großelternteil</string>
+    <string name="link_grandchild">Enkelkind</string>
+    <string name="link_uncle_aunt">Onkel oder Tante</string>
+    <string name="link_nephew_niece">Neffe oder Nichte</string>
+    <string name="link_cousin">Cousin oder Cousine</string>
+    <string name="link_couple">Paar</string>
+    <string name="link_close_friends">Sehr enge Freunde</string>
+    <string name="link_acquaintances">Bekannte</string>
+
+    <!-- Editor -->
+    <string name="undo">Rückgängig</string>
+    <string name="random">Zufall</string>
+    <string name="done">Fertig</string>
+    <string name="tab_hair">Haare</string>
+    <string name="tab_face">Gesicht</string>
+    <string name="tab_body">Körper</string>
+    <string name="tab_clothes">Kleidung</string>
+    <string name="tab_accessories">Accessoires</string>
+    <string name="group_haircut">Frisur</string>
+    <string name="group_color">Farbe</string>
+    <string name="group_skin">Haut</string>
+    <string name="group_shape">Form</string>
+    <string name="group_eyes">Augen</string>
+    <string name="group_mouth">Mund</string>
+    <string name="group_beard">Bart</string>
+    <string name="group_marks">Details</string>
+    <string name="group_height">Größe</string>
+    <string name="group_build">Statur</string>
+    <string name="group_top">Oberteil</string>
+    <string name="group_bottom">Unterteil</string>
+    <string name="group_glasses">Brille</string>
+    <string name="group_head">Kopf</string>
+    <string name="small">Klein</string>
+    <string name="tall">Groß</string>
+    <string name="slim">Schlank</string>
+    <string name="broad">Breit</string>
+    <string name="metres">%1$d,%2$02d m</string>
+
+    <string name="none_m">keine</string>
+    <string name="none_f">keine</string>
+    <string name="hair_shaved">rasiert</string>
+    <string name="hair_short">kurz</string>
+    <string name="hair_quiff">Tolle</string>
+    <string name="hair_curly">lockig</string>
+    <string name="hair_afro">Afro</string>
+    <string name="hair_bob">Bob</string>
+    <string name="hair_long">lang</string>
+    <string name="hair_bun">Dutt</string>
+    <string name="hair_ponytail">Zopf</string>
+    <string name="hair_braids">geflochten</string>
+    <string name="face_round">rund</string>
+    <string name="face_long">lang</string>
+    <string name="face_square">eckig</string>
+    <string name="face_heart">Herz</string>
+    <string name="mouth_smile">Lächeln</string>
+    <string name="mouth_laugh">Lachen</string>
+    <string name="mouth_smirk">frech</string>
+    <string name="mouth_calm">ruhig</string>
+    <string name="beard_moustache">Schnauzer</string>
+    <string name="beard_short">kurz</string>
+    <string name="beard_long">lang</string>
+    <string name="mark_freckles">Sommer-\nsprossen</string>
+    <string name="mark_mole">Leberfleck</string>
+    <string name="mark_earrings">Ohrringe</string>
+    <string name="glasses_round">rund</string>
+    <string name="glasses_square">eckig</string>
+    <string name="glasses_sun">Sonne</string>
+    <string name="head_beanie">Mütze</string>
+    <string name="head_cap">Kappe</string>
+    <string name="head_headband">Stirnband</string>
+    <string name="head_veil">Kopftuch</string>
+    <string name="top_tshirt">T-Shirt</string>
+    <string name="top_stripes">Streifen</string>
+    <string name="top_hoodie">Hoodie</string>
+    <string name="top_jacket">Jacke</string>
+    <string name="top_dress">Kleid</string>
+    <string name="bottom_jeans">Jeans</string>
+    <string name="bottom_black">schwarz</string>
+    <string name="bottom_shorts">Shorts</string>
+
+    <string name="skin_porcelain">sehr hell</string>
+    <string name="skin_light">hell</string>
+    <string name="skin_golden">golden</string>
+    <string name="skin_tan">oliv</string>
+    <string name="skin_brown">braun</string>
+    <string name="skin_deep">dunkel</string>
+    <string name="hair_color_black">schwarze</string>
+    <string name="hair_color_brown">dunkelbraune</string>
+    <string name="hair_color_chestnut">kastanienbraune</string>
+    <string name="hair_color_blond">blonde</string>
+    <string name="hair_color_light_blond">hellblonde</string>
+    <string name="hair_color_red">rote</string>
+    <string name="hair_color_grey">graue</string>
+    <string name="hair_color_pink">rosa</string>
+    <string name="hair_color_blue">blaue</string>
+    <string name="eyes_brown">braune</string>
+    <string name="eyes_hazel">haselnussbraune</string>
+    <string name="eyes_green">grüne</string>
+    <string name="eyes_blue">blaue</string>
+    <string name="eyes_grey">graue</string>
+    <string name="cloth_coral">Koralle</string>
+    <string name="cloth_blue">Blau</string>
+    <string name="cloth_yellow">Gelb</string>
+    <string name="cloth_green">Grün</string>
+    <string name="cloth_purple">Violett</string>
+    <string name="cloth_white">Weiß</string>
+    <string name="cloth_pink">Rosa</string>
+    <string name="cloth_night">Nachtblau</string>
+
+    <string name="look_hair">%s Haare</string>
+    <string name="look_no_hair">Rasierter Kopf</string>
+    <string name="look_veil">Kopftuch</string>
+    <string name="look_eyes">%s Augen</string>
+    <string name="look_glasses">Brille</string>
+    <string name="look_beard">Bart</string>
+    <string name="look_moustache">Schnurrbart</string>
+    <string name="look_freckles">Sommersprossen</string>
+
+    <!-- Gifts -->
+    <string name="gifts_title">Geschenkideen</string>
+    <string name="gift_date">%1$s, %2$s</string>
+    <string name="gifts_empty">Noch keine Idee. Notiere sie in den Profilen deiner Freunde: Hier stehen dann alle, nach Geburtstag sortiert.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="safe_title">Kein Konto, keine Anmeldung</string>
+    <string name="safe_text">Deine Profile bleiben auf diesem Handy. Niemand sonst sieht sie.</string>
+    <string name="export_title">Meine Profile sichern</string>
+    <string name="export_text">Eine Datei, die du ablegst, wo du willst</string>
+    <string name="export_done">Sicherung gespeichert. Die Datei ist nicht verschlüsselt: Bewahre sie sicher auf.</string>
+    <string name="export_failed">Die Sicherung konnte nicht gespeichert werden.</string>
+    <string name="import_title">Sicherung wiederherstellen</string>
+    <string name="import_text">Für den Handywechsel</string>
+    <string name="import_confirm_title">Deine Profile ersetzen?</string>
+    <plurals name="friends_count">
+        <item quantity="one">%d Profil</item>
+        <item quantity="other">%d Profile</item>
+    </plurals>
+    <string name="import_confirm_text">In der Sicherung: %1$s. Auf diesem Handy: %2$s. Diese werden gelöscht.</string>
+    <string name="import_replace">Ersetzen</string>
+    <string name="import_done">Profile wiederhergestellt.</string>
+    <string name="import_failed">Diese Datei ist keine Trombine-Sicherung, oder sie stammt aus einer neueren Version.</string>
+    <string name="save_failed">Deine Änderungen konnten nicht gespeichert werden. Prüfe, ob auf dem Handy noch Platz ist.</string>
+    <string name="sheet_style_title">Aufbau der Profile</string>
+    <string name="style_tabs">Register</string>
+    <string name="style_folders">Mappen</string>
+    <string name="style_tabs_text">Eine Kategorie nach der anderen</string>
+    <string name="style_folders_text">Eine Vorschau jeder Kategorie</string>
+    <string name="language_title">Sprache</string>
+    <string name="language_phone">Wie das Handy</string>
+    <string name="reminders_title">Geburtstagserinnerungen</string>
+    <string name="reminders_text">7 Tage vorher, dann am Tag selbst</string>
+    <string name="reminders_denied">Erlaube Trombine-Benachrichtigungen in den Handyeinstellungen.</string>
+    <string name="lock_title">Trombine sperren</string>
+    <string name="lock_text">Fingerabdruck oder Handycode</string>
+    <string name="lock_unavailable">Richte zuerst einen Code oder Fingerabdruck in den Handyeinstellungen ein.</string>
+    <string name="unlock">Entsperren</string>
+    <string name="unlock_prompt">Öffne deine Profile</string>
+
+    <!-- Reminders -->
+    <string name="channel_birthdays">Geburtstage</string>
+    <string name="reminder_today">%s hat heute Geburtstag</string>
+    <string name="reminder_early">Bald Geburtstag: %1$s, %2$s</string>
+    <string name="reminder_gifts">Ideen: %s</string>
+    <string name="reminder_no_gift">Noch keine Geschenkidee notiert.</string>
+    <string name="reminder_private">Bald ist ein Geburtstag</string>
+</resources>

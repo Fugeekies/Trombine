@@ -4,12 +4,11 @@ Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés s
 
 ## À faire
 
-### Jalon 5 — Une fiche bien rangée
-Garder une fiche lisible même avec beaucoup de notes. Choix fait sur maquette le 30/12/2026 : les onglets d'office, les pochettes en option.
-- [x] **Onglets :** Goûts, Allergies, Tailles, Cadeaux, Notes et Contact, chacun avec son trombone de couleur.
-- [x] **Pochettes :** un aperçu de chaque catégorie, au choix dans Réglages.
-- [x] **Contact :** téléphone et adresse, avec « Appeler » et « Itinéraire ».
-- [x] **En-tête :** cheveux, yeux et taille ne sont plus écrits à côté du personnage.
+### Jalon 6 — Cinq langues
+Français, anglais, allemand, italien et espagnol, comme TimeFlies.
+- [x] **Application :** interface traduite, au choix dans Réglages, anglais pour les autres langues.
+- [x] **Guide d'utilisation :** une page courte par sujet, dans chaque langue.
+- [x] **Site :** page de présentation et confidentialité, dans chaque langue.
 - [ ] **Essai sur un téléphone.**
 
 ### Jalon 1 — Première version Android
@@ -27,16 +26,22 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 ### Jalon 3 — Publication
 - [ ] **Clé de signature :** une clé stable, dans les secrets du dépôt.
 - [ ] **Release :** APK signée dans les Releases de GitHub, puis Play Store.
-- [ ] **Guide d'utilisation :** une page courte par sujet.
 
 ### Liste d'idées à prioriser
 - Rappeler de temps en temps de faire une sauvegarde.
 - Partager un personnage en image.
 - Widget du prochain anniversaire.
-- Interface en anglais, allemand, italien et espagnol.
 - Thème sombre.
 
 ## Terminés
+
+### Jalon 5 — Une fiche bien rangée — 30/12/2026 · PR [#3](https://github.com/Fugeekies/Trombine/pull/3)
+Garder une fiche lisible même avec beaucoup de notes. Choix fait sur maquette le 30/12/2026 : les onglets d'office, les pochettes en option.
+- [x] **Onglets :** Goûts, Allergies, Tailles, Cadeaux, Notes et Contact, chacun avec son trombone de couleur.
+- [x] **Pochettes :** un aperçu de chaque catégorie, au choix dans Réglages.
+- [x] **Contact :** téléphone et adresse, avec « Appeler » et « Itinéraire ».
+- [x] **En-tête :** cheveux, yeux et taille ne sont plus écrits à côté du personnage.
+- [x] **Essai sur un téléphone.**
 
 ### Jalon 4 — Liens entre les amis — 30/12/2026 · PR [#2](https://github.com/Fugeekies/Trombine/pull/2)
 Voir qui est de la famille de qui, et qui est proche de qui, sans le noter deux fois.

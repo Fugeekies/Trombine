@@ -56,7 +56,8 @@ object BirthdayReminders {
     }
 
     @SuppressLint("MissingPermission") // Checked by allowed().
-    private fun show(context: Context, reminder: Reminder, private: Boolean) {
+    private fun show(app: Context, reminder: Reminder, private: Boolean) {
+        val context = Language.wrap(app)
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.channel_birthdays), NotificationManager.IMPORTANCE_DEFAULT))
         val friend = reminder.friend

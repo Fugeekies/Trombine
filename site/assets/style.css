@@ -1,0 +1,64 @@
+/* Colours and shapes of docs/design/mockups. */
+@font-face { font-family: Fredoka; font-weight: 300 700; font-display: swap; src: url("fredoka.ttf"); }
+@font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url("figtree.ttf"); }
+
+:root { --ink: #221a3d; --blue: #3d5af1; --yellow: #ffd23f; --muted: #5a5275; color-scheme: light; }
+
+* { box-sizing: border-box; min-width: 0; }
+
+body { margin: 0; background: #fff; color: var(--ink); font: 500 17px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; }
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3 { margin: 0; font-family: Fredoka, Figtree, sans-serif; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; max-width: 62ch; }
+
+.band { padding: clamp(40px, 6vw, 76px) max(16px, calc(50vw - 560px)); }
+
+.hero { padding-top: 18px; padding-bottom: 0; background: var(--yellow); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 600 1.6rem/1 Fredoka, sans-serif; text-decoration: none; }
+.languages { display: flex; flex-wrap: wrap; gap: 4px; }
+.languages a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 22px; text-decoration: none; }
+.languages a:hover { background: rgb(255 255 255 / 50%); }
+.languages a[aria-current] { background: #fff; font-weight: 700; }
+.pitch { display: grid; gap: 18px; padding: clamp(32px, 6vw, 68px) 0 28px; }
+.pitch p { font-size: 1.15rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-flex; align-items: center; min-height: 50px; padding: 8px 24px; border-radius: 25px; background: #fff; font-weight: 700; text-decoration: none; }
+.button.main { background: var(--blue); color: #fff; }
+.friends { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; }
+
+.blue { background: var(--blue); color: #fff; }
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin-top: 36px; }
+.screens figure { margin: 0; }
+.screens img { display: block; width: 100%; max-width: 300px; height: auto; border: 7px solid var(--ink); border-radius: 34px; }
+.screens h3 { margin: 18px 0 4px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 30px 0 0; padding: 0; list-style: none; }
+.cards li { padding: 20px 22px; border-radius: 24px; background: #efeaf9; }
+.cards li:nth-child(6n + 1) { background: #ffd9d5; }
+.cards li:nth-child(6n + 2) { background: #ffe9a8; }
+.cards li:nth-child(6n + 3) { background: #d3e8fd; }
+.cards li:nth-child(6n + 4) { background: #ffd0df; }
+.cards li:nth-child(6n + 5) { background: #c5efda; }
+.cards li:nth-child(6n) { background: #ddd2ff; }
+.cards p { margin-top: 6px; }
+
+.private { background: var(--yellow); }
+.private p { margin-top: 12px; font-size: 1.1rem; }
+
+footer { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 28px max(16px, calc(50vw - 560px)); color: var(--muted); font-size: .95rem; }
+
+.policy { max-width: 46rem; margin: 0 auto; padding: 18px 16px 48px; }
+.policy h1 { margin: 40px 0 6px; font-size: 2.3rem; }
+.policy h2 { margin: 32px 0 8px; font-size: 1.4rem; }
+.policy .date { color: var(--muted); }
+.policy main > p + p { margin-top: 12px; }
+
+@media (max-width: 860px) { .screens, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .screens, .cards { grid-template-columns: minmax(0, 1fr); } }

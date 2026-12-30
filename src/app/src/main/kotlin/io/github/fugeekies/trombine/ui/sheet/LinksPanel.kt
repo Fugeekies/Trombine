@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,7 +47,8 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
         }
         Text(
             if (linked.isEmpty()) stringResource(R.string.add_link) else pluralStringResource(R.plurals.links, linked.size, linked.size),
-            fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
+            lineHeight = 18.sp, fontWeight = FontWeight.Bold, maxLines = if (linked.isEmpty()) 2 else 1,
+            autoSize = TextAutoSize.StepBased(12.sp, 14.sp, .5.sp),
         )
     }
 }
@@ -79,7 +81,7 @@ fun LinksPanel(
                 Avatar(other.look, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(56.dp, 58.dp))
                 Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
                     Text(name, style = title(17.sp))
-                    Text(links.sortedBy { it.kind }.joinToString(", ") { resources.getString(it.kind.label()) }.asSentence(), fontSize = 15.sp)
+                    Text(links.sortedBy { it.kind }.joinToString(", ") { resources.getString(it.kind.label()) }.asSentence(resources.getString(R.string.language_tag)), fontSize = 15.sp)
                 }
                 Box(
                     Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button) { onEdit(id) }
@@ -99,5 +101,5 @@ fun LinksPanel(
     }
 }
 
-/** "Frère ou sœur, Amis très proches" reads better with a single capital. */
-private fun String.asSentence() = lowercase().replaceFirstChar(Char::uppercase)
+/** "Frère ou sœur, amis très proches" reads better with a single capital, but German nouns keep theirs. */
+private fun String.asSentence(language: String) = if (language == "de") this else lowercase().replaceFirstChar(Char::uppercase)

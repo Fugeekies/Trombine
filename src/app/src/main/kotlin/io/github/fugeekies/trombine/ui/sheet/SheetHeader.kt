@@ -47,7 +47,7 @@ fun SheetHeader(friend: Friend, friends: List<Friend>, today: LocalDate, actions
                 Text(name, style = title(if (name.length > 8) 30.sp else 42.sp))
                 if (friend.nickname.isNotBlank()) Text(stringResource(R.string.nickname, friend.nickname), Modifier.padding(top = 4.dp))
                 friend.birthday?.let {
-                    Text(it.dateText(), Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
+                    Text(it.dateText(resources), Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
                     Text(it.next(today).countdown(resources))
                 }
                 if (friends.size > 1) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))

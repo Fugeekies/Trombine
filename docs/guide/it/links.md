@@ -1,0 +1,12 @@
+← [Indice](README.md) · [English](../en/links.md) · [Français](../fr/links.md) · [Deutsch](../de/links.md) · **Italiano** · [Español](../es/links.md)
+
+# Collegare i tuoi amici tra loro
+
+In una scheda, tocca **Aggiungi un legame**, sotto il compleanno. Scegli l'amico, poi chi è:
+
+- **Famiglia**: genitore, figlio o figlia, fratello o sorella, nonno o nonna, nipote (di nonni), zio o zia, nipote (di zii), cugino o cugina.
+- **Relazione**: in coppia, amici molto stretti, conoscenti.
+
+Due amici possono avere un legame di famiglia e uno di relazione. Il legame appare da solo anche sull'altra scheda, nel verso giusto: genitore da una parte, figlio o figlia dall'altra.
+
+Tocca poi il pulsante dei legami per vedere l'elenco, aprire la scheda di una persona vicina, oppure modificare ed eliminare un legame.
