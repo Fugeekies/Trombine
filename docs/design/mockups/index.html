@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Maquette Trombine</title>
+<meta name="claude:search" content="Maquette cliquable de Trombine, une application pour dessiner ses amis et noter ce qu’il faut retenir sur eux : allergies, goûts, tailles, idées cadeaux. On y essaie l’éditeur de personnage dans un téléphone, on regarde un film de présentation, les écrans et le logo. Style illustré, jaune et bleu. Prototype, avatar maker, carnet d’amis, personal CRM.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#ffd23f;color:#221a3d;color-scheme:light;font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,76px) max(16px,calc(50vw - 590px))}h1,h2{font-family:Fredoka,Figtree,sans-serif;line-height:1.05;margin:0}h1{font-size:clamp(46px,9vw,84px);font-weight:700}h2{font-size:clamp(32px,5vw,46px);font-weight:600;margin-bottom:14px}p{margin:0 0 14px;max-width:62ch}
+.hero{padding-bottom:0;position:relative;background:linear-gradient(#ffd23f calc(100% - 64px),#3d5af1 0)}.brand{display:flex;gap:clamp(14px,3vw,28px);align-items:center;margin-bottom:26px}.brand>i{width:clamp(84px,14vw,136px);flex:none}.brand p{font-size:clamp(17px,2.4vw,23px);font-weight:600;line-height:1.25;margin:6px 0 0}
+#crowd{display:flex;justify-content:center;align-items:flex-end;padding-bottom:14px}#crowd div{width:19.5%;margin:0 -1.4%}svg{display:block}
+.blue{background:#3d5af1;color:#fff}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,414px);gap:clamp(28px,6vw,90px);align-items:center}.two>.dev{justify-self:center}
+.try{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}.try li{background:#fff;color:#221a3d;border-radius:18px;padding:13px 18px}.try b{display:block;font:600 20px/1.2 Fredoka,sans-serif}
+.re{font:inherit;font-weight:700;min-height:46px;border:0;border-radius:23px;padding:0 22px;background:#ffd23f;color:#221a3d;cursor:pointer}.re:focus-visible,video:focus-visible,.strip:focus-visible{outline:3px solid #221a3d;outline-offset:3px}.sm{font-size:15px}
+.pink{background:#ffc2d4}video{width:min(360px,100%);border-radius:34px;display:block;justify-self:center;box-shadow:0 26px 50px -22px rgba(34,26,61,.6)}
+.white{background:#fff}.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px}.strip figure{margin:0;flex:none;scroll-snap-align:start}.strip .dev{width:414px;zoom:.62;box-shadow:none}.strip figcaption{font-weight:700;text-align:center;margin-top:10px}
+.logos{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,44px);align-items:flex-end}.logos i{display:block}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 40px;margin-top:22px}.cols b{display:block;font:600 21px/1.2 Fredoka,sans-serif;margin-bottom:4px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.two video{grid-row:1}}
+</style></head><body>
+<header class="band hero"><div class="brand"><i id="lg"></i><div><h1>Trombine</h1><p>Tes amis dessinés, et tout ce qu’il faut retenir sur eux.</p></div></div><div id="crowd"></div></header>
+<main>
+<section class="band blue"><div class="two"><div><h2>Essaie-la</h2><p>Ce téléphone fonctionne. Les six amis sont des exemples inventés.</p>
+<ul class="try"><li><b>Dessine quelqu’un</b>Ouvre une fiche, puis « Dessiner ». Le dé crée un personnage au hasard.</li><li><b>Note un détail</b>Allergie, taille, cadeau, passe-temps ou une remarque en vrac.</li><li><b>Cherche partout</b>Tape « arachides », « vélo » ou « yeux verts ».</li><li><b>Coche un cadeau</b>L’onglet Cadeaux suit l’ordre des anniversaires.</li></ul>
+<p class="sm">Ce que tu changes reste dans ce navigateur, si celui-ci le permet.</p><button class="re" id="reset">Remettre les exemples</button></div><div class="dev" id="live"></div></div></section>
+<section class="band pink"><div class="two"><div><h2>Le film</h2><p>25 secondes, sans le son, au format vertical : tu peux l’envoyer à tes amis pour voir si l’idée leur plaît.</p><p>Demande-leur surtout : « Tu dessinerais qui en premier, et tu noterais quoi ? »</p></div><video src="film.mp4" poster="film-poster.jpg" controls playsinline muted loop preload="metadata"></video></div></section>
+<section class="band white"><h2>Les écrans</h2><div class="strip" id="strip" tabindex="0" aria-label="Les écrans de l’application"></div></section>
+<section class="band"><h2>Le logo</h2><p>Une trombine avec un trombone en guise de barrette. Le trombone revient ensuite sur chaque fiche.</p><div class="logos" id="logos"></div></section>
+<section class="band blue"><h2>Ce que la maquette propose</h2><div class="cols"><div><b>Aucun compte</b>On ouvre l’application et on dessine. Les fiches restent sur le téléphone.</div><div><b>Aucun serveur</b>Rien à payer chaque mois, quel que soit le nombre d’utilisateurs.</div><div><b>Une sauvegarde en fichier</b>Pour changer de téléphone sans perdre ses amis.</div><div><b>À décider</b>Le nom, à vérifier dans les stores et à l’INPI. Le verrouillage par empreinte. Le partage d’un personnage en image.</div></div></section>
+</main>
+<script src="avatar.js"></script><script src="app.js"></script><script>
+{
+  const $ = i => document.getElementById(i), KEY = 'trombine-maquette';
+  $('lg').innerHTML = logo();
+  $('crowd').innerHTML = ['yasmine', 'theo', 'ines', 'malo', 'awa', 'jules'].map((id, i) => `<div>${avatar(FRIENDS.find(f => f.id === id).a, { wave: i === 2 ? 1 : 0 })}</div>`).join('');
+  const mk = (x, tab) => Object.assign(initial(), x);
+  $('strip').innerHTML = [['Mes amis', {}], ['La fiche', { v: 'friend' }], ['Les cheveux', { v: 'editor' }], ['Le visage', { v: 'editor', id: 'malo', tab: 'Visage' }], ['Le corps', { v: 'editor', id: 'theo', tab: 'Corps' }], ['La recherche', { q: 'arachides' }], ['Les cadeaux', { v: 'gifts' }], ['Les réglages', { v: 'prefs' }]].map(([t, x]) => `<figure><div class="dev" inert>${phone(mk(x))}</div><figcaption>${t}</figcaption></figure>`).join('');
+  $('strip').querySelectorAll('#q,#name,#stage,#cm,#draft,[id^="r-"]').forEach(e => e.removeAttribute('id'));
+  $('logos').innerHTML = [[176, {}], [112, { bg: '#ffd23f', face: '#ffffff', clip: '#ff5a4e' }], [112, { bg: '#ffffff', face: '#ffffff', clip: '#ffffff' }], [64, {}], [40, {}], [24, {}]].map(([w, o]) => `<i style="width:${w}px">${logo(o)}</i>`).join('');
+  $('strip').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); $('strip').scrollBy({ left: d * 280, behavior: 'smooth' }); } });
+  const start = d => {
+    let S = d && d.friends ? d : null;
+    if (!S) try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.friends) S = s; } catch {}
+    S = Object.assign(initial(), S);
+    const draw = mount($('live'), S, s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} });
+    $('reset').addEventListener('click', () => { Object.assign(S, initial()); draw(); });
+    window.claude?.hot?.snapshot?.(() => S);
+  };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script></body></html>

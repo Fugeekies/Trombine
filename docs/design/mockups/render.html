@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Rendus de Trombine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=block"><link rel="stylesheet" href="app.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#ffd23f;color:#221a3d;overflow:hidden}#r{width:1080px;height:1920px;position:relative;overflow:hidden}
+#r h1{font:700 92px/1.02 Fredoka;margin:0;position:absolute;left:70px;right:70px;top:88px;text-align:center}.ph{position:absolute;left:50%;top:330px;transform-origin:top center;width:414px}.tap{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(61,90,241,.35);border:4px solid #3d5af1;transform:translate(-50%,-50%)}
+.crowd{position:absolute;display:flex;align-items:flex-end;justify-content:center}.crowd svg{display:block}</style></head><body><div id="r"></div>
+<script src="avatar.js"></script><script src="app.js"></script><script>
+// show(name) draws one still, seek(t) draws the film at second t. Driven by scripts/render-mockups.ps1.
+const R = document.getElementById('r');
+const size = (w, h, bg) => { R.style.cssText = `width:${w}px;height:${h}px;background:${bg}`; };
+const crowd = (w, o = {}) => ['yasmine', 'theo', 'ines', 'malo', 'awa', 'jules'].map((id, i) => `<div style="width:${w}px;margin:0 ${-w * .1}px;transform:translateY(${o.y ? o.y(i) : 0}px)">${avatar(FRIENDS.find(f => f.id === id).a, { wave: o.wave ? o.wave(i) : 0, sway: o.sway || 0, blink: o.blink })}</div>`).join('');
+const STILL = { home: s => s, fiche: s => (s.v = 'friend', s), editeur: s => (s.v = 'editor', s), corps: s => (s.v = 'editor', s.tab = 'Accessoires', s.id = 'awa', s), recherche: s => (s.q = 'arachides', s), cadeaux: s => (s.v = 'gifts', s), reglages: s => (s.v = 'prefs', s) };
+function show(n) {
+  if (n === 'logo') { size(1024, 1024, 'transparent'); R.innerHTML = logo(); return [1024, 1024]; }
+  if (n === 'affiche') { size(1280, 640, '#ffd23f'); R.innerHTML = `<div style="position:absolute;left:64px;top:52px;display:flex;gap:26px;align-items:center"><div style="width:132px">${logo()}</div><div><div style="font:700 92px/1 Fredoka">Trombine</div><div style="font:600 30px/1.2 Figtree;margin-top:6px">Tes amis dessinés, et tout ce qu’il faut retenir sur eux.</div></div></div><div style="position:absolute;inset:auto 0 0;height:74px;background:#3d5af1"></div><div class="crowd" style="left:0;right:0;bottom:22px">${crowd(218, { wave: i => i === 2 ? 1 : 0 })}</div>`; return [1280, 640]; }
+  const S = STILL[n](initial()); size(900, 1740, FRIENDS.find(f => f.id === S.id).bg);
+  R.innerHTML = `<div class="dev" style="position:absolute;left:36px;top:46px;width:414px;transform-origin:0 0;zoom:2;left:18px;top:23px">${phone(S)}</div>`; if (S.tab === "Accessoires") R.querySelector(".tabs").scrollLeft = 400; return [900, 1740];
+}
+const E = x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2; };
+const lerp = (a, b, x) => a + (b - a) * x, DUR = 25;
+const STEPS = [ // time, change (the first key is the one tapped), tab
+  [4.6, { hair: 'bouclé' }, 'Cheveux'], [5.4, { hair: 'tresses' }, 'Cheveux'], [6.2, { hair: 'long' }, 'Cheveux'], [7, { hc: 5 }, 'Cheveux'],
+  [8, { skin: 0 }, 'Visage'], [8.7, { eyes: 2, detail: 'taches', mouth: 'rire' }, 'Visage'],
+  [12.200, { top: 'veste', topc: 3 }, 'Habits'], [13, { glasses: 'rondes' }, 'Accessoires'], [13.700, { hat: 'bonnet', hatc: 2 }, 'Accessoires', [150, 660]]];
+function seek(t) {
+  size(1080, 1920, '#ffd23f'); let h = '', bg = '#ffd23f', title = '', S = initial(), tap = null, scr = null, y = 0, sc = 1.830;
+  if (t < 3.6) {
+    const n = Math.floor(t / .28), looks = [FRIENDS[0], FRIENDS[1], FRIENDS[2], FRIENDS[3], FRIENDS[4], FRIENDS[5]], done = t > 1.75, p = E((t - 1.75) / .5);
+    h = done ? `<div style="position:absolute;left:290px;top:${lerp(640, 560, p)}px;width:500px;transform:scale(${lerp(.86, 1, p) + Math.sin(Math.min(1, (t - 1.75) / .5) * Math.PI) * .07}) rotate(${Math.sin((t - 1.75) * 5) * 3 * Math.exp(-(t - 1.75) * 2)}deg)">${logo()}</div><div style="position:absolute;left:0;right:0;top:1110px;text-align:center;font:700 176px/1 Fredoka;opacity:${E((t - 2) / .4)}">Trombine</div><div style="position:absolute;left:90px;right:90px;top:1320px;text-align:center;font:600 54px/1.2 Figtree;opacity:${E((t - 2.2) / .4)}">Tes amis dessinés, et tout<br>ce qu’il faut retenir sur eux.</div>`
+      : `<div style="position:absolute;left:190px;top:560px;width:700px;height:744px;border-radius:90px;background:${looks[n % 6].bg};overflow:hidden">${avatar(looks[n % 6].a, { crop: 'bust' })}</div>`;
+    R.innerHTML = h; return DUR;
+  }
+  if (t < 14.8) {
+    title = t < 7.8 ? 'Dessine tes amis' : t < 9.4 ? 'Jusqu’aux taches de rousseur' : t < 11.8 ? 'Leur taille, leur corpulence' : 'Leur style';
+    bg = '#b8def9'; S.v = 'editor'; S.id = 'ines'; const f = S.friends[0]; f.name = 'Camille'; f.bg = '#ffe08a'; f.a = { ...BASE, topc: 1 }; S.tab = 'Cheveux'; S.hist = [1];
+    for (const [at, ch, tab] of STEPS) { if (t >= at - .35) S.tab = tab; if (t >= at) Object.assign(f.a, ch); if (Math.abs(t - at) < .28) tap = [Object.entries(ch)[0].join(":"), 1 - Math.abs(t - at) / .28]; }
+    if (t >= 9.2 && t < 11.85) S.tab = 'Corps';
+    if (t >= 9.4) { f.a.h = Math.round(172 + 24 * E((t - 9.4) / .7) - 34 * E((t - 10.1) / .8)); f.a.b = Math.round(35 + 50 * E((t - 10.9) / .6) - 30 * E((t - 11.4) / .5)); }
+    S.blink = [4.2, 7.6, 10.8, 14.3].some(b => t > b && t < b + .12); y = lerp(1500, 0, E((t - 3.6) / .6));
+  } else if (t < 18.8) {
+    title = 'Note tout ce qui compte'; bg = '#ffc2d4'; S.v = 'friend'; S.id = 'ines'; S.wave = E((t - 15) / .4) * (1 - E((t - 16.4) / .4)); S.sway = Math.sin(t * 11) * 9; scr = 420 * E((t - 16.6) / 1.300);
+  } else if (t < 22) {
+    title = 'Une soirée ? Vérifie en un mot'; bg = '#c5efda'; S.q = 'arachides'.slice(0, Math.max(0, Math.floor((t - 19.200) / .12)));
+  } else {
+    const a = t - 22; R.style.background = '#ffd23f';
+    R.innerHTML = `<h1 style="top:210px;font-size:112px">Sans compte.<br>Juste tes amis.</h1><div style="position:absolute;left:110px;right:110px;top:490px;text-align:center;font:600 54px/1.25 Figtree">Tes fiches restent sur ton téléphone.</div><div style="position:absolute;inset:auto 0 0;height:560px;background:#3d5af1"></div><div class="crowd" style="left:-40px;right:-40px;bottom:440px">${crowd(216, { y: i => lerp(900, 0, E((a - i * .08) / .55)) - Math.abs(Math.sin(a * 5 + i)) * 10 * E((a - .8) / .3), wave: i => E((a - .9 - i * .1) / .35), sway: Math.sin(a * 11) * 8, blink: a > 2 && a < 2.12 })}</div><div style="position:absolute;left:0;right:0;bottom:130px;display:flex;justify-content:center;align-items:center;gap:36px;color:#fff;font:700 130px/1 Fredoka"><div style="width:180px">${logo({ bg: '' })}</div>Trombine</div>`; return DUR;
+  }
+  R.style.background = bg; const dx = (1080 - 414 * sc) / 2;
+  R.innerHTML = `<h1 style="transform:translateY(${y / 6}px)">${title}</h1><div class="dev" style="position:absolute;zoom:${sc};left:${dx / sc}px;top:${(330 + y) / sc}px;width:414px">${phone(S)}</div>`;
+  if (scr) R.querySelector('.body').scrollTop = scr;
+  if (S.v === 'editor') { const T = R.querySelector('.tabs'); T.scrollLeft = Object.keys(TABS).indexOf(S.tab) > 2 ? 400 : 0;
+    const opts = R.querySelector(".opts"), next = STEPS.find(x => x[0] > t - .5 && x[2] === S.tab), key = next && Object.entries(next[1])[0].join(":");
+    const btn = key && opts.querySelector(`[data-a="set:${key}"]`);
+    if (btn) { opts.scrollTop = Math.max(0, btn.offsetTop + btn.offsetHeight - opts.offsetTop - opts.clientHeight + 16) * E((t - next[0] + .75) / .35);
+      if (tap) { const d = R.querySelector(".dev"), a = d.getBoundingClientRect(), b = btn.getBoundingClientRect(), z = a.width / d.offsetWidth; d.insertAdjacentHTML("beforeend", `<div class="tap" style="left:${(b.left + b.width / 2 - a.left) / z}px;top:${(b.top + b.height / 2 - a.top) / z}px;opacity:${tap[1]}"></div>`); } } }
+  return DUR;
+}
+</script></body></html>

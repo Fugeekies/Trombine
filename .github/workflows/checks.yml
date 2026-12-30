@@ -1,0 +1,19 @@
+name: Checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  push:
+    branches: [main]
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    uses: Fugeekies/CI-Tools/.github/workflows/checks.yml@v2
+    with:
+      pr-title: true
+      links: true
+      # guide: docs/guide
