@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
@@ -36,11 +37,11 @@ import io.github.fugeekies.trombine.ui.rgb
 
 private const val MAX_DETAIL = 200
 
-/** Writes a new detail, or changes [initial]. */
+/** Writes a new detail, in [category] when one is open, or changes [initial]. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DetailPanel(initial: Detail?, onSave: (Detail) -> Unit, onDelete: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
-    var kind by rememberSaveable { mutableStateOf(initial?.kind ?: DetailKind.GIFT) }
+fun DetailPanel(initial: Detail?, category: Category?, onSave: (Detail) -> Unit, onDelete: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    var kind by rememberSaveable { mutableStateOf(initial?.kind ?: category?.kinds?.first() ?: DetailKind.GIFT) }
     var text by rememberSaveable { mutableStateOf(initial?.text.orEmpty()) }
     var swatch by rememberSaveable { mutableStateOf(initial?.color) }
     val focus = remember { FocusRequester() }
@@ -55,7 +56,9 @@ fun DetailPanel(initial: Detail?, onSave: (Detail) -> Unit, onDelete: () -> Unit
             RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
         }
         FlowRow(Modifier.selectableGroup(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
-            DetailKind.entries.forEach { option ->
+            // A note already written can move to another category.
+            val choices = if (initial == null && category != null) category.kinds else DetailKind.entries
+            choices.forEach { option ->
                 val on = option == kind
                 val chip = RoundedCornerShape(14.dp)
                 Box(
@@ -82,7 +85,7 @@ fun DetailPanel(initial: Detail?, onSave: (Detail) -> Unit, onDelete: () -> Unit
             PlainField(
                 text, { text = it.take(MAX_DETAIL) }, stringResource(R.string.detail_label), Modifier.weight(1f).focusRequester(focus),
                 hint = stringResource(R.string.detail_hint), singleLine = false,
-                keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done), actions = KeyboardActions(onDone = { save() }),
+                keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, keyboardType = if (kind == DetailKind.PHONE) KeyboardType.Phone else KeyboardType.Text, imeAction = ImeAction.Done), actions = KeyboardActions(onDone = { save() }),
             )
             RoundButton(Glyph.CHECK, stringResource(R.string.save_detail), ::save)
         }

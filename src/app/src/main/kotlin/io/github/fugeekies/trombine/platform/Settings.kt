@@ -3,7 +3,7 @@ package io.github.fugeekies.trombine.platform
 import android.content.Context
 import java.time.LocalDate
 
-/** The two switches and the last day the reminders ran. */
+/** The choices of the settings screen and the last day the reminders ran. */
 class Settings(context: Context) {
     private val store = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
@@ -14,6 +14,11 @@ class Settings(context: Context) {
     var lock: Boolean
         get() = store.getBoolean("lock", false)
         set(value) = store.edit().putBoolean("lock", value).apply()
+
+    /** Sheets in folders rather than in tabs. */
+    var folders: Boolean
+        get() = store.getBoolean("folders", false)
+        set(value) = store.edit().putBoolean("folders", value).apply()
 
     var lastReminderCheck: LocalDate?
         get() = store.getLong("last-reminder-check", Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE }?.let(LocalDate::ofEpochDay)

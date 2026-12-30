@@ -14,7 +14,8 @@ val INES = Friend(
     Look(SkinTone.GOLDEN, Face.HEART, Hair.CURLY, HairColor.BROWN, EyeColor.GREEN, Mouth.LAUGH, mark = Mark.EARRINGS, top = Top.STRIPES, topColor = ClothColor.CORAL, height = 164, build = 30),
     d(ALLERGY, "Arachides", "Poils de chat") + d(LIKES_EATING, "Ramen", "Tarte au citron") + d(DISLIKES, "Coriandre") +
         Detail(COLOR, "Vert sapin", 0x1f6b4a) + Detail(COLOR, "Corail", 0xff6f5e) + d(SIZE, "Haut M", "Pointure 38") + d(HOBBY, "Escalade", "Poterie") +
-        Detail(GIFT, "Cours de tournage") + Detail(GIFT, "Sac à magnésie", done = true) + d(NOTE, "Sa sœur s’appelle Lina", "Déteste être en retard"),
+        Detail(GIFT, "Cours de tournage") + Detail(GIFT, "Sac à magnésie", done = true) + d(NOTE, "Sa sœur s’appelle Lina", "Déteste être en retard") +
+        d(PHONE, "06 39 98 12 04") + d(ADDRESS, "12 rue des Lilas, 69003 Lyon"),
 )
 
 val FRIENDS = listOf(

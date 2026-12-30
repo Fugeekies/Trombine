@@ -58,6 +58,7 @@ class MainActivity : FragmentActivity() {
     private var today by mutableStateOf(LocalDate.now())
     private var reminders by mutableStateOf(false)
     private var lock by mutableStateOf(false)
+    private var folders by mutableStateOf(false)
     private var toImport by mutableStateOf<List<Friend>?>(null)
 
     /** The file picker is another app: coming back from it must not ask for the code again. */
@@ -83,6 +84,7 @@ class MainActivity : FragmentActivity() {
         val bars = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(bars, bars)
         reminders = app.settings.reminders
+        folders = app.settings.folders
         // A phone whose code was removed can no longer ask for it: the sheets must stay reachable.
         lock = app.settings.lock && AppLock.available(this)
         applySecrecy()
@@ -91,7 +93,7 @@ class MainActivity : FragmentActivity() {
             TrombineTheme {
                 if (lock && !model.unlocked) LockScreen(::unlock)
                 else {
-                    TrombineApp(model, today, SettingsActions(reminders, lock, ::pickExport, ::pickImport, ::switchReminders, ::switchLock))
+                    TrombineApp(model, today, SettingsActions(reminders, lock, ::pickExport, ::pickImport, ::switchReminders, ::switchLock, folders, ::chooseFolders))
                     toImport?.let { ImportDialog(it) }
                     if (model.saveFailed) {
                         LaunchedEffect(Unit) {
@@ -139,6 +141,11 @@ class MainActivity : FragmentActivity() {
             app.settings.lock = on
             applySecrecy()
         }
+    }
+
+    private fun chooseFolders(on: Boolean) {
+        folders = on
+        app.settings.folders = on
     }
 
     /** With the lock on, the sheets do not show in the list of recent apps either. */

@@ -74,6 +74,20 @@
     <string name="kind_hobby">Passe-temps</string>
     <string name="kind_gift">Idées cadeaux</string>
     <string name="kind_note">En vrac</string>
+    <string name="kind_phone">Téléphone</string>
+    <string name="kind_address">Adresse</string>
+
+    <!-- Rangement de la fiche -->
+    <string name="category_tastes">Goûts</string>
+    <string name="category_sizes">Tailles</string>
+    <string name="category_gifts">Cadeaux</string>
+    <string name="category_notes">Notes</string>
+    <string name="category_contact">Contact</string>
+    <string name="nothing_yet">Rien pour l’instant.</string>
+    <string name="back_to_sheet">Retour à la fiche</string>
+    <string name="call">Appeler</string>
+    <string name="directions">Itinéraire</string>
+    <string name="no_app">Aucune application du téléphone ne sait faire ça.</string>
 
     <!-- Liens entre amis -->
     <string name="links_title">Liens</string>
@@ -238,6 +252,11 @@
     <string name="import_done">Fiches reprises.</string>
     <string name="import_failed">Ce fichier n’est pas une sauvegarde de Trombine, ou il vient d’une version plus récente.</string>
     <string name="save_failed">Tes changements n’ont pas pu être enregistrés. Vérifie qu’il reste de la place sur le téléphone.</string>
+    <string name="sheet_style_title">Rangement des fiches</string>
+    <string name="style_tabs">Onglets</string>
+    <string name="style_folders">Pochettes</string>
+    <string name="style_tabs_text">Une catégorie à la fois</string>
+    <string name="style_folders_text">Un aperçu de chaque catégorie</string>
     <string name="reminders_title">Rappels d’anniversaire</string>
     <string name="reminders_text">7 jours avant, puis le jour même</string>
     <string name="reminders_denied">Autorise les notifications de Trombine dans les réglages du téléphone.</string>

@@ -14,6 +14,10 @@ Clean Architecture, un module Gradle par couche. Décisions dans [`adr/`](adr/00
 
 Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` ne changera plus), son dessin dans `CharacterDrawing.kt`, son nom dans `Labels.kt` et `strings.xml`. Le compilateur signale les oublis.
 
+## La fiche
+
+`Category.kt` répartit les sortes de détails (`DetailKind`) en six catégories. `SheetLayouts.kt` les montre en onglets ou en pochettes, avec la même liste (`DetailList.kt`) ; le choix est gardé dans `Settings`. Une nouvelle sorte de détail va dans une catégorie, sinon elle ne s'affiche nulle part : `CategoryTest` le vérifie.
+
 ## Les liens entre amis
 
 Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link.kt`, les changent toujours ensemble ; ne jamais modifier `Friend.links` à la main. À la lecture d'un fichier, `withMendedLinks()` retire les liens vers personne et rétablit le côté manquant.
@@ -31,4 +35,4 @@ Un fichier illisible est mis de côté, jamais écrasé, et l'écran d'accueil l
 - Pas de permission Internet, vérifié par un test.
 - Rien dans la sauvegarde automatique de Google ; `friends.json` suit seulement un transfert direct vers un nouveau téléphone (Android 12 et plus).
 - Notifications : sur un téléphone verrouillé, ni prénom ni cadeau. Avec le verrouillage de Trombine, les idées cadeaux n'y sont jamais.
-- Une sauvegarde est un fichier JSON lisible, non chiffré : l'application le dit au moment de l'enregistrer.
+- Une sauvegarde est un fichier JSON lisible, non chiffré, téléphones et adresses compris : l'application le dit au moment de l'enregistrer.

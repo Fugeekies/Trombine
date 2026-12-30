@@ -2,9 +2,12 @@ package io.github.fugeekies.trombine.ui.settings
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -15,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -34,6 +38,8 @@ data class SettingsActions(
     val onImport: () -> Unit = {},
     val onReminders: (Boolean) -> Unit = {},
     val onLock: (Boolean) -> Unit = {},
+    val folders: Boolean = false,
+    val onFolders: (Boolean) -> Unit = {},
 )
 
 @Composable
@@ -48,10 +54,31 @@ fun SettingsScreen(actions: SettingsActions) {
             }
             Line(R.string.export_title, R.string.export_text, Modifier.clickable(role = Role.Button, onClick = actions.onExport))
             Line(R.string.import_title, R.string.import_text, Modifier.clickable(role = Role.Button, onClick = actions.onImport))
+            SheetStyle(actions.folders, actions.onFolders)
             Line(R.string.reminders_title, R.string.reminders_text, Modifier.toggleable(actions.reminders, role = Role.Switch, onValueChange = actions.onReminders), actions.reminders)
             Line(R.string.lock_title, R.string.lock_text, Modifier.toggleable(actions.lock, role = Role.Switch, onValueChange = actions.onLock), actions.lock)
         }
     }
+}
+
+@Composable
+private fun SheetStyle(folders: Boolean, onChoose: (Boolean) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 14.dp)) {
+        Text(stringResource(R.string.sheet_style_title), fontWeight = FontWeight.Bold)
+        Text(stringResource(if (folders) R.string.style_folders_text else R.string.style_tabs_text), color = Palette.Muted, fontSize = 15.sp)
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp).selectableGroup(), Arrangement.spacedBy(8.dp)) {
+            listOf(false to R.string.style_tabs, true to R.string.style_folders).forEach { (value, label) ->
+                val on = value == folders
+                val shape = RoundedCornerShape(16.dp)
+                Box(
+                    Modifier.weight(1f).heightIn(min = 48.dp).clip(shape).background(if (on) Palette.Selected else Palette.Field)
+                        .border(3.dp, if (on) Palette.Blue else Color.Transparent, shape).selectable(on, role = Role.RadioButton) { onChoose(value) }.padding(8.dp),
+                    Alignment.Center,
+                ) { Text(stringResource(label), fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
+    HorizontalDivider(thickness = 2.dp, color = Palette.Field)
 }
 
 @Composable

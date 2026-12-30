@@ -10,6 +10,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,7 +43,8 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
     val open = model.open
     BackHandler(open != null || model.tab != Tab.FRIENDS || model.query.isNotEmpty()) { model.back() }
     // The colour of the sheet goes up behind the clock.
-    val top = if (open != null && !model.drawing) open.card.color else Color.White
+    var sheetTop by remember(open?.id) { mutableStateOf(open?.card?.color ?: Color.White) }
+    val top = if (open != null && !model.drawing) sheetTop else Color.White
     Box(Modifier.fillMaxSize().background(Color.White), Alignment.TopCenter) {
         Spacer(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.safeDrawing).background(top))
         Column(Modifier.fillMaxSize().safeDrawingPadding().widthIn(max = 600.dp)) {
@@ -50,7 +55,7 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
                     model::undo, model::randomLook, model::finishDrawing,
                 )
                 open != null -> SheetScreen(
-                    open, friends, today, { change -> model.update(open.id, change) }, { id, kinds -> model.link(open.id, id, kinds) },
+                    open, friends, today, settings.folders, { sheetTop = it }, { change -> model.update(open.id, change) }, { id, kinds -> model.link(open.id, id, kinds) },
                     model::openLinked, model::draw, { model.back() },
                 ) { model.delete(open.id) }
                 else -> {

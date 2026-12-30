@@ -36,7 +36,8 @@ En français, dans `docs/`. La feuille de route est dans `docs/roadmap.md`, à j
 
 ## Règles métier
 
-- Une allergie est toujours mise en évidence, en rouge, dans la fiche et dans la recherche.
+- Une allergie est toujours mise en évidence, en rouge, dans la recherche et dans son propre groupe de la fiche (décision du 30/12/2026, sans bandeau).
+- Appeler et chercher un itinéraire passent par les autres applications du téléphone : Trombine n'a ni permission d'appel, ni Internet.
 - La recherche ignore les accents et les majuscules, et porte aussi sur l'apparence (« yeux verts »).
 - Un lien entre deux amis existe toujours sur les deux fiches, dans le bon sens (parent d'un côté, enfant de l'autre). Deux amis ont au plus un lien de famille et un lien de relation.
 - Une option de dessin ne change jamais de nom enregistré : les fiches existantes doivent rester lisibles.
