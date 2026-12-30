@@ -4,12 +4,12 @@ Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés s
 
 ## À faire
 
-### Jalon 4 — Liens entre les amis
-Voir qui est de la famille de qui, et qui est proche de qui, sans le noter deux fois.
-- [x] **Liens de famille :** parent, enfant, frère ou sœur, grand-parent, petit-enfant, oncle ou tante, neveu ou nièce, cousin ou cousine.
-- [x] **Liens de relation :** en couple, amis très proches, connaissances.
-- [x] **Des deux côtés :** un lien noté sur une fiche apparaît sur l'autre, dans le bon sens.
-- [x] **Fiche et recherche :** ouvrir l'ami lié d'un toucher, chercher « couple » ou « cousin ».
+### Jalon 5 — Une fiche bien rangée
+Garder une fiche lisible même avec beaucoup de notes. Choix fait sur maquette le 30/12/2026 : les onglets d'office, les pochettes en option.
+- [ ] **Onglets :** Goûts, Tailles, Cadeaux, Notes et Contact, chacun avec son trombone de couleur. Les allergies restent visibles au-dessus.
+- [ ] **Pochettes :** un aperçu de chaque catégorie, au choix dans Réglages.
+- [ ] **Contact :** téléphone et adresse, avec « Appeler » et « Itinéraire ».
+- [ ] **En-tête :** cheveux, yeux et taille ne sont plus écrits à côté du personnage.
 - [ ] **Essai sur un téléphone.**
 
 ### Jalon 1 — Première version Android
@@ -38,4 +38,10 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 
 ## Terminés
 
-Aucun pour l'instant.
+### Jalon 4 — Liens entre les amis — 30/12/2026 · PR [#2](https://github.com/Fugeekies/Trombine/pull/2)
+Voir qui est de la famille de qui, et qui est proche de qui, sans le noter deux fois.
+- [x] **Liens de famille :** parent, enfant, frère ou sœur, grand-parent, petit-enfant, oncle ou tante, neveu ou nièce, cousin ou cousine.
+- [x] **Liens de relation :** en couple, amis très proches, connaissances.
+- [x] **Des deux côtés :** un lien noté sur une fiche apparaît sur l'autre, dans le bon sens.
+- [x] **Fiche et recherche :** ouvrir l'ami lié d'un toucher, chercher « couple » ou « cousin ».
+- [x] **Essai sur un téléphone.**

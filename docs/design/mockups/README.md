@@ -4,6 +4,7 @@ Dessinées le 30/12/2026. Les amis montrés sont inventés.
 
 - `index.html` : la page de présentation, avec un téléphone cliquable.
 - `film.mp4` : 25 secondes, 1080 × 1920, sans son.
+- `fiche.html` : les deux rangements de la fiche, onglets et pochettes. Elle remplace la fiche de `index.html`.
 - `avatar.js` dessine les personnages et le logo, `app.js` et `app.css` les écrans : la page, les images et le film partent du même code.
 - Tout régénérer (Chrome et ffmpeg) : `pwsh scripts/render-mockups.ps1 -Film`. Sans `-Film`, seulement les images.
 

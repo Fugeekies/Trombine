@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche Trombine, deux propositions</title>
+<meta name="claude:search" content="Deux maquettes cliquables, côte à côte, de la fiche d’un ami dans l’application Trombine : des onglets avec des trombones de couleur, ou cinq pochettes à ouvrir. On touche les onglets, on coche un cadeau, on voit téléphone et adresse, on ajoute une note et on compare une fiche peu remplie et une fiche très remplie. Style illustré, jaune et bleu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#ffd23f;color:#221a3d;color-scheme:light;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredoka,Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:30px}main p{margin:10px 0;max-width:62ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 34px}.pick button{font:inherit;font-weight:700;color:inherit;min-height:46px;border:0;border-radius:23px;padding:0 20px;background:#fff;cursor:pointer}.pick .on{background:#221a3d;color:#fff}.pick button:focus-visible{outline:3px solid #3d5af1;outline-offset:3px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,384px),1fr));gap:44px 32px}.duo>section{display:grid;justify-items:center;align-content:start;gap:16px}.duo .txt{width:min(384px,100%);min-height:136px}.dev{width:min(384px,100%)}
+.good{background:#fff;border-radius:18px;padding:14px 18px;width:min(384px,100%)}.good b{font:600 19px Fredoka,sans-serif}
+/* Sheet shared by both proposals: no more description beside the character */
+.fx{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:var(--c);position:relative}.fx::-webkit-scrollbar{display:none}
+.tp{display:flex;gap:10px;padding:8px 18px 0;flex:none}.tp .rd:nth-child(2){margin-left:auto}
+.wh{display:flex;height:214px;padding:0 18px;flex:none;overflow:hidden}.wh>div{flex:1;padding-top:22px}.wh>i{width:160px;margin:-14px -4px 0 0;flex:none}.scr .wh h3{font-size:42px;margin-bottom:4px}.scr .wh p{margin-bottom:8px;line-height:1.3}
+.scr .lk{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:22px;height:44px;padding:0 12px 0 5px;font-weight:700;font-size:14px;color:#221a3d}.scr .lk i{width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid #fff}.lk i+i{margin-left:-16px}
+.al1{margin:0 18px;background:#c9241a;color:#fff;border-radius:16px;padding:9px 14px;font-weight:700;flex:none;position:relative;z-index:1}
+.ln{background:rgba(255,255,255,.75);border-radius:14px;padding:9px 13px;font-weight:600;display:flex;align-items:center;gap:9px}.ln u{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff}.wrap{display:flex;flex-wrap:wrap;gap:8px}.col{display:grid;gap:8px}
+.pp h4{margin:0 0 8px}.pp section{margin-bottom:20px}.scr .fab.k{z-index:3}.scr .none{padding:4px 0!important}
+.ct{background:rgba(255,255,255,.75);border-radius:18px;padding:12px 13px;font-weight:600;display:grid;gap:10px;margin-bottom:8px}.scr .ct button{height:44px;border-radius:22px;background:#128a5e;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+/* A: index tabs */
+.tb{display:flex;gap:3px;padding:34px 6px 0;flex:none;position:sticky;top:-26px;z-index:2;background:linear-gradient(transparent 30px,var(--c) 0)}.wh+.tb{margin-top:-34px;background:none}.wh:has(+.tb){height:236px}.scr .tb button{flex:1;height:52px;border-radius:16px 16px 0 0;text-align:center;font-weight:700;font-size:13px;position:relative;opacity:.72;padding-top:12px}.scr .tb .on{opacity:1;height:58px;margin-top:-6px;font-size:14px;padding-top:16px}
+.scr .tb svg.clip{left:50%;margin-left:-10px;width:20px;top:-22px}.scr .tb .on svg.clip{width:26px;margin-left:-13px;top:-28px}
+.pp{flex:1 0 auto;padding:22px 18px 96px;min-height:300px}
+/* B: folders */
+.fo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:30px 16px 96px;background:#fff;border-radius:30px 30px 0 0;margin-top:-18px;padding-top:44px;flex:1 0 auto;align-content:start}
+.scr .fo button{border-radius:20px;padding:20px 14px 12px;height:116px;position:relative;display:flex;flex-direction:column;justify-content:flex-start}.scr .fo svg.clip{left:14px;top:-16px;width:22px}
+.scr .fo button:last-child{grid-column:1/-1;height:88px}.fo b{font:600 18px/1.2 Fredoka,sans-serif;display:flex;justify-content:space-between}.fo b span{font:700 14px/22px Figtree,sans-serif;background:#fff;border-radius:11px;padding:0 9px}.scr .fo em{font-size:14px;line-height:1.35;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.op{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:var(--k)}.oh{display:flex;align-items:center;gap:12px;padding:10px 18px 14px;position:sticky;top:0;background:var(--k);z-index:1}.oh h3{flex:1}.oh i{width:52px}.scr .oh svg.clip{position:static;width:26px}.op .pp{padding-top:8px}
+@media(prefers-reduced-motion:no-preference){.op{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+</style></head><body><main>
+<h1>Deux façons de ranger la fiche</h1>
+<p>Touche les onglets, les pochettes, les cadeaux et « Noter » : les deux téléphones répondent. Les amis sont inventés. Les autres boutons sont là pour le décor.</p>
+<div class="pick" id="pick"></div>
+<div class="duo">
+<section><div class="txt"><h2>A. Les onglets</h2><p>Ton idée. Chaque onglet tient par son trombone de couleur, et la feuille prend sa couleur. On voit une seule catégorie à la fois.</p></div><div class="dev" id="A"></div>
+<div class="good"><b>Son point fort</b><br>Un seul toucher pour passer d’une catégorie à l’autre.<br><b>Sa limite</b><br>Ce qu’il y a dans les autres onglets reste caché.</div></section>
+<section><div class="txt"><h2>B. Les pochettes</h2><p>Mon idée. Cinq pochettes montrent un aperçu et un nombre. Un toucher ouvre la pochette en grand, avec toute la place pour ses notes.</p></div><div class="dev" id="B"></div>
+<div class="good"><b>Son point fort</b><br>Toute la fiche se voit d’un coup d’œil, même avec 30 notes.<br><b>Sa limite</b><br>Il faut revenir en arrière pour changer de pochette.</div></section>
+</div>
+</main>
+<script src="avatar.js"></script><script src="app.js"></script><script>
+{
+  Object.assign(KIND, { tel: ["Téléphone", "#c5efda"], adresse: ["Adresse", "#c5efda"] });
+  // Numbers from the range kept for fiction, invented addresses.
+  const WHERE = { ines: [["tel", "06 39 98 12 04"], ["adresse", "12 rue des Lilas, 69003 Lyon"]], malo: [["tel", "06 39 98 45 31"], ["adresse", "8 quai du Canal, 44000 Nantes"]] };
+  const DO = { tel: ["Appeler", "M6 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 6a2 2 0 0 1 2-2"], adresse: ["Itinéraire", "M12 21c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4"] };
+  const G = [
+    ['Goûts', '#ffe9a8', '#e09a00', ['mange', 'evite', 'loisir', 'couleur']],
+    ['Tailles', '#ddd2ff', '#7a4be0', ['taille']],
+    ['Cadeaux', '#ffd0df', '#ff5a4e', ['cadeau']],
+    ['Notes', '#d3e8fd', '#3d5af1', ['note']],
+    ['Contact', '#c5efda', '#128a5e', ['tel', 'adresse']],
+  ];
+  const MORE = [['mange', 'Pad thaï'], ['mange', 'Fromage de chèvre'], ['mange', 'Glace pistache'], ['evite', 'Olives'], ['evite', 'Films d’horreur'], ['taille', 'Pantalon 40'], ['taille', 'Bague 54'], ['loisir', 'Randonnée'], ['loisir', 'Karaoké'], ['cadeau', 'Carnet de croquis'], ['cadeau', 'Place de concert'], ['cadeau', 'Bougie au figuier'], ['note', 'Nouveau travail depuis octobre'], ['note', 'Rêve d’aller au Japon'], ['note', 'Ne boit plus de café'], ['note', 'Son chat s’appelle Pixel']].map(([k, t]) => ({ k, t }));
+  const CASES = [['Fiche très remplie', 'ines', MORE], ['Fiche normale', 'malo', []], ['Fiche vide', 'jules', null]];
+  const LINKS = { ines: ['theo', 'malo'], malo: ['ines'], jules: [] };
+  const byId = id => FRIENDS.find(f => f.id === id), phones = [];
+  const make = c => { const f = clone(byId(CASES[c][1])); f.info = CASES[c][2] ? f.info.concat(clone(CASES[c][2]), WHERE[f.id].map(([k, t]) => ({ k, t }))) : []; return f; };
+  const items = (f, ks) => f.info.map((i, n) => ({ ...i, n })).filter(i => ks.includes(i.k));
+  const head = f => { const b = birthday(f), l = LINKS[f.id]; return `<div class="tp"><button class="rd" aria-label="Retour">${ic(I.back)}</button><button class="rd" aria-label="Modifier l’identité">${ic(I.gear)}</button><button class="pill">${ic(I.pen, 18)} Dessiner</button></div>
+    <div class="wh"><div><h3>${esc(f.name)}</h3>${f.nick ? `<p>« ${esc(f.nick)} »</p>` : ''}<p><b>${b.text}</b><br>${b.age} ans ${inDays(b.days)}</p><button class="lk"${l.length ? '' : ' style="padding-left:14px"'}>${l.map(x => `<i style="background:${byId(x).bg}">${avatar(byId(x).a, { crop: 'bust' })}</i>`).join('')}${l.length ? `${l.length} lien${l.length > 1 ? 's' : ''}` : 'Ajouter un lien'}</button></div><i>${avatar(f.a)}</i></div>
+    ${(a => a.length ? `<div class="al1">Allergies : ${a.map(i => esc(i.t)).join(', ')}</div>` : '')(items(f, ['allergie']))}`; };
+  const list = (f, ks) => ks.map(k => { const it = items(f, [k]); if (!it.length) return '';
+    const body = k === 'cadeau' ? it.map(i => `<button class="gift ${i.ok ? 'ok' : ''}" data-a="gift:${i.n}"><u>${i.ok ? ic(I.check, 16) : ''}</u>${esc(i.t)}</button>`).join('')
+      : DO[k] ? it.map(i => `<div class="ct"><span>${esc(i.t)}</span><button aria-label="${DO[k][0]} : ${esc(i.t)}">${ic(DO[k][1], 20)} ${DO[k][0]}</button></div>`).join('')
+      : `<div class="${k === 'note' ? 'col' : 'wrap'}">${it.map(i => `<span class="ln">${i.c ? `<u style="background:${i.c}"></u>` : ''}${esc(i.t)}</span>`).join('')}</div>`;
+    return `<section>${ks.length > 1 ? `<h4>${KIND[k][0]}</h4>` : ''}${body}</section>`; }).join('') || '<p class="none">Rien pour l’instant.</p>';
+  const adder = S => { const ks = S.open == null ? Object.keys(KIND) : G[S.open][3].concat('allergie');
+    return S.add ? `<form class="add" style="z-index:4"><div class="chips">${ks.map(k => `<button type="button" data-a="kind:${k}" class="${S.add === k ? 'on' : ''}" style="background:${KIND[k][1]}">${KIND[k][0]}</button>`).join('')}</div><div class="line"><input value="" placeholder="Écris un détail…" aria-label="Détail à noter" autocomplete="off"><button class="rd" aria-label="Ajouter">${ic(I.check)}</button></div></form>`
+      : `<button class="fab k" data-a="kind:${S.open == null ? 'cadeau' : G[S.open][3][0]}">${ic(I.plus, 20)} Noter un détail</button>`; };
+  const bar = c => `<div class="bar" style="background:${c}"><span>9:41</span><span class="bat"></span></div>`;
+  const VIEW = {
+    A: S => { const [, bg, , ks] = G[S.open]; return `${bar(S.f.bg)}<div class="fx" style="--c:${S.f.bg}">${head(S.f)}<div class="tb" role="tablist">${G.map(([t, c, k], i) => `<button role="tab" aria-selected="${i === S.open}" data-a="open:${i}" class="${i === S.open ? 'on' : ''}" style="background:${c}">${clipIcon(k)}${t}</button>`).join('')}</div><div class="pp" style="background:${bg}">${list(S.f, ks)}</div></div>${adder(S)}`; },
+    B: S => { if (S.open != null) { const [t, bg, k, ks] = G[S.open]; return `${bar(bg)}<div class="op" style="--k:${bg}"><div class="oh"><button class="rd" data-a="open:" aria-label="Retour à la fiche">${ic(I.back)}</button><h3>${t}</h3>${clipIcon(k)}<i>${avatar(S.f.a, { crop: 'bust' })}</i></div><div class="pp">${list(S.f, ks)}</div></div>${adder(S)}`; }
+      return `${bar(S.f.bg)}<div class="fx" style="--c:${S.f.bg}">${head(S.f)}<div class="fo">${G.map(([t, c, k, ks], i) => { const it = items(S.f, ks).filter(x => !x.ok).sort((a, b) => ks.indexOf(a.k) - ks.indexOf(b.k)); return `<button data-a="open:${i}" style="background:${c}">${clipIcon(k)}<b>${t}${it.length ? `<span>${it.length}</span>` : ''}</b><em>${it.map(x => esc(x.t)).join(', ') || 'Rien pour l’instant'}</em></button>`; }).join('')}</div></div>${adder(S)}`; },
+  };
+  for (const id of ['A', 'B']) {
+    const el = document.getElementById(id), S = { f: make(0), open: id === 'A' ? 0 : null, add: null };
+    const draw = keep => { const s = el.querySelector('.fx,.op'), y = s?.scrollTop; el.innerHTML = `<div class="scr">${VIEW[id](S)}</div>`; if (keep && y) el.querySelector('.fx,.op').scrollTop = y; };
+    el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const [t, x] = b.dataset.a.split(':'), v = el.querySelector('input')?.value || '';
+      if (t === 'open') { S.open = x === '' ? null : +x; S.add = null; } if (t === 'kind') S.add = x; if (t === 'gift') S.f.info[+x].ok = !S.f.info[+x].ok;
+      draw(t !== 'open' || id === 'A'); if (t === 'kind') { const i = el.querySelector('input'); i.value = v; i.focus({ preventScroll: true }); } });
+    el.addEventListener('submit', e => { e.preventDefault(); const t = el.querySelector('input').value.trim(); if (t) S.f.info.push({ k: S.add, t }); S.add = null; draw(true); });
+    phones.push(c => { S.f = make(c); S.add = null; S.open = id === 'A' ? 0 : null; draw(); }); draw();
+  }
+  const pick = document.getElementById('pick'), show = c => { pick.innerHTML = CASES.map(([t], i) => `<button data-c="${i}" class="${i === c ? 'on' : ''}" aria-pressed="${i === c}">${t}</button>`).join(''); };
+  pick.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { show(+b.dataset.c); phones.forEach(p => p(+b.dataset.c)); pick.querySelector('.on').focus(); } });
+  show(0);
+}
+</script></body></html>
