@@ -75,6 +75,34 @@
     <string name="kind_gift">Idées cadeaux</string>
     <string name="kind_note">En vrac</string>
 
+    <!-- Liens entre amis -->
+    <string name="links_title">Liens</string>
+    <plurals name="links">
+        <item quantity="one">%d lien</item>
+        <item quantity="many">%d liens</item>
+        <item quantity="other">%d liens</item>
+    </plurals>
+    <string name="add_link">Ajouter un lien</string>
+    <string name="edit_link">Modifier le lien avec %s</string>
+    <string name="delete_link">Supprimer ce lien</string>
+    <string name="open_sheet">Ouvrir la fiche</string>
+    <string name="link_choose">Un lien avec qui ?</string>
+    <string name="link_question">Qui est %1$s pour %2$s ?</string>
+    <string name="link_filter">Chercher un ami</string>
+    <string name="link_family">Famille</string>
+    <string name="link_relation">Relation</string>
+    <string name="link_parent">Parent</string>
+    <string name="link_child">Enfant</string>
+    <string name="link_sibling">Frère ou sœur</string>
+    <string name="link_grandparent">Grand-parent</string>
+    <string name="link_grandchild">Petit-enfant</string>
+    <string name="link_uncle_aunt">Oncle ou tante</string>
+    <string name="link_nephew_niece">Neveu ou nièce</string>
+    <string name="link_cousin">Cousin ou cousine</string>
+    <string name="link_couple">En couple</string>
+    <string name="link_close_friends">Amis très proches</string>
+    <string name="link_acquaintances">Connaissances</string>
+
     <!-- Éditeur -->
     <string name="undo">Annuler</string>
     <string name="random">Au hasard</string>

@@ -40,7 +40,7 @@ private val WELCOME = Look(SkinTone.GOLDEN, Face.HEART, Hair.CURLY, eyes = EyeCo
 @Composable
 fun HomeScreen(friends: List<Friend>, query: String, damaged: Boolean, today: LocalDate, onQuery: (String) -> Unit, onOpen: (String) -> Unit, onCreate: () -> Unit) {
     val resources = LocalResources.current
-    val results = remember(friends, query) { search(friends, query) { searchableTraits(resources, it) } }
+    val results = remember(friends, query) { search(friends, query, { resources.getString(it.label()) }) { searchableTraits(resources, it) } }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             Image(painterResource(R.drawable.logo), null, Modifier.size(40.dp))
@@ -61,7 +61,7 @@ fun HomeScreen(friends: List<Friend>, query: String, damaged: Boolean, today: Lo
             when {
                 query.isNotBlank() -> {
                     if (results.isEmpty()) full { Text(stringResource(R.string.search_nobody), Modifier.padding(horizontal = 6.dp, vertical = 20.dp), Palette.Muted) }
-                    items(results, key = { it.friend.id }, span = { GridItemSpan(maxLineSpan) }) { ResultRow(it, onOpen) }
+                    items(results, key = { it.friend.id }, span = { GridItemSpan(maxLineSpan) }) { ResultRow(it, friends, onOpen) }
                 }
                 friends.isEmpty() -> full { Welcome(damaged, onCreate) }
                 else -> {
@@ -106,7 +106,7 @@ private fun NextBirthdayCard(friend: Friend, next: NextBirthday, onOpen: (String
 }
 
 @Composable
-private fun ResultRow(result: SearchResult, onOpen: (String) -> Unit) {
+private fun ResultRow(result: SearchResult, friends: List<Friend>, onOpen: (String) -> Unit) {
     val resources = LocalResources.current
     val friend = result.friend
     BustRow(friend, friend.card.color, { onOpen(friend.id) }, Modifier.padding(bottom = 10.dp), 104) {
@@ -115,6 +115,7 @@ private fun ResultRow(result: SearchResult, onOpen: (String) -> Unit) {
             val (kind, text) = when (match) {
                 is Match.InDetail -> resources.getString(match.detail.kind.label()) to match.detail.text
                 is Match.InLook -> resources.getString(R.string.match_look) to match.text
+                is Match.InLink -> resources.getString(match.link.kind.label()) to friends.first { it.id == match.link.friendId }.displayName(resources)
                 Match.InName -> resources.getString(R.string.match_name) to friend.nickname.ifBlank { friend.name }
             }
             val allergy = match is Match.InDetail && match.detail.kind == DetailKind.ALLERGY

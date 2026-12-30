@@ -14,7 +14,7 @@ class FriendsFileTest {
             "f$it", "Zoé \"$it\"", "n", Birthday(1 + it % 28, 1 + it % 12, if (it % 2 == 0) null else 1990), CardColor.entries[it % 6],
             Look.random(Random(it)), DetailKind.entries.map { k -> Detail(k, "ligne\n$k", 0x1f6b4a.takeIf { _ -> k == DetailKind.COLOR }, it % 3 == 0) },
         )
-    }
+    }.link("f1", "f2", listOf(LinkKind.PARENT, LinkKind.CLOSE_FRIENDS)).link("f7", "f1", listOf(LinkKind.COUPLE))
 
     @AfterTest fun clean() { directory.deleteRecursively() }
 
@@ -44,5 +44,10 @@ class FriendsFileTest {
         val friend = FriendsJson.read(text).single()
         assertEquals(Detail(DetailKind.NOTE, "Vélo"), friend.details.single())
         assertEquals(Look(height = 200), friend.look)
+    }
+
+    @Test fun `a link of a later version is left out`() {
+        val linked = listOf(Friend("a"), Friend("b")).link("a", "b", listOf(LinkKind.COUSIN))
+        assertEquals(listOf(Friend("a"), Friend("b")), FriendsJson.read(FriendsJson.write(linked).replace("cousin", "later")))
     }
 }

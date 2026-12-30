@@ -38,6 +38,7 @@ En français, dans `docs/`. La feuille de route est dans `docs/roadmap.md`, à j
 
 - Une allergie est toujours mise en évidence, en rouge, dans la fiche et dans la recherche.
 - La recherche ignore les accents et les majuscules, et porte aussi sur l'apparence (« yeux verts »).
+- Un lien entre deux amis existe toujours sur les deux fiches, dans le bon sens (parent d'un côté, enfant de l'autre). Deux amis ont au plus un lien de famille et un lien de relation.
 - Une option de dessin ne change jamais de nom enregistré : les fiches existantes doivent rester lisibles.
 
 ## Conventions

@@ -63,6 +63,27 @@ fun DetailKind.label(): Int = when (this) {
     DetailKind.NOTE -> R.string.kind_note
 }
 
+@StringRes
+fun LinkGroup.label(): Int = when (this) {
+    LinkGroup.FAMILY -> R.string.link_family
+    LinkGroup.RELATION -> R.string.link_relation
+}
+
+@StringRes
+fun LinkKind.label(): Int = when (this) {
+    LinkKind.PARENT -> R.string.link_parent
+    LinkKind.CHILD -> R.string.link_child
+    LinkKind.SIBLING -> R.string.link_sibling
+    LinkKind.GRANDPARENT -> R.string.link_grandparent
+    LinkKind.GRANDCHILD -> R.string.link_grandchild
+    LinkKind.UNCLE_AUNT -> R.string.link_uncle_aunt
+    LinkKind.NEPHEW_NIECE -> R.string.link_nephew_niece
+    LinkKind.COUSIN -> R.string.link_cousin
+    LinkKind.COUPLE -> R.string.link_couple
+    LinkKind.CLOSE_FRIENDS -> R.string.link_close_friends
+    LinkKind.ACQUAINTANCES -> R.string.link_acquaintances
+}
+
 /** Name of an editor option, shown under its tile or read aloud for a colour. */
 @StringRes
 fun Option.label(): Int = when (this) {

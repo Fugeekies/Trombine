@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.ColorOption
 import io.github.fugeekies.trombine.domain.DetailKind
+import io.github.fugeekies.trombine.domain.LinkGroup
 
 /** Colours of docs/design/mockups/app.css. One light look, like the mock-up. */
 object Palette {
@@ -47,6 +48,12 @@ val DetailKind.color: Color
         DetailKind.HOBBY -> Color(0xffc5efda)
         DetailKind.GIFT -> Color(0xffffd0df)
         DetailKind.NOTE -> Color(0xffefeaf9)
+    }
+
+val LinkGroup.color: Color
+    get() = when (this) {
+        LinkGroup.FAMILY -> Color(0xffffe9a8)
+        LinkGroup.RELATION -> Color(0xffffd0df)
     }
 
 private fun family(font: Int, vararg weights: Int) = FontFamily(

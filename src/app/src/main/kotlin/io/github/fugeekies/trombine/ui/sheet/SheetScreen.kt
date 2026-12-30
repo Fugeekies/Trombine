@@ -41,10 +41,23 @@ private const val NEW = -1
 
 /** A friend's sheet: who they are, then everything noted, section by section. */
 @Composable
-fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend) -> Unit, onDraw: () -> Unit, onBack: () -> Unit, onDelete: () -> Unit) {
+fun SheetScreen(
+    friend: Friend, friends: List<Friend>, today: LocalDate, onChange: ((Friend) -> Friend) -> Unit, onLink: (String, List<LinkKind>) -> Unit,
+    onOpen: (String) -> Unit, onDraw: () -> Unit, onBack: () -> Unit, onDelete: () -> Unit,
+) {
     // Index of the detail being written: a position in the list, NEW or CLOSED.
     var editing by rememberSaveable(friend.id) { mutableIntStateOf(CLOSED) }
     var identity by rememberSaveable(friend.id) { mutableStateOf(false) }
+    // The list of links stays open under the panel that changes one.
+    var listing by rememberSaveable(friend.id) { mutableStateOf(false) }
+    var linking by rememberSaveable(friend.id) { mutableStateOf(false) }
+    // The friend whose link is being changed, null for a new link.
+    var linkedId by rememberSaveable(friend.id) { mutableStateOf<String?>(null) }
+    val scroll = key(friend.id) { rememberScrollState() }
+    fun editLink(id: String?) {
+        linkedId = id
+        linking = true
+    }
 
     Box(Modifier.fillMaxSize()) {
         val card = friend.card.color
@@ -53,9 +66,12 @@ fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend)
             Modifier.fillMaxSize().drawBehind {
                 drawRect(card)
                 drawRect(Color.White, Offset(0f, size.height * .6f), Size(size.width, size.height * .4f))
-            }.verticalScroll(rememberScrollState()),
+            }.verticalScroll(scroll),
         ) {
-            Header(friend, today, onDraw, onBack) { identity = true }
+            Header(friend, friends, today, onDraw, onBack, { identity = true }) {
+                listing = true
+                if (friend.links.isEmpty()) editLink(null)
+            }
             Paper(friend, onChange) { editing = it }
         }
         if (identity) {
@@ -70,6 +86,20 @@ fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend)
                 onDelete = onDelete,
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
+        } else if (linking) {
+            BackHandler { linking = false }
+            LinkPanel(
+                friend, friends, linkedId,
+                onSave = { id, kinds ->
+                    onLink(id, kinds)
+                    linking = false
+                },
+                onClose = { linking = false },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        } else if (listing && friend.links.isNotEmpty()) {
+            BackHandler { listing = false }
+            LinksPanel(friend, friends, onOpen, ::editLink, { editLink(null) }, { listing = false }, Modifier.align(Alignment.BottomCenter))
         } else if (editing == CLOSED) {
             PillButton(
                 stringResource(R.string.note_detail), { editing = NEW },
@@ -97,7 +127,9 @@ fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend)
 }
 
 @Composable
-private fun Header(friend: Friend, today: LocalDate, onDraw: () -> Unit, onBack: () -> Unit, onIdentity: () -> Unit) {
+private fun Header(
+    friend: Friend, friends: List<Friend>, today: LocalDate, onDraw: () -> Unit, onBack: () -> Unit, onIdentity: () -> Unit, onLinks: () -> Unit,
+) {
     val resources = LocalResources.current
     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 8.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
@@ -119,9 +151,10 @@ private fun Header(friend: Friend, today: LocalDate, onDraw: () -> Unit, onBack:
                 (mainTraits(resources, friend.look) + heightText(resources, friend.look.height)).forEach {
                     Text(it, Modifier.padding(vertical = 2.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
+                if (friends.size > 1) LinksPill(friend, friends, onLinks, Modifier.padding(top = 8.dp))
             }
             // Bigger than its place: the feet are hidden by the paper, as if the friend stood behind it.
-            Box(Modifier.width(180.dp).height(292.dp)) {
+            Box(Modifier.align(Alignment.Bottom).width(180.dp).height(292.dp)) {
                 Avatar(friend.look, AvatarCrop.FULL, Modifier.requiredSize(188.dp, 376.dp).offset(y = (-16).dp), hello(friend.id))
             }
         }

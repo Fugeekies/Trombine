@@ -33,6 +33,8 @@ data class Friend(
     val card: CardColor = CardColor.PINK,
     val look: Look = Look(),
     val details: List<Detail> = emptyList(),
+    /** Always mirrored on the other sheet: change them with [link]. */
+    val links: List<Link> = emptyList(),
 ) {
     val giftIdeas: List<Detail> get() = details.filter { it.kind == DetailKind.GIFT }
 }

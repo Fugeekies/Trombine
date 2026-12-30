@@ -30,7 +30,7 @@ object FriendsJson : BackupFormat {
         }
         if (file.app != APP) throw UnreadableBackupException("Not a Trombine file")
         if (file.version > VERSION) throw UnreadableBackupException("Written by a newer version")
-        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }
+        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }.withMendedLinks()
     }
 }
 
@@ -46,17 +46,20 @@ private data class FriendDto(
     val card: String = "",
     val look: LookDto,
     val details: List<DetailDto> = emptyList(),
+    val links: List<LinkDto> = emptyList(),
 ) {
     fun toFriend() = Friend(
         id, name, nickname,
         birthday?.takeIf { Birthday.isValid(it.day, it.month, it.year) }?.let { Birthday(it.day, it.month, it.year) },
         option(card, CardColor.PINK), look.toLook(), details.map(DetailDto::toDetail),
+        links.mapNotNull(LinkDto::toLink),
     )
 
     companion object {
         fun of(f: Friend) = FriendDto(
             f.id, f.name, f.nickname, f.birthday?.let { BirthdayDto(it.day, it.month, it.year) },
             f.card.id, LookDto.of(f.look), f.details.map { DetailDto(it.kind.id, it.text, it.color?.let(::hex), it.done) },
+            f.links.map { LinkDto(it.friendId, it.kind.id) },
         )
     }
 }
@@ -68,6 +71,12 @@ private data class BirthdayDto(val day: Int, val month: Int, val year: Int? = nu
 private data class DetailDto(val kind: String, val text: String, val color: String? = null, val done: Boolean = false) {
     // An unknown kind becomes a note: its text must not disappear.
     fun toDetail() = Detail(option(kind, DetailKind.NOTE), text, color?.removePrefix("#")?.toIntOrNull(16)?.and(0xffffff), done)
+}
+
+@Serializable
+private data class LinkDto(val friend: String, val kind: String) {
+    // An unknown kind is dropped: showing another one would be a lie.
+    fun toLink() = LinkKind.entries.find { it.id == kind }?.let { Link(friend, it) }
 }
 
 @Serializable
