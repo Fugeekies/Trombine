@@ -7,6 +7,6 @@ import org.junit.Test
 
 class CategoryTest {
     /** A kind left out would be saved but never shown. */
-    @Test fun `every kind is in one category, but allergies`() =
-        assertEquals(DetailKind.entries - DetailKind.ALLERGY, Category.entries.flatMap { it.kinds }.sorted())
+    @Test fun `every kind is in one category`() =
+        assertEquals(DetailKind.entries.toList(), Category.entries.flatMap { it.kinds }.sorted())
 }

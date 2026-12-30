@@ -43,8 +43,8 @@ class JourneyTest {
         button("Couleur : roux").performScrollTo().performClick()
         text("Terminé").performClick()
         text("Camille").assertIsDisplayed()
-        text("Noter un détail").performClick()
         text("Allergies").performClick()
+        text("Noter un détail").performClick()
         button("Détail à noter").performTextInput("Kiwi")
         button("Enregistrer le détail").performClick()
         val friend = repository.saved.single()
@@ -182,7 +182,7 @@ class JourneyTest {
         text("En couple : Inès").assertIsDisplayed()
     }
 
-    @Test fun `each tab shows its notes, allergies stay`() {
+    @Test fun `each tab shows its notes, allergies have their own`() {
         start(FRIENDS)
         compose.runOnIdle { model.openFriend("ines") }
         text("Ramen").assertExists()
@@ -190,7 +190,10 @@ class JourneyTest {
         text("Notes").performClick()
         text("Ramen").assertDoesNotExist()
         text("Déteste être en retard").assertExists()
+        text("Arachides").assertDoesNotExist()
+        text("Allergies").performClick()
         text("Arachides").assertIsDisplayed()
+        text("Poils de chat").assertIsDisplayed()
     }
 
     @Test fun `a new note goes where the tab says`() {

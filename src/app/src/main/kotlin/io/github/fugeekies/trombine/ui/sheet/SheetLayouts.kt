@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -49,20 +48,11 @@ fun TabbedSheet(
     val list = key(friend.id) { rememberLazyListState() }
     val stuck by remember(list) { derivedStateOf { list.firstVisibleItemIndex > 0 } }
     LazyColumn(Modifier.fillMaxSize().twoColours(card, selected.paper), list) {
-        item {
-            val allergy = friend.hasAllergy
-            Column {
-                SheetHeader(friend, friends, today, actions, under = if (allergy) 0.dp else 10.dp, clips = if (allergy) 0.dp else CLIPS)
-                if (allergy) {
-                    AllergyBand(friend, onEdit)
-                    Spacer(Modifier.height(CLIPS + 8.dp))
-                }
-            }
-        }
+        item { SheetHeader(friend, friends, today, actions, under = 10.dp, clips = CLIPS) }
         stickyHeader {
             Row(
-                Modifier.fillMaxWidth().background(if (stuck) card else Color.Transparent).selectableGroup().height(58.dp).padding(horizontal = 6.dp),
-                Arrangement.spacedBy(3.dp), Alignment.Bottom,
+                Modifier.fillMaxWidth().background(if (stuck) card else Color.Transparent).selectableGroup().height(58.dp).padding(horizontal = 4.dp),
+                Arrangement.spacedBy(2.dp), Alignment.Bottom,
             ) { Category.entries.forEach { TabFlap(it, it == selected, card, Modifier.weight(1f)) { onSelect(it) } } }
         }
         item {
@@ -78,7 +68,7 @@ private fun TabFlap(category: Category, selected: Boolean, card: Color, modifier
     Box(modifier.height(if (selected) 58.dp else 52.dp)) {
         Box(
             Modifier.fillMaxSize().clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(if (selected) category.paper else lerp(card, category.paper, .72f))
-                .selectable(selected, role = Role.Tab, onClick = onSelect).padding(start = 3.dp, end = 3.dp, top = if (selected) 16.dp else 12.dp),
+                .selectable(selected, role = Role.Tab, onClick = onSelect).padding(start = 1.dp, end = 1.dp, top = if (selected) 16.dp else 12.dp),
             Alignment.Center,
         ) {
             Text(
@@ -92,26 +82,18 @@ private fun TabFlap(category: Category, selected: Boolean, card: Color, modifier
 
 /** Every category at a glance, as folders with a preview. */
 @Composable
-fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions: HeaderActions, onOpen: (Category) -> Unit, onEdit: (Int) -> Unit) {
+fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions: HeaderActions, onOpen: (Category) -> Unit) {
     val scroll = key(friend.id) { rememberScrollState() }
     Column(Modifier.fillMaxSize().twoColours(friend.card.color, Color.White).verticalScroll(scroll)) {
-        val allergy = friend.hasAllergy
-        SheetHeader(friend, friends, today, actions, under = if (allergy) 0.dp else 20.dp, clips = 0.dp)
-        // The red band lies across the edge of the white paper.
-        if (allergy) {
-            AllergyBand(friend, onEdit, Modifier.drawBehind {
-                val radius = 30.dp.toPx()
-                drawRoundRect(Color.White, Offset(0f, size.height / 2), Size(size.width, size.height), CornerRadius(radius))
-            })
-        }
+        SheetHeader(friend, friends, today, actions, under = 20.dp, clips = 0.dp)
         Column(
-            Modifier.fillMaxWidth().then(if (allergy) Modifier else Modifier.clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))).background(Color.White)
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Color.White)
                 .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = BUTTON_ROOM),
             Arrangement.spacedBy(22.dp),
         ) {
             Category.entries.chunked(2).forEach { pair ->
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
-                    pair.forEach { FolderTile(friend, it, if (pair.size == 1) 88 else 116, Modifier.weight(1f)) { onOpen(it) } }
+                    pair.forEach { FolderTile(friend, it, Modifier.weight(1f)) { onOpen(it) } }
                 }
             }
         }
@@ -119,12 +101,12 @@ fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions
 }
 
 @Composable
-private fun FolderTile(friend: Friend, category: Category, height: Int, modifier: Modifier, onOpen: () -> Unit) {
+private fun FolderTile(friend: Friend, category: Category, modifier: Modifier, onOpen: () -> Unit) {
     // What is still to be known first: a gift already given is no longer an idea.
     val texts = friend.details.filter { it.kind in category.kinds && !it.done }.sortedBy { category.kinds.indexOf(it.kind) }.map { it.text }
     Box(modifier.fillMaxHeight()) {
         Column(
-            Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = height.dp).clip(RoundedCornerShape(20.dp)).background(category.paper)
+            Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = 116.dp).clip(RoundedCornerShape(20.dp)).background(category.paper)
                 .clickable(role = Role.Button, onClick = onOpen).padding(start = 14.dp, end = 12.dp, top = 20.dp, bottom = 12.dp),
             Arrangement.spacedBy(5.dp),
         ) {

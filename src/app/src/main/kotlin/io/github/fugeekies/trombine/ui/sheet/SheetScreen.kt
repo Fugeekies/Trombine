@@ -57,7 +57,7 @@ fun SheetScreen(
                 BackHandler { folder = null }
                 OpenFolder(friend, opened, { folder = null }, onChange) { editing = it }
             }
-            folders -> FolderSheet(friend, friends, today, actions, { folder = it }) { editing = it }
+            folders -> FolderSheet(friend, friends, today, actions) { folder = it }
             else -> TabbedSheet(friend, friends, today, tab, actions, { tab = it }, onChange) { editing = it }
         }
         if (identity) {

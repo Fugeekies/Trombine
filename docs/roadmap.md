@@ -6,7 +6,7 @@ Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés s
 
 ### Jalon 5 — Une fiche bien rangée
 Garder une fiche lisible même avec beaucoup de notes. Choix fait sur maquette le 30/12/2026 : les onglets d'office, les pochettes en option.
-- [x] **Onglets :** Goûts, Tailles, Cadeaux, Notes et Contact, chacun avec son trombone de couleur. Les allergies restent visibles au-dessus.
+- [x] **Onglets :** Goûts, Allergies, Tailles, Cadeaux, Notes et Contact, chacun avec son trombone de couleur.
 - [x] **Pochettes :** un aperçu de chaque catégorie, au choix dans Réglages.
 - [x] **Contact :** téléphone et adresse, avec « Appeler » et « Itinéraire ».
 - [x] **En-tête :** cheveux, yeux et taille ne sont plus écrits à côté du personnage.

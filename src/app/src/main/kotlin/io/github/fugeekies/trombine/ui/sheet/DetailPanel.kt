@@ -56,8 +56,8 @@ fun DetailPanel(initial: Detail?, category: Category?, onSave: (Detail) -> Unit,
             RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
         }
         FlowRow(Modifier.selectableGroup(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
-            // An allergy can be noted from everywhere, and a note can move to another category.
-            val choices = if (initial == null && category != null) category.kinds + DetailKind.ALLERGY else DetailKind.entries
+            // A note already written can move to another category.
+            val choices = if (initial == null && category != null) category.kinds else DetailKind.entries
             choices.forEach { option ->
                 val on = option == kind
                 val chip = RoundedCornerShape(14.dp)

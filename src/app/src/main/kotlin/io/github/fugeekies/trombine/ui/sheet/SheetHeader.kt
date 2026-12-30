@@ -2,28 +2,20 @@ package io.github.fugeekies.trombine.ui.sheet
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
-import io.github.fugeekies.trombine.domain.DetailKind
 import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.domain.drawing.Pose
 import io.github.fugeekies.trombine.ui.*
@@ -78,28 +70,4 @@ private fun hello(id: String): Pose {
     if (t == 0f || t == 1f) return Pose()
     val raise = minOf(1f, t / .2f, (1 - t) / .2f)
     return Pose(raise * raise * (3 - 2 * raise), 9 * sin(t * 6 * PI).toFloat())
-}
-
-val Friend.hasAllergy: Boolean get() = details.any { it.kind == DetailKind.ALLERGY }
-
-/** Always in sight, whatever the open tab. A touch on one changes it. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun AllergyBand(friend: Friend, onEdit: (Int) -> Unit, modifier: Modifier = Modifier) {
-    CompositionLocalProvider(LocalContentColor provides Color.White) {
-        FlowRow(
-            modifier.fillMaxWidth().padding(horizontal = 18.dp).clip(RoundedCornerShape(16.dp)).background(Palette.Alert).padding(horizontal = 12.dp, vertical = 5.dp),
-            Arrangement.spacedBy(6.dp), Arrangement.spacedBy(4.dp),
-        ) {
-            Text(stringResource(R.string.kind_allergy), Modifier.align(Alignment.CenterVertically).padding(end = 2.dp), style = title(17.sp))
-            friend.details.forEachIndexed { index, detail ->
-                if (detail.kind != DetailKind.ALLERGY) return@forEachIndexed
-                Box(
-                    Modifier.heightIn(min = 38.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = .16f))
-                        .clickable(onClickLabel = stringResource(R.string.edit_detail), role = Role.Button) { onEdit(index) }.padding(horizontal = 11.dp, vertical = 6.dp),
-                    Alignment.Center,
-                ) { Text(detail.text, fontWeight = FontWeight.Bold) }
-            }
-        }
-    }
 }

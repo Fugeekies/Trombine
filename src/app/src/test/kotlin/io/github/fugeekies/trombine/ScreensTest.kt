@@ -41,6 +41,7 @@ class ScreensTest {
         compose.onNodeWithText("Vert sapin").performScrollTo()
         compose.onNodeWithText("Contact").assertIsDisplayed()
     }
+    @Test fun tabAllergies() = draw("tab-allergies") { it.openFriend("ines"); tap("Allergies") }
     @Test fun tabGifts() = draw("tab-gifts") { it.openFriend("ines"); tap("Cadeaux") }
     @Test fun tabNotes() = draw("tab-notes") { it.openFriend("ines"); tap("Notes") }
     @Test fun tabContact() = draw("tab-contact") { it.openFriend("ines"); tap("Contact") }

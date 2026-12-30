@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 class NarrowScreenTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun check(name: String, folders: Boolean = false, steps: (TrombineViewModel) -> Unit) {
+    private fun check(name: String, folders: Boolean = false, shortened: List<String> = emptyList(), steps: (TrombineViewModel) -> Unit) {
         val model = TrombineViewModel(MemoryRepository(FRIENDS), Dispatchers.Unconfined)
         compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(folders = folders)) } }
         compose.waitForIdle()
@@ -38,7 +38,7 @@ class NarrowScreenTest {
             node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
             layouts.any { it.multiParagraph.didExceedMaxLines }
         }.map { it.config.getOrNull(SemanticsProperties.Text).toString() }
-        assertEquals(emptyList<String>(), cut)
+        assertEquals(shortened, cut)
     }
 
     private fun tap(text: String) {
@@ -49,6 +49,11 @@ class NarrowScreenTest {
     @Test fun home() = check("home") {}
     @Test fun sheet() = check("sheet") { it.openFriend("ines") }
     @Test fun noLink() = check("no-link") { it.openFriend("jules") }
+    @Test fun allergies() = check("allergies") { it.openFriend("ines"); tap("Allergies") }
+
+    /** Only the preview of a full folder may end with an ellipsis. */
+    @Test fun folders() = check("folders", folders = true, listOf("[Ramen, Tarte au citron, Coriandre, Escalade, Poterie, Vert sapin, Corail]")) { it.openFriend("ines") }
+
     @Test fun contact() = check("contact") { it.openFriend("ines"); tap("Contact") }
     @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); tap("Contact") }
     @Test fun detail() = check("detail") { it.openFriend("ines"); tap("Noter un détail") }

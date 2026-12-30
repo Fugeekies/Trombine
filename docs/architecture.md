@@ -16,7 +16,7 @@ Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` n
 
 ## La fiche
 
-`Category.kt` répartit les sortes de détails (`DetailKind`) en cinq catégories. `SheetLayouts.kt` les montre en onglets ou en pochettes, avec la même liste (`DetailList.kt`) ; le choix est gardé dans `Settings`. Une nouvelle sorte de détail va dans une catégorie, sinon elle ne s'affiche nulle part : `CategoryTest` le vérifie.
+`Category.kt` répartit les sortes de détails (`DetailKind`) en six catégories. `SheetLayouts.kt` les montre en onglets ou en pochettes, avec la même liste (`DetailList.kt`) ; le choix est gardé dans `Settings`. Une nouvelle sorte de détail va dans une catégorie, sinon elle ne s'affiche nulle part : `CategoryTest` le vérifie.
 
 ## Les liens entre amis
 

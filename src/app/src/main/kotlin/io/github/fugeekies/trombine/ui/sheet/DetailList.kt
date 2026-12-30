@@ -72,13 +72,14 @@ private fun Section(kind: DetailKind, details: List<IndexedValue<Detail>>, onCha
 
 @Composable
 private fun Slip(detail: Detail, modifier: Modifier, onEdit: () -> Unit) {
+    val alert = detail.kind == DetailKind.ALLERGY
     Row(
-        modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(14.dp)).background(SLIP)
+        modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(14.dp)).background(if (alert) Palette.Alert else SLIP)
             .clickable(onClickLabel = stringResource(R.string.edit_detail), role = Role.Button, onClick = onEdit).padding(horizontal = 13.dp, vertical = 8.dp),
         Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
     ) {
         detail.color?.let { Box(Modifier.size(22.dp).clip(CircleShape).background(Color.White).padding(2.dp).clip(CircleShape).background(rgb(it))) }
-        Text(detail.text, fontWeight = FontWeight.SemiBold)
+        Text(detail.text, color = if (alert) Color.White else Palette.Ink, fontWeight = FontWeight.SemiBold)
     }
 }
 
