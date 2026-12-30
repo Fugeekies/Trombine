@@ -30,9 +30,13 @@ Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link
 
 Un fichier illisible est mis de côté, jamais écrasé, et l'écran d'accueil le signale.
 
+## Les langues
+
+Android choisit le `strings.xml` selon la langue du téléphone ou celle réglée pour Trombine seule (Android 13 et plus). `language_tag` donne aux dates la langue des textes. `TranslationTest` compare les cinq fichiers ; `TranslatedScreensTest` dessine les écrans dans chaque langue à 360 dp et refuse un texte coupé.
+
 ## Vie privée
 
 - Pas de permission Internet, vérifié par un test.
 - Rien dans la sauvegarde automatique de Google ; `friends.json` suit seulement un transfert direct vers un nouveau téléphone (Android 12 et plus).
-- Notifications : sur un téléphone verrouillé, ni prénom ni cadeau. Avec le verrouillage de Trombine, les idées cadeaux n'y sont jamais.
+- Notifications : si le téléphone masque le contenu sensible sur l'écran verrouillé, ni prénom ni cadeau n'y paraît. Avec le verrouillage de Trombine, les idées cadeaux n'y sont jamais.
 - Une sauvegarde est un fichier JSON lisible, non chiffré, téléphones et adresses compris : l'application le dit au moment de l'enregistrer.

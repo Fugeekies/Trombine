@@ -71,7 +71,7 @@
 
     <string name="kind_allergy">Allergie</string>
     <string name="kind_likes_eating">Adora mangiare</string>
-    <string name="kind_dislikes">Non gli piace</string>
+    <string name="kind_dislikes">Non ama</string>
     <string name="kind_color">Colori preferiti</string>
     <string name="kind_size">Taglie</string>
     <string name="kind_hobby">Passatempi</string>

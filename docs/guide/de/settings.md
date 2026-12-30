@@ -1,0 +1,22 @@
+← [Inhalt](README.md) · [English](../en/settings.md) · [Français](../fr/settings.md) · **Deutsch** · [Italiano](../it/settings.md) · [Español](../es/settings.md)
+
+# Einstellungen, Erinnerungen und Sicherung
+
+## Sicherung
+
+- **Meine Profile sichern** erstellt eine Datei, die du ablegst, wo du willst.
+- **Sicherung wiederherstellen** liest diese Datei wieder ein, zum Beispiel auf einem neuen Handy. Sie **ersetzt** alle Profile auf dem Handy.
+
+Die Datei ist nicht verschlüsselt und enthält alles, auch Telefonnummern und Adressen: Bewahre sie sicher auf.
+
+## Aufbau der Profile
+
+**Register** zeigt eine Kategorie nach der anderen. **Mappen** zeigt eine Vorschau von jeder.
+
+## Geburtstagserinnerungen
+
+Eine Benachrichtigung 7 Tage vorher und dann am Tag selbst, gegen 9 Uhr, mit deinen Geschenkideen. Android fragt dich zuerst um Erlaubnis.
+
+## Trombine sperren
+
+Fragt bei jedem Öffnen nach deinem Fingerabdruck oder Handycode. Geschenkideen erscheinen dann nicht mehr in den Erinnerungen.

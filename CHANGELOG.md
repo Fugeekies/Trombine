@@ -6,6 +6,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Added
 
+- Interface en anglais, allemand, italien et espagnol, en plus du français. Trombine suit la langue du téléphone, en anglais pour les autres langues ; à partir d'Android 13, elle se choisit aussi pour Trombine seule.
+- Guide d'utilisation dans les cinq langues (`docs/guide/`).
+- Site de présentation et page de confidentialité dans les cinq langues (`site/`).
 - Fiche rangée en six onglets à trombones de couleur (Goûts, Allergies, Tailles, Cadeaux, Notes, Contact), ou en pochettes avec aperçu, au choix dans Réglages.
 - Téléphone et adresse d'un ami, avec « Appeler » et « Itinéraire ».
 - Éditeur de personnage : cheveux, visage, taille, corpulence, habits et accessoires, avec annulation et tirage au hasard.

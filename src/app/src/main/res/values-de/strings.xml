@@ -93,8 +93,8 @@
     <!-- Links between friends -->
     <string name="links_title">Verbindungen</string>
     <plurals name="links">
-        <item quantity="one">%d Verbindung</item>
-        <item quantity="other">%d Verbindungen</item>
+        <item quantity="one">%d verbunden</item>
+        <item quantity="other">%d verbunden</item>
     </plurals>
     <string name="add_link">Verbindung hinzufügen</string>
     <string name="edit_link">Verbindung mit %s ändern</string>
@@ -166,10 +166,10 @@
     <string name="mouth_laugh">Lachen</string>
     <string name="mouth_smirk">frech</string>
     <string name="mouth_calm">ruhig</string>
-    <string name="beard_moustache">Schnurrbart</string>
+    <string name="beard_moustache">Schnauzer</string>
     <string name="beard_short">kurz</string>
     <string name="beard_long">lang</string>
-    <string name="mark_freckles">Sommer­sprossen</string>
+    <string name="mark_freckles">Sommer-\nsprossen</string>
     <string name="mark_mole">Leberfleck</string>
     <string name="mark_earrings">Ohrringe</string>
     <string name="glasses_round">rund</string>

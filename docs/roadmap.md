@@ -6,9 +6,9 @@ Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés s
 
 ### Jalon 6 — Cinq langues
 Français, anglais, allemand, italien et espagnol, comme TimeFlies.
-- [ ] **Application :** interface traduite, anglais pour les autres langues.
-- [ ] **Guide d'utilisation :** une page courte par sujet, dans chaque langue.
-- [ ] **Site :** page de présentation et confidentialité, dans chaque langue.
+- [x] **Application :** interface traduite, anglais pour les autres langues.
+- [x] **Guide d'utilisation :** une page courte par sujet, dans chaque langue.
+- [x] **Site :** page de présentation et confidentialité, dans chaque langue.
 - [ ] **Essai sur un téléphone.**
 
 ### Jalon 1 — Première version Android

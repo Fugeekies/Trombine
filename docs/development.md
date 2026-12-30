@@ -21,6 +21,12 @@
 
 Un champ de texte dans une fenêtre `AlertDialog` bloque ces tests : utiliser `BottomPanel`.
 
+## Le site et le guide
+
+`site/` est publié sur GitHub Pages par `pages.yml` à chaque changement sur `main`. L'anglais est à la racine, les autres langues dans leur dossier. Ses images d'écran viennent de `src/app/build/screens/<langue>/`, dessinées par `TranslatedScreensTest` : après un changement visible, les convertir en WebP (`ffmpeg -i home.png -c:v libwebp -quality 86 fr-home.webp`) dans `site/assets/`.
+
+La CI vérifie le guide. En local, depuis ce dépôt : `perl ../CI-Tools/actions/guide-check/check_guide.pl . docs/guide`.
+
 ## Après chaque clone
 
 `git config core.hooksPath .githooks` active les hooks Git communs.

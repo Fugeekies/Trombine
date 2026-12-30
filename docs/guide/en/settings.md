@@ -1,0 +1,22 @@
+← [Contents](README.md) · **English** · [Français](../fr/settings.md) · [Deutsch](../de/settings.md) · [Italiano](../it/settings.md) · [Español](../es/settings.md)
+
+# Settings, reminders and backup
+
+## Backup
+
+- **Back up my profiles** creates a file to keep wherever you like.
+- **Restore a backup** reads that file again, for example on a new phone. It **replaces** every profile on the phone.
+
+The file is not encrypted and holds everything, including phone numbers and addresses: keep it in a safe place.
+
+## Profile layout
+
+**Tabs** shows one category at a time. **Folders** shows a preview of each.
+
+## Birthday reminders
+
+A notification 7 days before, then on the day, at about 9 am, with your gift ideas. Android asks for your permission first.
+
+## Lock Trombine
+
+Asks for your fingerprint or phone code each time you open the app. Gift ideas then no longer show in reminders.

@@ -32,7 +32,7 @@ La date du jour est toujours passée en paramètre, jamais lue dans `domain`. La
 
 ## Documentation
 
-En français, dans `docs/`. La feuille de route est dans `docs/roadmap.md`, à jour avec chaque PR.
+En français, dans `docs/`, sauf le guide d'utilisation (`docs/guide/<langue>/`) et le site (`site/`), en cinq langues : `en`, `fr`, `de`, `it`, `es`. La feuille de route est dans `docs/roadmap.md`, à jour avec chaque PR.
 
 ## Règles métier
 
@@ -44,8 +44,9 @@ En français, dans `docs/`. La feuille de route est dans `docs/roadmap.md`, à j
 
 ## Conventions
 
-- Code et commentaires en anglais, interface et documents en français.
-- Les textes de l'interface sont dans `strings.xml`.
+- Code et commentaires en anglais, documents en français.
+- Les textes de l'interface sont dans les cinq `strings.xml` : `values` (anglais, langue de repli), `values-fr` (référence), `values-de`, `values-it`, `values-es`. Toute PR qui en change un change les cinq.
+- Toute PR qui change ce que voit l'utilisateur met à jour la page du guide concernée et, s'il le faut, le site, dans les cinq langues.
 - Aucune donnée réelle sur une personne dans le dépôt : les exemples sont inventés.
 
 ## Versions

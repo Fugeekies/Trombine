@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,7 +47,8 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
         }
         Text(
             if (linked.isEmpty()) stringResource(R.string.add_link) else pluralStringResource(R.plurals.links, linked.size, linked.size),
-            fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
+            lineHeight = 18.sp, fontWeight = FontWeight.Bold, maxLines = if (linked.isEmpty()) 2 else 1,
+            autoSize = TextAutoSize.StepBased(12.sp, 14.sp, .5.sp),
         )
     }
 }

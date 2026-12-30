@@ -1,0 +1,22 @@
+# Publishes the presentation pages of site/, in five languages, to https://fugeekies.github.io/Trombine/.
+# Only site/ is published, never the rest of the repository.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Pinned to a commit: this workflow can change the public site. It already runs one deployment at a time:
+# no `concurrency` here, the two would block each other.
+jobs:
+  pages:
+    uses: Fugeekies/CI-Tools/.github/workflows/pages.yml@f9f0ff63356821909d0b2c8d7160627af66169aa953585f6a40ced7402a855c2 # v2.1.0

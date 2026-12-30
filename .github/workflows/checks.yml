@@ -16,4 +16,4 @@ jobs:
     with:
       pr-title: true
       links: true
-      # guide: docs/guide
+      guide: docs/guide
