@@ -1,0 +1,37 @@
+package io.github.fugeekies.trombine.domain
+
+import java.text.Normalizer
+
+/** Why a friend is in the results. */
+sealed interface Match {
+    data class InDetail(val detail: Detail) : Match
+
+    /** What the drawing shows, in words: "Yeux verts". */
+    data class InLook(val text: String) : Match
+    data object InName : Match
+}
+
+data class SearchResult(val friend: Friend, val matches: List<Match>)
+
+private val ACCENTS = Regex("\\p{Mn}+")
+
+/** Lower case, without accents: "Théo" and "theo" are the same. */
+fun normalize(text: String): String =
+    ACCENTS.replace(Normalizer.normalize(text, Normalizer.Form.NFD), "").lowercase().replace('’', '\'').trim()
+
+/**
+ * Looks for [query] everywhere: details, looks (put into words by [describe], in the user's language), then names.
+ * Allergies come first, in a sheet and between friends: missing one is the mistake that matters.
+ */
+fun search(friends: List<Friend>, query: String, describe: (Look) -> List<String>): List<SearchResult> {
+    val wanted = normalize(query)
+    if (wanted.isEmpty()) return emptyList()
+    return friends.mapNotNull { friend ->
+        val matches = buildList {
+            friend.details.filter { wanted in normalize(it.text) }.sortedBy { it.kind }.mapTo(this, Match::InDetail)
+            describe(friend.look).filter { wanted in normalize(it) }.mapTo(this, Match::InLook)
+            if (isEmpty() && (wanted in normalize(friend.name) || wanted in normalize(friend.nickname))) add(Match.InName)
+        }
+        if (matches.isEmpty()) null else SearchResult(friend, matches)
+    }.sortedByDescending { result -> result.matches.any { it is Match.InDetail && it.detail.kind == DetailKind.ALLERGY } }
+}

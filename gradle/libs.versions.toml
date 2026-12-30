@@ -1,0 +1,37 @@
+# Versions stables vérifiées le 30/12/2026.
+[versions]
+jvm = "21"
+kotlin = "2.5.0"
+android-gradle-plugin = "9.5.3"
+android-compileSdk = "37"
+android-compileSdkMinor = "1"
+android-targetSdk = "36"
+android-minSdk = "26"
+compose-bom = "2026.12.00"
+androidx-activity = "1.13.1"
+androidx-biometric = "1.4.0"
+androidx-fragment = "1.9.2"
+androidx-work = "2.12.0"
+kotlinx-serialization = "1.13.0"
+junit = "4.13.2"
+robolectric = "4.18.1"
+
+[libraries]
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "androidx-biometric" }
+androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "androidx-fragment" }
+androidx-work = { module = "androidx.work:work-runtime", version.ref = "androidx-work" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }

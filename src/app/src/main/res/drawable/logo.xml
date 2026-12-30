@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo of docs/design/mockups/logo.svg, with its blue tile. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="1"
+        android:scaleY="1">
+        <path android:fillColor="#3D5AF1" android:pathData="M116 0H396A116 116 0 0 1 512 116V396A116 116 0 0 1 396 512H116A116 116 0 0 1 0 396V116A116 116 0 0 1 116 0Z" />
+        <path android:fillColor="#FFD23F" android:pathData="M109 236H403V300H109ZM80 300a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM368 300a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z" />
+        <path android:fillColor="#FFD23F" android:pathData="M256 128C352 128 400 192 400 284 400 380 338 446 256 446S112 380 112 284C112 192 160 128 256 128Z" />
+        <path android:fillColor="#221A3D" android:pathData="M104 288C84 150 150 70 268 72 296 72 318 62 332 46 350 66 352 88 344 104 400 134 424 200 408 288 398 246 382 218 356 200 290 226 206 218 160 184 130 212 112 246 104 288Z" />
+        <path android:fillColor="#221A3D" android:pathData="M183 292a17 22 0 1 0 34 0a17 22 0 1 0 -34 0ZM295 292a17 22 0 1 0 34 0a17 22 0 1 0 -34 0Z" />
+        <path android:pathData="M190 356Q256 416 322 356" android:strokeWidth="22" android:strokeColor="#221A3D" android:strokeLineCap="round" />
+        <group android:rotation="58" android:scaleX="1.35" android:scaleY="1.35" android:translateX="318" android:translateY="146">
+            <path android:pathData="M0 22V-16A13 13 0 0 1 26 -16V30A20 20 0 0 1 -14 30V-18" android:strokeWidth="10.5" android:strokeColor="#FFFFFF" android:strokeLineCap="round" />
+        </group>
+    </group>
+</vector>

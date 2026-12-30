@@ -1,5 +1,30 @@
 # Architecture
 
-À compléter : les couches, leurs dépendances autorisées et le chemin d'une donnée, de sa lecture à l'écran.
+Clean Architecture, un module Gradle par couche. Décisions dans [`adr/`](adr/0001-native-android.md).
 
-Chaque choix important a son fichier dans [`adr/`](adr/0000-modele.md).
+| Module | Contenu | Dépend de |
+|---|---|---|
+| `src/domain` | Amis, anniversaires, recherche, rappels, dessin des personnages, ports. Kotlin pur. | rien |
+| `src/data` | Fichier JSON des fiches et des sauvegardes. | `domain` |
+| `src/app` | Écrans Compose, rappels, verrouillage, assemblage (`TrombineApplication`). | `domain`, `data` |
+
+## Les personnages
+
+`drawCharacter(look, pose)` transforme les choix de l'éditeur en une liste de formes vectorielles (chemins SVG et couleurs), sans rien savoir d'Android. `Avatar.kt` ne fait que les peindre. Les formes sont celles de [`avatar.js`](design/mockups/avatar.js), dans la maquette.
+
+Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` ne changera plus), son dessin dans `CharacterDrawing.kt`, son nom dans `Labels.kt` et `strings.xml`. Le compilateur signale les oublis.
+
+## Le trajet d'une donnée
+
+1. Au lancement, `FileFriendRepository` lit `friends.json` et `TrombineViewModel` garde la liste en mémoire.
+2. Un écran appelle `update` : la liste change, l'écran se redessine.
+3. La liste entière est enregistrée aussitôt, un enregistrement à la fois, dans un fichier à part qui remplace l'ancien d'un coup.
+
+Un fichier illisible est mis de côté, jamais écrasé, et l'écran d'accueil le signale.
+
+## Vie privée
+
+- Pas de permission Internet, vérifié par un test.
+- Rien dans la sauvegarde automatique de Google ; `friends.json` suit seulement un transfert direct vers un nouveau téléphone (Android 12 et plus).
+- Notifications : sur un téléphone verrouillé, ni prénom ni cadeau. Avec le verrouillage de Trombine, les idées cadeaux n'y sont jamais.
+- Une sauvegarde est un fichier JSON lisible, non chiffré : l'application le dit au moment de l'enregistrer.

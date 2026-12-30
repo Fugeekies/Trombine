@@ -4,15 +4,29 @@ Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés s
 
 ## À faire
 
-### Jalon — Valider l'idée
-Savoir si des gens veulent vraiment dessiner et noter leurs amis, avant de coder.
-- [ ] **Test :** montrer la maquette à une dizaine de personnes.
+### Jalon 1 — Première version Android
+Tout ce que montre la maquette, sur un vrai téléphone.
+- [x] **Éditeur de personnage :** cheveux, visage, corps, habits, accessoires, annulation et dé.
+- [x] **Fiches :** détails par catégorie, anniversaire, surnom, suppression.
+- [x] **Recherche, cadeaux et réglages :** sauvegarde, reprise, rappels, verrouillage.
+- [ ] **Essai sur un téléphone :** gestes, clavier, notifications, empreinte.
+
+### Jalon 2 — Valider l'idée
+Savoir si des gens veulent vraiment dessiner et noter leurs amis.
+- [ ] **Test :** faire essayer l'application à une dizaine de personnes.
 - [ ] **Nom :** vérifier « Trombine » dans les stores et à l'INPI.
 
+### Jalon 3 — Publication
+- [ ] **Clé de signature :** une clé stable, dans les secrets du dépôt.
+- [ ] **Release :** APK signée dans les Releases de GitHub, puis Play Store.
+- [ ] **Guide d'utilisation :** une page courte par sujet.
+
 ### Liste d'idées à prioriser
-- Verrouillage par empreinte ou code.
-- Partage d'un personnage en image.
-- Sauvegarde et reprise par fichier.
+- Rappeler de temps en temps de faire une sauvegarde.
+- Partager un personnage en image.
+- Widget du prochain anniversaire.
+- Interface en anglais, allemand, italien et espagnol.
+- Thème sombre.
 
 ## Terminés
 
