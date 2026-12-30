@@ -13,6 +13,10 @@ Le fichier n'est pas chiffré et contient tout, téléphones et adresses compris
 
 **Onglets** montre une catégorie à la fois. **Pochettes** montre un aperçu de chacune.
 
+## Langue
+
+**Celle du téléphone** par défaut, ou Français, English, Deutsch, Italiano ou Español. Toute l'application change aussitôt, rappels compris. Tes notes restent comme tu les as écrites.
+
 ## Rappels d'anniversaire
 
 Une notification 7 jours avant, puis le jour même, vers 9 h, avec tes idées cadeaux. Android te demande d'abord l'autorisation.

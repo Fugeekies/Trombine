@@ -260,6 +260,8 @@
     <string name="style_folders">Carpetas</string>
     <string name="style_tabs_text">Una categoría a la vez</string>
     <string name="style_folders_text">Un vistazo a cada categoría</string>
+    <string name="language_title">Idioma</string>
+    <string name="language_phone">El del teléfono</string>
     <string name="reminders_title">Avisos de cumpleaños</string>
     <string name="reminders_text">7 días antes y el mismo día</string>
     <string name="reminders_denied">Permite las notificaciones de Trombine en los ajustes del teléfono.</string>

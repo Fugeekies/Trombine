@@ -13,6 +13,10 @@ The file is not encrypted and holds everything, including phone numbers and addr
 
 **Tabs** shows one category at a time. **Folders** shows a preview of each.
 
+## Language
+
+**Same as phone** by default, or Français, English, Deutsch, Italiano or Español. The whole app changes at once, reminders included. Your notes stay as you wrote them.
+
 ## Birthday reminders
 
 A notification 7 days before, then on the day, at about 9 am, with your gift ideas. Android asks for your permission first.

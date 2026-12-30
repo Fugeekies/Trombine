@@ -32,7 +32,7 @@ Un fichier illisible est mis de côté, jamais écrasé, et l'écran d'accueil l
 
 ## Les langues
 
-Android choisit le `strings.xml` selon la langue du téléphone ou celle réglée pour Trombine seule (Android 13 et plus). `language_tag` donne aux dates la langue des textes. `TranslationTest` compare les cinq fichiers ; `TranslatedScreensTest` dessine les écrans dans chaque langue à 360 dp et refuse un texte coupé.
+Android choisit le `strings.xml` selon la langue du téléphone, ou celle choisie dans Réglages (`Language.kt`) : gardée par le système à partir d'Android 13, par `Settings` avant. `language_tag` donne aux dates la langue des textes. `TranslationTest` compare les cinq fichiers ; `TranslatedScreensTest` dessine les écrans dans chaque langue à 360 dp et refuse un texte coupé.
 
 ## Vie privée
 

@@ -13,6 +13,10 @@ Die Datei ist nicht verschlüsselt und enthält alles, auch Telefonnummern und A
 
 **Register** zeigt eine Kategorie nach der anderen. **Mappen** zeigt eine Vorschau von jeder.
 
+## Sprache
+
+Standardmäßig **Wie das Handy**, sonst Français, English, Deutsch, Italiano oder Español. Die ganze App wechselt sofort, auch die Erinnerungen. Deine Notizen bleiben, wie du sie geschrieben hast.
+
 ## Geburtstagserinnerungen
 
 Eine Benachrichtigung 7 Tage vorher und dann am Tag selbst, gegen 9 Uhr, mit deinen Geschenkideen. Android fragt dich zuerst um Erlaubnis.

@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
+import io.github.fugeekies.trombine.platform.Language
 import io.github.fugeekies.trombine.ui.Palette
 import io.github.fugeekies.trombine.ui.components.ScreenTitle
 import io.github.fugeekies.trombine.ui.title
@@ -40,6 +41,9 @@ data class SettingsActions(
     val onLock: (Boolean) -> Unit = {},
     val folders: Boolean = false,
     val onFolders: (Boolean) -> Unit = {},
+    /** Tag of the chosen language, empty to follow the phone. */
+    val language: String = "",
+    val onLanguage: (String) -> Unit = {},
 )
 
 @Composable
@@ -55,6 +59,7 @@ fun SettingsScreen(actions: SettingsActions) {
             Line(R.string.export_title, R.string.export_text, Modifier.clickable(role = Role.Button, onClick = actions.onExport))
             Line(R.string.import_title, R.string.import_text, Modifier.clickable(role = Role.Button, onClick = actions.onImport))
             SheetStyle(actions.folders, actions.onFolders)
+            LanguageChoice(actions.language, actions.onLanguage)
             Line(R.string.reminders_title, R.string.reminders_text, Modifier.toggleable(actions.reminders, role = Role.Switch, onValueChange = actions.onReminders), actions.reminders)
             Line(R.string.lock_title, R.string.lock_text, Modifier.toggleable(actions.lock, role = Role.Switch, onValueChange = actions.onLock), actions.lock)
         }
@@ -68,17 +73,34 @@ private fun SheetStyle(folders: Boolean, onChoose: (Boolean) -> Unit) {
         Text(stringResource(if (folders) R.string.style_folders_text else R.string.style_tabs_text), color = Palette.Muted, fontSize = 15.sp)
         Row(Modifier.fillMaxWidth().padding(top = 10.dp).selectableGroup(), Arrangement.spacedBy(8.dp)) {
             listOf(false to R.string.style_tabs, true to R.string.style_folders).forEach { (value, label) ->
-                val on = value == folders
-                val shape = RoundedCornerShape(16.dp)
-                Box(
-                    Modifier.weight(1f).heightIn(min = 48.dp).clip(shape).background(if (on) Palette.Selected else Palette.Field)
-                        .border(3.dp, if (on) Palette.Blue else Color.Transparent, shape).selectable(on, role = Role.RadioButton) { onChoose(value) }.padding(8.dp),
-                    Alignment.Center,
-                ) { Text(stringResource(label), fontWeight = FontWeight.Bold) }
+                Choice(stringResource(label), value == folders, Modifier.weight(1f)) { onChoose(value) }
             }
         }
     }
     HorizontalDivider(thickness = 2.dp, color = Palette.Field)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LanguageChoice(language: String, onChoose: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 14.dp)) {
+        Text(stringResource(R.string.language_title), fontWeight = FontWeight.Bold)
+        FlowRow(Modifier.fillMaxWidth().padding(top = 10.dp).selectableGroup(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+            Choice(stringResource(R.string.language_phone), language.isEmpty()) { onChoose("") }
+            Language.NAMES.forEach { (tag, name) -> Choice(name, tag == language) { onChoose(tag) } }
+        }
+    }
+    HorizontalDivider(thickness = 2.dp, color = Palette.Field)
+}
+
+@Composable
+private fun Choice(text: String, on: Boolean, modifier: Modifier = Modifier, onChoose: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        modifier.heightIn(min = 48.dp).clip(shape).background(if (on) Palette.Selected else Palette.Field)
+            .border(3.dp, if (on) Palette.Blue else Color.Transparent, shape).selectable(on, role = Role.RadioButton, onClick = onChoose).padding(horizontal = 14.dp, vertical = 8.dp),
+        Alignment.Center,
+    ) { Text(text, fontWeight = FontWeight.Bold) }
 }
 
 @Composable

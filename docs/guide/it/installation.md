@@ -8,4 +8,4 @@ L'app non è ancora pubblicata: per ora non c'è nulla da scaricare. Per provarl
 
 ## Lingua
 
-Trombine segue la lingua del tuo telefono: italiano, inglese, francese, tedesco o spagnolo. In qualsiasi altra lingua appare in inglese. Da Android 13 puoi scegliere una lingua solo per Trombine: impostazioni del telefono › App › Trombine › Lingua.
+Trombine segue la lingua del tuo telefono: italiano, inglese, francese, tedesco o spagnolo. In qualsiasi altra lingua appare in inglese. Puoi anche sceglierne un'altra nelle [impostazioni](settings.md#lingua) di Trombine.

@@ -13,6 +13,10 @@ Il file non è cifrato e contiene tutto, compresi numeri di telefono e indirizzi
 
 **Linguette** mostra una categoria alla volta. **Cartelline** mostra un'anteprima di ognuna.
 
+## Lingua
+
+**Quella del telefono** per impostazione predefinita, oppure Français, English, Deutsch, Italiano o Español. Tutta l'app cambia subito, promemoria compresi. Le tue note restano come le hai scritte.
+
 ## Promemoria compleanni
 
 Una notifica 7 giorni prima, poi il giorno stesso, verso le 9, con le tue idee regalo. Android ti chiede prima il permesso.

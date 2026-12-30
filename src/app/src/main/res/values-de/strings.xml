@@ -256,6 +256,8 @@
     <string name="style_folders">Mappen</string>
     <string name="style_tabs_text">Eine Kategorie nach der anderen</string>
     <string name="style_folders_text">Eine Vorschau jeder Kategorie</string>
+    <string name="language_title">Sprache</string>
+    <string name="language_phone">Wie das Handy</string>
     <string name="reminders_title">Geburtstagserinnerungen</string>
     <string name="reminders_text">7 Tage vorher, dann am Tag selbst</string>
     <string name="reminders_denied">Erlaube Trombine-Benachrichtigungen in den Handyeinstellungen.</string>

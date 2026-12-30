@@ -258,6 +258,8 @@
     <string name="style_folders">Folders</string>
     <string name="style_tabs_text">One category at a time</string>
     <string name="style_folders_text">A preview of each category</string>
+    <string name="language_title">Language</string>
+    <string name="language_phone">Same as phone</string>
     <string name="reminders_title">Birthday reminders</string>
     <string name="reminders_text">7 days before, then on the day</string>
     <string name="reminders_denied">Allow Trombine’s notifications in the phone settings.</string>

@@ -13,6 +13,10 @@ El archivo no está cifrado y lo contiene todo, incluidos teléfonos y direccion
 
 **Pestañas** muestra una categoría a la vez. **Carpetas** muestra un vistazo a cada una.
 
+## Idioma
+
+**El del teléfono** por defecto, o Français, English, Deutsch, Italiano o Español. Toda la aplicación cambia al instante, avisos incluidos. Tus notas se quedan como las escribiste.
+
 ## Avisos de cumpleaños
 
 Una notificación 7 días antes y otra el mismo día, hacia las 9, con tus ideas de regalo. Android te pide permiso primero.

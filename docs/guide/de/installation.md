@@ -8,4 +8,4 @@ Die App ist noch nicht veröffentlicht: Zurzeit gibt es nichts herunterzuladen. 
 
 ## Sprache
 
-Trombine richtet sich nach der Sprache deines Handys: Deutsch, Englisch, Französisch, Italienisch oder Spanisch. Bei jeder anderen Sprache erscheint die App auf Englisch. Ab Android 13 kannst du eine Sprache nur für Trombine wählen: Handyeinstellungen › Apps › Trombine › Sprache.
+Trombine richtet sich nach der Sprache deines Handys: Deutsch, Englisch, Französisch, Italienisch oder Spanisch. Bei jeder anderen Sprache erscheint die App auf Englisch. In [den Einstellungen](settings.md#sprache) von Trombine kannst du auch eine andere wählen.

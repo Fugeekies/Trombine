@@ -260,6 +260,8 @@
     <string name="style_folders">Cartelline</string>
     <string name="style_tabs_text">Una categoria alla volta</string>
     <string name="style_folders_text">Un’anteprima di ogni categoria</string>
+    <string name="language_title">Lingua</string>
+    <string name="language_phone">Quella del telefono</string>
     <string name="reminders_title">Promemoria compleanni</string>
     <string name="reminders_text">7 giorni prima, poi il giorno stesso</string>
     <string name="reminders_denied">Consenti le notifiche di Trombine nelle impostazioni del telefono.</string>

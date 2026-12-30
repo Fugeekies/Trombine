@@ -260,6 +260,8 @@
     <string name="style_folders">Pochettes</string>
     <string name="style_tabs_text">Une catégorie à la fois</string>
     <string name="style_folders_text">Un aperçu de chaque catégorie</string>
+    <string name="language_title">Langue</string>
+    <string name="language_phone">Celle du téléphone</string>
     <string name="reminders_title">Rappels d’anniversaire</string>
     <string name="reminders_text">7 jours avant, puis le jour même</string>
     <string name="reminders_denied">Autorise les notifications de Trombine dans les réglages du téléphone.</string>
