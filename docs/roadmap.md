@@ -4,6 +4,13 @@ Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés s
 
 ## À faire
 
+### Jalon 4 — Liens entre les amis
+Voir qui est de la famille de qui, et qui est proche de qui, sans le noter deux fois.
+- [ ] **Liens de famille :** parent, enfant, frère ou sœur, grand-parent, petit-enfant, oncle ou tante, neveu ou nièce, cousin ou cousine.
+- [ ] **Liens de relation :** en couple, amis très proches, connaissances.
+- [ ] **Des deux côtés :** un lien noté sur une fiche apparaît sur l'autre, dans le bon sens.
+- [ ] **Fiche et recherche :** ouvrir l'ami lié d'un toucher, chercher « couple » ou « cousin ».
+
 ### Jalon 1 — Première version Android
 Tout ce que montre la maquette, sur un vrai téléphone.
 - [x] **Éditeur de personnage :** cheveux, visage, corps, habits, accessoires, annulation et dé.
