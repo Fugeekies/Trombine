@@ -38,12 +38,12 @@ private val SLIP = Color.White.copy(alpha = .75f)
 @Composable
 fun DetailList(friend: Friend, category: Category, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit) {
     val byKind = friend.details.withIndex().groupBy { it.value.kind }
-    val kinds = category.kinds.filter { it in byKind }
+    val kinds = category.kinds(friend.isPet).filter { it in byKind }
     if (kinds.isEmpty()) Text(stringResource(if (friend.details.isEmpty()) R.string.empty_sheet else R.string.nothing_yet), color = Palette.Muted)
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         kinds.forEach { kind ->
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (category.kinds.size > 1) SectionTitle(stringResource(kind.label()))
+                if (category.kinds(friend.isPet).size > 1 || kind == DetailKind.VET) SectionTitle(stringResource(kind.label(friend.isPet)))
                 Section(kind, byKind.getValue(kind), onChange, onEdit)
             }
         }
@@ -58,7 +58,7 @@ private fun Section(kind: DetailKind, details: List<IndexedValue<Detail>>, onCha
             GiftLine(gift.text, gift.done, { onChange { it.toggleGift(index) } }, onEdit = { onEdit(index) }, editLabel = "${stringResource(R.string.edit_detail)} ${gift.text}")
         }
     }
-    DetailKind.PHONE, DetailKind.ADDRESS -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    DetailKind.PHONE, DetailKind.ADDRESS, DetailKind.VET -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         details.forEach { (index, detail) -> ContactCard(detail) { onEdit(index) } }
     }
     // Sentences read better one under the other.
@@ -87,7 +87,7 @@ private fun Slip(detail: Detail, modifier: Modifier, onEdit: () -> Unit) {
 @Composable
 private fun ContactCard(detail: Detail, onEdit: () -> Unit) {
     val context = LocalContext.current
-    val phone = detail.kind == DetailKind.PHONE
+    val phone = detail.kind != DetailKind.ADDRESS
     val action = stringResource(if (phone) R.string.call else R.string.directions)
     val edit = "${stringResource(R.string.edit_detail)} ${detail.text}"
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(SLIP).padding(start = 13.dp, end = 13.dp, top = 4.dp, bottom = 12.dp), Arrangement.spacedBy(4.dp)) {
@@ -104,7 +104,7 @@ private fun ContactCard(detail: Detail, onEdit: () -> Unit) {
 
 private fun Context.open(detail: Detail) {
     // The number is only typed in: the person still presses the call button.
-    val intent = if (detail.kind == DetailKind.PHONE) Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", detail.text, null))
+    val intent = if (detail.kind != DetailKind.ADDRESS) Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", detail.text, null))
     else Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=${Uri.encode(detail.text)}"))
     try {
         startActivity(intent)

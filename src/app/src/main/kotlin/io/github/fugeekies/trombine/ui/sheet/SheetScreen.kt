@@ -23,7 +23,7 @@ import java.time.LocalDate
 private const val CLOSED = -2
 private const val NEW = -1
 
-/** A friend's sheet: who they are, then everything noted, in tabs or in folders. [onTop] gets the colour to show behind the clock. */
+/** The sheet of a friend or an animal: who they are, then everything noted, in tabs or in folders. [onTop] gets the colour to show behind the clock. */
 @Composable
 fun SheetScreen(
     friend: Friend, friends: List<Friend>, today: LocalDate, folders: Boolean, onTop: (Color) -> Unit, onChange: ((Friend) -> Friend) -> Unit, onLink: (String, List<LinkKind>) -> Unit,
@@ -65,7 +65,7 @@ fun SheetScreen(
             IdentityPanel(
                 friend,
                 onSave = { changed ->
-                    onChange { it.copy(name = changed.name, nickname = changed.nickname, birthday = changed.birthday) }
+                    onChange { it.copy(name = changed.name, nickname = changed.nickname, breed = changed.breed, birthday = changed.birthday) }
                     identity = false
                 },
                 onClose = { identity = false },
@@ -96,12 +96,13 @@ fun SheetScreen(
             DetailPanel(
                 initial = friend.details.getOrNull(editing),
                 category = if (folders) opened else tab,
+                pet = friend.isPet,
                 onSave = { detail ->
                     val index = editing
                     onChange { it.copy(details = if (index in it.details.indices) it.details.toMutableList().apply { set(index, detail) } else it.details + detail) }
                     editing = CLOSED
                     // Shows where the note went.
-                    Category.of(detail.kind)?.let {
+                    Category.of(detail.kind, friend.isPet)?.let {
                         tab = it
                         if (opened != null) folder = it
                     }

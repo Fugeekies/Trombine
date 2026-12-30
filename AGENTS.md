@@ -4,7 +4,7 @@ Les skills et agents communs lisent ici ce qui est propre au projet.
 
 ## Projet
 
-Trombine est une application Android pour dessiner ses amis avec un éditeur de personnage et noter ce qu'il faut retenir sur eux : allergies, goûts, tailles, passe-temps, idées cadeaux.
+Trombine est une application Android pour dessiner ses amis avec un éditeur de personnage et noter ce qu'il faut retenir sur eux : allergies, goûts, tailles, passe-temps, idées cadeaux. Les animaux aussi : chien, chat, lapin, hamster, cochon d'Inde.
 
 Décisions du 30/12/2026 :
 

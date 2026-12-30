@@ -64,6 +64,12 @@ class ScreensTest {
     @Test fun noLink() = draw("no-link") { it.openFriend("jules") }
     @Test fun searchLink() = draw("search-link") { it.query = "couple" }
     @Test fun detail() = draw("detail") { it.openFriend("ines"); tap("Noter un détail") }
+    @Test fun everyone() = draw("everyone", EVERYONE)
+    @Test fun animals() = draw("animals", EVERYONE) { it.filter = ListFilter.PETS }
+    @Test fun petSheet() = draw("pet-sheet", EVERYONE) { it.openFriend("biscotte") }
+    @Test fun petFolders() = draw("pet-folders", EVERYONE, folders = true) { it.openFriend("biscotte") }
+    @Test fun petCoat() = draw("pet-coat", EVERYONE) { it.openFriend("biscotte"); it.draw(); tap("Pelage") }
+    @Test fun newSheet() = draw("new-sheet", EVERYONE) { compose.onNodeWithContentDescription("Ajouter").performClick() }
 
     private fun tap(text: String) {
         compose.waitForIdle()

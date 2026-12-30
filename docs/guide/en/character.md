@@ -2,7 +2,7 @@
 
 # Draw a friend
 
-On **Friends**, tap **+**. Write the first name at the top, then go from tab to tab:
+On **Friends**, tap **+**, then **A friend**. Write the first name at the top, then go from tab to tab:
 
 | Tab | What you choose |
 |---|---|

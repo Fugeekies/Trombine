@@ -6,7 +6,7 @@ class SearchTest {
     private val yasmine = Friend("yasmine", "Yasmine", details = listOf(Detail(DetailKind.DISLIKES, "Arachides")))
     private val ines = Friend("ines", "Inès", "Nénette", look = Look(eyes = EyeColor.GREEN), details = listOf(Detail(DetailKind.ALLERGY, "Arachides"), Detail(DetailKind.HOBBY, "Escalade")))
     private val all = listOf(yasmine, ines)
-    private fun find(q: String) = search(all, q) { if (it.eyes == EyeColor.GREEN) listOf("Yeux verts") else listOf("Yeux marron") }
+    private fun find(q: String) = search(all, q) { if ((it as Look).eyes == EyeColor.GREEN) listOf("Yeux verts") else listOf("Yeux marron") }
 
     @Test fun `allergies come first`() = assertEquals(listOf("ines", "yasmine"), find("ARACHIDES").map { it.friend.id })
     @Test fun `accents and case do not matter`() = assertEquals(listOf(Match.InName), find("nenette").single().matches)

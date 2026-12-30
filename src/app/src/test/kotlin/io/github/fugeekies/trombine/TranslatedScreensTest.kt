@@ -67,7 +67,7 @@ class TranslatedScreensTest(private val language: String) {
     }
 
     @Test fun screens() {
-        val model = TrombineViewModel(MemoryRepository(FRIENDS.map { it.translated() }), Dispatchers.Unconfined)
+        val model = TrombineViewModel(MemoryRepository(EVERYONE.map { it.translated() }), Dispatchers.Unconfined)
         var folders by mutableStateOf(false)
         compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(reminders = true, folders = folders)) } }
         shoot("home")
@@ -96,7 +96,7 @@ class TranslatedScreensTest(private val language: String) {
         model.openFriend("jules")
         tap(R.string.add_link)
         compose.waitForIdle()
-        compose.onNodeWithText("Malo").performClick()
+        compose.onNodeWithText("Awa").performClick()
         shoot("links")
         model.openFriend("malo")
         compose.waitForIdle()
@@ -106,6 +106,41 @@ class TranslatedScreensTest(private val language: String) {
             compose.onNode(hasText(text(tab)) and SemanticsMatcher.expectValue(SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Tab)).performScrollTo().performClick()
             shoot("editor-$name")
         }
+        model.finishDrawing()
+        folders = false
+        model.openFriend("biscotte")
+        shoot("pet")
+        tap(R.string.category_health)
+        shoot("pet-health")
+        tap(R.string.category_contact)
+        shoot("pet-contact")
+        tap(R.string.note_detail)
+        shoot("pet-detail")
+        compose.onNodeWithContentDescription(text(R.string.close)).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(text(R.string.edit_identity)).performClick()
+        shoot("pet-identity")
+        compose.onNodeWithContentDescription(text(R.string.close)).performClick()
+        model.openFriend("ines")
+        shoot("sheet-with-pet")
+        model.link("popcorn", "yasmine", emptyList())
+        model.openFriend("popcorn")
+        tap(R.string.add_human)
+        shoot("pet-home")
+        model.openFriend("caramel")
+        compose.waitForIdle()
+        model.draw()
+        listOf(R.string.pet_tab_species to "species", R.string.pet_tab_ears to "ears", R.string.pet_tab_coat to "coat", R.string.group_eyes to "eyes", R.string.group_head to "head", R.string.pet_accessory to "accessory", R.string.pet_tab_size to "size").forEach { (tab, name) ->
+            compose.waitForIdle()
+            compose.onNode(hasText(text(tab)) and SemanticsMatcher.expectValue(SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Tab)).performScrollTo().performClick()
+            shoot("pet-$name")
+        }
+        model.finishDrawing()
+        model.tab = Tab.FRIENDS
+        model.back()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(text(R.string.add)).performClick()
+        shoot("new-sheet")
         assertEquals(emptyList<String>(), cut)
     }
 
@@ -114,6 +149,7 @@ class TranslatedScreensTest(private val language: String) {
         if (index < 0) return this
         return copy(
             nickname = NOTES[nickname]?.get(index) ?: nickname,
+            breed = NOTES[breed]?.get(index) ?: breed,
             details = details.map { it.copy(text = NOTES[it.text]?.get(index) ?: it.text) },
         )
     }
@@ -147,6 +183,19 @@ class TranslatedScreensTest(private val language: String) {
             "Arachides (trop sec)" to listOf("Peanuts (too dry)", "Erdnüsse (zu trocken)", "Arachidi (troppo secche)", "Cacahuetes (muy secos)"),
             "Brassard de course" to listOf("Running armband", "Laufarmband", "Fascia da corsa", "Brazalete para correr"),
             "Médiators gravés" to listOf("Engraved guitar picks", "Gravierte Plektren", "Plettri incisi", "Púas grabadas"),
+            "Carottes" to listOf("Carrots", "Karotten", "Carote", "Zanahorias"),
+            "Fromage" to listOf("Cheese", "Käse", "Formaggio", "Queso"),
+            "L’orage" to listOf("Thunderstorms", "Gewitter", "I temporali", "Las tormentas"),
+            "Balle qui couine" to listOf("Squeaky ball", "Quietschball", "Palla che fischia", "Pelota con sonido"),
+            "Poulet" to listOf("Chicken", "Huhn", "Pollo", "Pollo"),
+            "Vaccin en mars" to listOf("Vaccine in March", "Impfung im März", "Vaccino a marzo", "Vacuna en marzo"),
+            "Antipuces chaque mois" to listOf("Flea treatment monthly", "Flohmittel jeden Monat", "Antipulci ogni mese", "Antipulgas cada mes"),
+            "Tapis de fouille" to listOf("Snuffle mat", "Schnüffelteppich", "Tappeto olfattivo", "Alfombra olfativa"),
+            "Se promène à 18 h" to listOf("Walk at 6 pm", "Gassi um 18 Uhr", "Passeggiata alle 18", "Paseo a las 18 h"),
+            "Tire un peu en laisse" to listOf("Pulls on the lead a bit", "Zieht etwas an der Leine", "Tira un po’ al guinzaglio", "Tira un poco de la correa"),
+            "Arbre à chat" to listOf("Cat tree", "Kratzbaum", "Tiragraffi", "Árbol para gatos"),
+            "Européen" to listOf("European Shorthair", "Europäisch Kurzhaar", "Europeo", "Europeo"),
+            "Bélier" to listOf("Lop", "Widder", "Ariete", "Belier"),
         )
 
         @JvmStatic @Parameters(name = "{0}") fun languages() = LANGUAGES

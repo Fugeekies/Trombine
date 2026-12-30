@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
@@ -41,13 +42,22 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
         if (linked.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) {
             linked.take(FACES).forEach {
                 Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White).padding(2.dp).clip(CircleShape).background(it.card.color), Alignment.BottomCenter) {
-                    Avatar(it.look, AvatarCrop.BUST, Modifier.size(29.dp, 30.dp))
+                    Avatar(it.portrait, AvatarCrop.BUST, Modifier.size(29.dp, 30.dp))
                 }
             }
         }
+        val text = when {
+            friend.isPet -> when (linked.size) {
+                0 -> stringResource(R.string.add_human)
+                1 -> stringResource(R.string.lives_with, linked.single().displayName(LocalResources.current))
+                else -> pluralStringResource(R.plurals.lives_with_count, linked.size, linked.size)
+            }
+            linked.isEmpty() -> stringResource(R.string.add_link)
+            else -> pluralStringResource(R.plurals.links, linked.size, linked.size)
+        }
         Text(
-            if (linked.isEmpty()) stringResource(R.string.add_link) else pluralStringResource(R.plurals.links, linked.size, linked.size),
-            lineHeight = 18.sp, fontWeight = FontWeight.Bold, maxLines = if (linked.isEmpty()) 2 else 1,
+            text,
+            lineHeight = 18.sp, fontWeight = FontWeight.Bold, maxLines = if (linked.isEmpty() || friend.isPet) 2 else 1, overflow = TextOverflow.Ellipsis,
             autoSize = TextAutoSize.StepBased(12.sp, 14.sp, .5.sp),
         )
     }
@@ -78,7 +88,7 @@ fun LinksPanel(
                     .clickable(onClickLabel = stringResource(R.string.open_sheet), role = Role.Button) { onOpen(id) }.padding(start = 10.dp),
                 Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
             ) {
-                Avatar(other.look, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(56.dp, 58.dp))
+                Avatar(other.portrait, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(56.dp, 58.dp))
                 Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
                     Text(name, style = title(17.sp))
                     Text(links.sortedBy { it.kind }.joinToString(", ") { resources.getString(it.kind.label()) }.asSentence(resources.getString(R.string.language_tag)), fontSize = 15.sp)
@@ -96,7 +106,7 @@ fun LinksPanel(
             Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
         ) {
             GlyphIcon(Glyph.PLUS, 18.dp)
-            Text(stringResource(R.string.add_link), fontWeight = FontWeight.SemiBold)
+            Text(stringResource(if (friend.isPet) R.string.add_human else R.string.add_link), fontWeight = FontWeight.SemiBold)
         }
     }
 }

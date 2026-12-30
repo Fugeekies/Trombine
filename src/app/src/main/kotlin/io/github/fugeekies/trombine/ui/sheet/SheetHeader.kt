@@ -3,6 +3,7 @@ package io.github.fugeekies.trombine.ui.sheet
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -12,6 +13,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,19 +46,23 @@ fun SheetHeader(friend: Friend, friends: List<Friend>, today: LocalDate, actions
         Row(Modifier.fillMaxWidth().heightIn(min = 214.dp + clips)) {
             Column(Modifier.weight(1f).padding(top = 22.dp, bottom = 12.dp + clips)) {
                 val name = friend.displayName(resources)
-                Text(name, style = title(if (name.length > 8) 30.sp else 42.sp))
+                // One line per word at most: a long name gets smaller rather than broken.
+                Text(name, style = title(42.sp), maxLines = name.split(' ').size, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(20.sp, 42.sp, 1.sp))
                 if (friend.nickname.isNotBlank()) Text(stringResource(R.string.nickname, friend.nickname), Modifier.padding(top = 4.dp))
+                if (friend.breed.isNotBlank()) Text(friend.breed, Modifier.padding(top = 4.dp))
                 friend.birthday?.let {
                     Text(it.dateText(resources), Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
                     Text(it.next(today).countdown(resources))
                 }
-                if (friends.size > 1) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
+                if (friends.any { it.id != friend.id && !(friend.isPet && it.isPet) }) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
             }
-            Box(
+            // An animal is small enough to be seen whole.
+            if (friend.isPet) Avatar(friend.portrait, AvatarCrop.FULL, Modifier.align(Alignment.Bottom).padding(bottom = clips).size(172.dp, 178.dp))
+            else Box(
                 Modifier.align(Alignment.Bottom).width(160.dp).height(214.dp + clips)
                     .drawWithContent { clipRect(bottom = size.height + under.toPx()) { this@drawWithContent.drawContent() } }
                     .wrapContentSize(Alignment.TopCenter, unbounded = true),
-            ) { Avatar(friend.look, AvatarCrop.FULL, Modifier.offset(y = (-14).dp).size(160.dp, 320.dp), hello(friend.id)) }
+            ) { Avatar(friend.portrait, AvatarCrop.FULL, Modifier.offset(y = (-14).dp).size(160.dp, 320.dp), hello(friend.id)) }
         }
     }
 }

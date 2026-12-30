@@ -10,10 +10,13 @@ enum class CardColor(override val id: String, override val rgb: Int) : ColorOpti
     PEACH("peach", 0xffd2ad),
 }
 
-/** What can be noted on a sheet. */
-enum class DetailKind(override val id: String) : Option {
-    ALLERGY("allergy"), LIKES_EATING("likes-eating"), DISLIKES("dislikes"), COLOR("color"),
-    SIZE("size"), HOBBY("hobby"), GIFT("gift"), NOTE("note"), PHONE("phone"), ADDRESS("address"),
+/** What can be noted on a sheet: of a friend, of an animal, or both. */
+enum class DetailKind(override val id: String, val forPeople: Boolean = true, val forPets: Boolean = false) : Option {
+    ALLERGY("allergy", forPets = true), LIKES_EATING("likes-eating", forPets = true), DISLIKES("dislikes", forPets = true), COLOR("color"),
+    SIZE("size"), HOBBY("hobby"), GIFT("gift", forPets = true), NOTE("note", forPets = true), PHONE("phone"), ADDRESS("address"),
+    GAME("game", forPeople = false, forPets = true), CARE("care", forPeople = false, forPets = true), VET("vet", forPeople = false, forPets = true);
+
+    fun fits(friend: Friend): Boolean = if (friend.isPet) forPets else forPeople
 }
 
 /** One thing to remember. [color] is the swatch of a favourite colour (0xRRGGBB), [done] a gift already given. */
@@ -24,6 +27,7 @@ data class Detail(
     val done: Boolean = false,
 )
 
+/** A sheet: a friend, or an animal when there is a [pet]. */
 data class Friend(
     val id: String,
     /** Empty until the user types one. */
@@ -35,7 +39,21 @@ data class Friend(
     val details: List<Detail> = emptyList(),
     /** Always mirrored on the other sheet: change them with [link]. */
     val links: List<Link> = emptyList(),
+    /** How the animal looks, null for a person. */
+    val pet: PetLook? = null,
+    /** Only for an animal. */
+    val breed: String = "",
 ) {
+    val isPet: Boolean get() = pet != null
+
+    /** What is drawn. */
+    val portrait: Portrait get() = pet ?: look
+
+    fun with(portrait: Portrait): Friend = when (portrait) {
+        is Look -> copy(look = portrait)
+        is PetLook -> copy(pet = portrait)
+    }
+
     val giftIdeas: List<Detail> get() = details.filter { it.kind == DetailKind.GIFT }
 }
 

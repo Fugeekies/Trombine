@@ -27,11 +27,12 @@ import io.github.fugeekies.trombine.ui.displayName
 import io.github.fugeekies.trombine.ui.editor.MAX_NAME
 import io.github.fugeekies.trombine.ui.title
 
-/** Name, nickname and birthday, with the deletion of the sheet at the bottom. */
+/** Name, nickname or breed, and birthday, with the deletion of the sheet at the bottom. */
 @Composable
 fun IdentityPanel(friend: Friend, onSave: (Friend) -> Unit, onClose: () -> Unit, onDelete: () -> Unit, modifier: Modifier = Modifier) {
     var name by rememberSaveable { mutableStateOf(friend.name) }
     var nickname by rememberSaveable { mutableStateOf(friend.nickname) }
+    var breed by rememberSaveable { mutableStateOf(friend.breed) }
     var day by rememberSaveable { mutableStateOf(friend.birthday?.day?.toString().orEmpty()) }
     var month by rememberSaveable { mutableStateOf(friend.birthday?.month?.toString().orEmpty()) }
     var year by rememberSaveable { mutableStateOf(friend.birthday?.year?.toString().orEmpty()) }
@@ -56,8 +57,9 @@ fun IdentityPanel(friend: Friend, onSave: (Friend) -> Unit, onClose: () -> Unit,
         }
         val words = KeyboardOptions(KeyboardCapitalization.Words)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Labelled(R.string.first_name, name, { name = it.take(MAX_NAME) }, words)
-            Labelled(R.string.nickname_label, nickname, { nickname = it.take(MAX_NAME) }, words)
+            Labelled(if (friend.isPet) R.string.pet_name else R.string.first_name, name, { name = it.take(MAX_NAME) }, words)
+            if (friend.isPet) Labelled(R.string.breed, breed, { breed = it.take(MAX_NAME) }, words)
+            else Labelled(R.string.nickname_label, nickname, { nickname = it.take(MAX_NAME) }, words)
         }
         SectionTitle(stringResource(R.string.birthday_label))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -70,7 +72,7 @@ fun IdentityPanel(friend: Friend, onSave: (Friend) -> Unit, onClose: () -> Unit,
             TextButton({ deleting = true }) { Text(stringResource(R.string.delete_friend), color = Palette.Alert, fontWeight = FontWeight.Bold) }
             PillButton(
                 stringResource(R.string.ok),
-                { onSave(friend.copy(name = name.trim(), nickname = nickname.trim(), birthday = if (noBirthday) null else Birthday(day.toInt(), month.toInt(), year.toIntOrNull()))) },
+                { onSave(friend.copy(name = name.trim(), nickname = nickname.trim(), breed = breed.trim(), birthday = if (noBirthday) null else Birthday(day.toInt(), month.toInt(), year.toIntOrNull()))) },
                 enabled = valid,
             )
         }

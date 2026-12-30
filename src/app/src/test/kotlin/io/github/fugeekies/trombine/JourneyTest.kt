@@ -55,7 +55,8 @@ class JourneyTest {
 
     @Test fun `a friend left untouched is not kept`() {
         start(FRIENDS)
-        button("Nouvel ami").performClick()
+        button("Ajouter").performClick()
+        text("Un ami").performClick()
         compose.waitForIdle()
         assertEquals(7, repository.saved.size)
         compose.runOnIdle { assertTrue(model.back()) }
@@ -241,5 +242,68 @@ class JourneyTest {
         text("Onglets").assertIsSelected()
         text("Pochettes").performClick()
         compose.runOnIdle { assertEquals(true, chosen) }
+    }
+
+    @Test fun `add an animal, say who it lives with and note a care`() {
+        start(FRIENDS)
+        button("Ajouter").performClick()
+        text("Qui ajoutes-tu ?").assertIsDisplayed()
+        text("Un animal").performClick()
+        button("Nom").performTextInput("Rex")
+        text("chat").performClick()
+        text("Oreilles").performClick()
+        text("touffues").performClick()
+        text("Terminé").performClick()
+        text("Rex").assertIsDisplayed()
+        text("Tailles").assertDoesNotExist()
+        text("Vit avec…").performClick()
+        text("Avec qui vit Rex ?").assertIsDisplayed()
+        text("Inès").performClick()
+        text("Rex vit avec Inès").assertIsDisplayed()
+        text("Enregistrer").performScrollTo().performClick()
+        button("Fermer").performClick()
+        text("Vit avec Inès").assertIsDisplayed()
+        text("Santé").performClick()
+        text("Noter un détail").performClick()
+        text("Soins").performClick()
+        button("Détail à noter").performTextInput("Vaccin")
+        button("Enregistrer le détail").performClick()
+        compose.waitForIdle()
+        val rex = repository.saved.single { it.name == "Rex" }
+        assertEquals(PetLook(Species.CAT, PetEars.TUFTED), rex.pet)
+        assertEquals(listOf(Detail(DetailKind.CARE, "Vaccin")), rex.details)
+        assertEquals(listOf(Link("ines", LinkKind.HUMAN)), rex.links)
+        assertTrue(Link(rex.id, LinkKind.PET) in saved("ines").links)
+    }
+
+    @Test fun `the dice and undo work on an animal`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("pixel"); model.draw() }
+        button("Au hasard").performClick()
+        button("Annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(EVERYONE.first { it.id == "pixel" }, saved("pixel"))
+    }
+
+    @Test fun `the list shows everyone, friends or animals`() {
+        start(EVERYONE)
+        text("Animaux").performClick()
+        text("Pixel").assertIsDisplayed()
+        text("Malo").assertDoesNotExist()
+        compose.onNode(hasText("Amis") and hasAnyAncestor(hasAnyChild(hasText("Tous")))).performClick()
+        text("Pixel").assertDoesNotExist()
+        text("Malo").assertIsDisplayed()
+        button("Chercher dans toutes les fiches").performTextInput("pelage roux")
+        text("Physique : Pelage roux").assertIsDisplayed()
+        button("Chercher dans toutes les fiches").performTextReplacement("beagle")
+        text("Race : Beagle").assertIsDisplayed()
+    }
+
+    @Test fun `call the vet`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("biscotte") }
+        text("Contact").performClick()
+        text("Appeler").performScrollTo().performClick()
+        assertEquals("tel:02%2061%2091%2027%2040", shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.dataString)
     }
 }

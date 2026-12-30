@@ -26,7 +26,7 @@ class NarrowScreenTest {
     @get:Rule val compose = createComposeRule()
 
     private fun check(name: String, folders: Boolean = false, shortened: List<String> = emptyList(), steps: (TrombineViewModel) -> Unit) {
-        val model = TrombineViewModel(MemoryRepository(FRIENDS), Dispatchers.Unconfined)
+        val model = TrombineViewModel(MemoryRepository(EVERYONE), Dispatchers.Unconfined)
         compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(folders = folders)) } }
         compose.waitForIdle()
         steps(model)
@@ -57,11 +57,20 @@ class NarrowScreenTest {
     @Test fun contact() = check("contact") { it.openFriend("ines"); tap("Contact") }
     @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); tap("Contact") }
     @Test fun detail() = check("detail") { it.openFriend("ines"); tap("Noter un détail") }
-    @Test fun links() = check("links") { it.openFriend("ines"); tap("3 liens") }
-    @Test fun linkKinds() = check("link-kinds") { it.openFriend("jules"); tap("Ajouter un lien"); tap("Malo") }
+    @Test fun links() = check("links") { it.openFriend("ines"); tap("4 liens") }
+    @Test fun linkKinds() = check("link-kinds") { it.openFriend("jules"); tap("Ajouter un lien"); tap("Awa") }
     @Test fun editor() = check("editor") { it.openFriend("ines"); it.draw() }
     @Test fun gifts() = check("gifts") { it.tab = Tab.GIFTS }
     @Test fun settings() = check("settings") { it.tab = Tab.SETTINGS }
+
+    @Test fun pet() = check("pet") { it.openFriend("biscotte") }
+    @Test fun petHealth() = check("pet-health") { it.openFriend("biscotte"); tap("Santé") }
+    @Test fun petFolders() = check("pet-folders", folders = true) { it.openFriend("biscotte") }
+    @Test fun petHome() = check("pet-home") { it.openFriend("popcorn"); it.link("popcorn", "yasmine", emptyList()); tap("Vit avec…"); tap("Inès") }
+    @Test fun newSheet() = check("new-sheet") { compose.onNodeWithContentDescription("Ajouter").performClick() }
+
+    @Config(fontScale = 1.3f)
+    @Test fun petInLargeText() = check("pet-large") { it.openFriend("biscotte") }
 
     @Config(fontScale = 1.3f)
     @Test fun noLinkInLargeText() = check("no-link-large") { it.openFriend("jules") }

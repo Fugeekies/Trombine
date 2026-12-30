@@ -15,7 +15,6 @@
 
     <!-- Friends -->
     <string name="friends_title">I miei amici</string>
-    <string name="add_friend">Nuovo amico</string>
     <string name="search_label">Cerca in tutte le schede</string>
     <string name="search_hint">Arachidi, bici, occhi verdi…</string>
     <string name="search_nobody">Ancora nessuno. Prova «arachidi», «bici» o «occhi verdi».</string>
@@ -278,4 +277,78 @@
     <string name="reminder_gifts">Idee: %s</string>
     <string name="reminder_no_gift">Ancora nessuna idea regalo annotata.</string>
     <string name="reminder_private">Si avvicina un compleanno</string>
+
+    <!-- Animals -->
+    <string name="filter_all">Tutti</string>
+    <string name="filter_pets">Animali</string>
+    <string name="add">Aggiungi</string>
+    <string name="add_who">Chi aggiungi?</string>
+    <string name="add_person">Un amico</string>
+    <string name="add_pet">Un animale</string>
+    <string name="unnamed_pet">Nuovo animale</string>
+    <string name="pet_name">Nome</string>
+    <string name="breed">Razza</string>
+    <string name="kind_likes">Adora</string>
+    <string name="kind_game">Giochi</string>
+    <string name="kind_care">Cure</string>
+    <string name="kind_vet">Veterinario</string>
+    <string name="category_health">Salute</string>
+    <string name="link_human">Vive con</string>
+    <string name="link_pet">Animale</string>
+    <string name="lives_with">Vive con %s</string>
+    <string name="add_human">Vive con…</string>
+    <string name="link_home_choose">Con chi vive %s?</string>
+    <string name="link_home">%1$s vive con %2$s</string>
+    <string name="pet_tab_species">Animale</string>
+    <string name="pet_tab_ears">Orecchie</string>
+    <string name="pet_tab_coat">Pelo</string>
+    <string name="pet_tab_size">Taglia</string>
+    <string name="pet_accessory">Accessorio</string>
+    <string name="coat_pattern">Motivo</string>
+    <string name="fur_length">Lunghezza</string>
+    <string name="second_color">Secondo colore</string>
+    <string name="pet_small">Piccolo</string>
+    <string name="pet_big">Grande</string>
+    <string name="pet_round">Tondo</string>
+    <string name="species_dog">cane</string>
+    <string name="species_cat">gatto</string>
+    <string name="species_rabbit">coniglio</string>
+    <string name="species_hamster">criceto</string>
+    <string name="species_guinea_pig">cavia</string>
+    <string name="ears_floppy">pendenti</string>
+    <string name="ears_upright">dritte</string>
+    <string name="ears_folded">piegate</string>
+    <string name="ears_pointed">a punta</string>
+    <string name="ears_tufted">folte</string>
+    <string name="ears_one_folded">una piegata</string>
+    <string name="ears_round">tonde</string>
+    <string name="ears_petal">a petalo</string>
+    <string name="coat_plain">tinta unita</string>
+    <string name="coat_bib">pancia chiara</string>
+    <string name="coat_blaze">lista</string>
+    <string name="coat_patches">macchie</string>
+    <string name="coat_stripes">strisce</string>
+    <string name="fur_short">corto</string>
+    <string name="fur_long">lungo</string>
+    <string name="fur_black">nero</string>
+    <string name="fur_chocolate">cioccolato</string>
+    <string name="fur_brown">marrone</string>
+    <string name="fur_ginger">rosso</string>
+    <string name="fur_golden">dorato</string>
+    <string name="fur_cream">crema</string>
+    <string name="fur_grey">grigio</string>
+    <string name="fur_white">bianco</string>
+    <string name="eyes_amber">ambra</string>
+    <string name="eyes_black">neri</string>
+    <string name="pet_mouth_happy">felice</string>
+    <string name="pet_mouth_tongue">lingua</string>
+    <string name="wear_collar">collare</string>
+    <string name="wear_bandana">bandana</string>
+    <string name="wear_bow">fiocco</string>
+    <string name="look_fur">Pelo %s</string>
+    <plurals name="lives_with_count">
+        <item quantity="one">Vive con %d persona</item>
+        <item quantity="many">Vive con %d persone</item>
+        <item quantity="other">Vive con %d persone</item>
+    </plurals>
 </resources>

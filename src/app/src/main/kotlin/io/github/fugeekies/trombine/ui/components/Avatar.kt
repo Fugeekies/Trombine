@@ -14,23 +14,23 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
-import io.github.fugeekies.trombine.domain.Look
+import io.github.fugeekies.trombine.domain.Portrait
 import io.github.fugeekies.trombine.domain.drawing.Drawing
 import io.github.fugeekies.trombine.domain.drawing.Pose
 import io.github.fugeekies.trombine.domain.drawing.Shape
-import io.github.fugeekies.trombine.domain.drawing.drawCharacter
+import io.github.fugeekies.trombine.domain.drawing.draw
 import io.github.fugeekies.trombine.ui.rgb
 
 enum class AvatarCrop { FULL, BUST }
 
 private class ReadyShape(val shape: Shape, val path: Path, val clip: Path?)
 
-/** A friend's character. Decorative: the name is always written beside it. */
+/** A character or an animal. Decorative: the name is always written beside it. */
 @Composable
-fun Avatar(look: Look, crop: AvatarCrop, modifier: Modifier = Modifier, pose: Pose = Pose()) {
-    val drawing = remember(look, pose) { drawCharacter(look, pose) }
-    val shapes = remember(drawing) {
-        drawing.shapes.map { ReadyShape(it, parse(it.path), it.clip?.let(::parse)) }
+fun Avatar(portrait: Portrait, crop: AvatarCrop, modifier: Modifier = Modifier, pose: Pose = Pose()) {
+    val drawing = remember(portrait, pose) { draw(portrait, pose) }
+    val shapes = remember(drawing, crop) {
+        (if (crop == AvatarCrop.FULL) drawing.shapes else drawing.bustShapes).map { ReadyShape(it, parse(it.path), it.clip?.let(::parse)) }
     }
     Canvas(modifier) { drawFrame(if (crop == AvatarCrop.FULL) drawing.full else drawing.bust, shapes) }
 }
@@ -48,7 +48,10 @@ private fun DrawScope.drawFrame(frame: Drawing.Frame, shapes: List<ReadyShape>) 
             translate(-frame.x, -frame.y)
         }) {
             shapes.forEach { ready ->
-                withTransform({ translate(ready.shape.dx, ready.shape.dy) }) {
+                withTransform({
+                    translate(ready.shape.dx, ready.shape.dy)
+                    if (ready.shape.mirrored) scale(-1f, 1f, Offset.Zero)
+                }) {
                     if (ready.clip != null) clipPath(ready.clip) { drawShape(ready) } else drawShape(ready)
                 }
             }

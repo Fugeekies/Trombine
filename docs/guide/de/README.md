@@ -13,6 +13,7 @@ Trombine hilft dir, dir Dinge über deine Freunde zu merken: Du zeichnest sie un
 ## Danach
 
 - [Deine Freunde miteinander verbinden](links.md)
+- [Tiere hinzufügen](pets.md)
 - [Suchen und Geschenke planen](search.md)
 - [Einstellungen, Erinnerungen und Sicherung](settings.md)
 - [Häufige Fragen](faq.md)

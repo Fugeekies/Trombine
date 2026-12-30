@@ -46,4 +46,25 @@ class LinkTest {
         val contradiction = listOf(Friend("a", links = listOf(Link("b", PARENT))), Friend("b", links = listOf(Link("a", PARENT))))
         assertEquals(listOf(Friend("a"), Friend("b")).link("a", "b", listOf(PARENT)), contradiction.withMendedLinks())
     }
+
+    private val pet = Friend("p", pet = PetLook())
+    private val home = friends + pet + Friend("q", pet = PetLook())
+
+    @Test fun `an animal lives with people, and nothing else`() {
+        val linked = home.link("p", "a", listOf(HUMAN, COUSIN))
+        assertEquals(listOf(Link("a", HUMAN)), linked.links("p"))
+        assertEquals(listOf(Link("p", PET)), linked.links("a"))
+        assertEquals(linked, home.link("a", "p", listOf(PET)))
+        assertEquals(home, home.link("p", "q", LinkKind.entries))
+        assertEquals(home, home.link("a", "b", listOf(HUMAN, PET)))
+        val broken = listOf(Friend("a", links = listOf(Link("p", COUSIN), Link("b", PET))), Friend("b"), pet)
+        assertEquals(listOf(Friend("a"), Friend("b"), pet), broken.withMendedLinks())
+        assertEquals(linked, linked.withMendedLinks())
+    }
+
+    @Test fun `an animal comes after the first person it lives with`() {
+        val stray = home.link("p", "b", listOf(HUMAN)).link("p", "a", listOf(HUMAN))
+        assertEquals(listOf("a", "b", "p", "c", "q"), stray.petsBesideTheirHuman().map { it.id })
+        assertEquals(home, home.petsBesideTheirHuman())
+    }
 }

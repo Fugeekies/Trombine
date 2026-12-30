@@ -43,50 +43,55 @@ import kotlin.math.roundToInt
 
 const val MAX_NAME = 24
 
-private enum class EditorTab(val label: Int) {
-    HAIR(R.string.tab_hair), FACE(R.string.tab_face), BODY(R.string.tab_body), CLOTHES(R.string.tab_clothes), ACCESSORIES(R.string.tab_accessories)
+private enum class EditorTab(val label: Int, val pet: Boolean = false) {
+    HAIR(R.string.tab_hair), FACE(R.string.tab_face), BODY(R.string.tab_body), CLOTHES(R.string.tab_clothes), ACCESSORIES(R.string.tab_accessories),
+    SPECIES(R.string.pet_tab_species, true), EARS(R.string.pet_tab_ears, true), COAT(R.string.pet_tab_coat, true), EYES(R.string.group_eyes, true),
+    HEAD(R.string.group_head, true), WEAR(R.string.pet_accessory, true), SIZE(R.string.pet_tab_size, true)
 }
 
 @Composable
-fun EditorScreen(friend: Friend, canUndo: Boolean, onLook: (Look) -> Unit, onName: (String) -> Unit, onUndo: () -> Unit, onRandom: () -> Unit, onDone: () -> Unit) {
-    var tab by rememberSaveable { mutableStateOf(EditorTab.HAIR) }
+fun EditorScreen(friend: Friend, canUndo: Boolean, onLook: (Portrait) -> Unit, onName: (String) -> Unit, onUndo: () -> Unit, onRandom: () -> Unit, onDone: () -> Unit) {
+    var tab by rememberSaveable { mutableStateOf(if (friend.isPet) EditorTab.SPECIES else EditorTab.HAIR) }
     // While a slider moves, only this preview changes; the friend changes once, when the finger leaves.
-    var preview by remember(friend.look) { mutableStateOf(friend.look) }
+    var preview by remember(friend.portrait) { mutableStateOf(friend.portrait) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             RoundButton(Glyph.UNDO, stringResource(R.string.undo), onUndo, enabled = canUndo)
             RoundButton(Glyph.DICE, stringResource(R.string.random), onRandom)
             PlainField(
-                friend.name, { onName(it.take(MAX_NAME)) }, stringResource(R.string.first_name), Modifier.weight(1f),
-                hint = stringResource(R.string.unnamed), background = Color.Transparent, style = title(22.sp).copy(textAlign = TextAlign.Center),
+                friend.name, { onName(it.take(MAX_NAME)) }, stringResource(if (friend.isPet) R.string.pet_name else R.string.first_name), Modifier.weight(1f),
+                hint = stringResource(if (friend.isPet) R.string.unnamed_pet else R.string.unnamed), background = Color.Transparent, style = title(if (friend.name.length > 7) 16.sp else 22.sp).copy(textAlign = TextAlign.Center), padding = 4.dp,
                 keyboard = KeyboardOptions(KeyboardCapitalization.Words),
             )
             PillButton(stringResource(R.string.done), onDone)
         }
         Box(Modifier.padding(start = 18.dp, end = 18.dp, top = 4.dp).fillMaxWidth().weight(1f).heightIn(max = 322.dp).clip(RoundedCornerShape(30.dp)).background(friend.card.color)) {
             Avatar(preview, AvatarCrop.FULL, Modifier.fillMaxSize().padding(top = 4.dp))
-            Text(
-                heightText(LocalResources.current, preview.height),
+            (preview as? Look)?.let { Text(
+                heightText(LocalResources.current, it.height),
                 Modifier.align(Alignment.BottomEnd).padding(14.dp).clip(RoundedCornerShape(14.dp)).background(Color.White).padding(horizontal = 12.dp, vertical = 6.dp),
                 fontWeight = FontWeight.Bold,
-            )
+            ) }
         }
-        Tabs(tab) { tab = it }
+        Tabs(EditorTab.entries.filter { it.pet == friend.isPet }, tab) { tab = it }
         key(tab) {
             Column(Modifier.fillMaxWidth().weight(1.1f).verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, bottom = 22.dp)) {
-                Options(tab, preview, onLook, { preview = it }) { onLook(preview) }
+                when (val portrait = preview) {
+                    is Look -> Options(tab, portrait, onLook, { preview = it }) { onLook(preview) }
+                    is PetLook -> PetOptions(tab, portrait, onLook, { preview = it }) { onLook(preview) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun Tabs(selected: EditorTab, onSelect: (EditorTab) -> Unit) {
+private fun Tabs(tabs: List<EditorTab>, selected: EditorTab, onSelect: (EditorTab) -> Unit) {
     val scroll = rememberScrollState()
     var target by remember { mutableIntStateOf(0) }
     LaunchedEffect(selected, target) { scroll.animateScrollTo(target) }
     Row(Modifier.horizontalScroll(scroll).selectableGroup().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp), Arrangement.spacedBy(6.dp)) {
-        EditorTab.entries.forEach { tab ->
+        tabs.forEach { tab ->
             val on = tab == selected
             Box(
                 Modifier.onGloballyPositioned { if (on) target = (it.positionInParent().x - it.size.width).roundToInt().coerceAtLeast(0) }
@@ -128,15 +133,42 @@ private fun Options(tab: EditorTab, look: Look, onLook: (Look) -> Unit, onPrevie
             Tiles(R.string.group_head, Headwear.entries, look.headwear, { look.copy(headwear = it) }, onLook)
             Swatches(R.string.group_color, ClothColor.entries, look.headwearColor) { onLook(look.copy(headwearColor = it)) }
         }
+        else -> Unit
     }
 }
 
-/** Each tile shows the friend wearing the option, four in a row. */
 @Composable
-private fun <T : Option> Tiles(title: Int, options: List<T>, selected: T, wear: (T) -> Look, onLook: (Look) -> Unit, crop: AvatarCrop = AvatarCrop.BUST) {
+private fun PetOptions(tab: EditorTab, pet: PetLook, onLook: (PetLook) -> Unit, onPreview: (PetLook) -> Unit, onPreviewDone: () -> Unit) {
+    when (tab) {
+        EditorTab.SPECIES -> Tiles(R.string.pet_tab_species, Species.entries, pet.species, { pet.of(it) }, onLook)
+        EditorTab.EARS -> Tiles(R.string.pet_tab_ears, pet.species.ears, pet.ears, { pet.copy(ears = it) }, onLook)
+        EditorTab.COAT -> {
+            Tiles(R.string.coat_pattern, Coat.entries, pet.coat, { pet.copy(coat = it) }, onLook)
+            Tiles(R.string.fur_length, FurLength.entries, pet.fur, { pet.copy(fur = it) }, onLook)
+            Swatches(R.string.group_color, FurColor.entries, pet.furColor) { onLook(pet.copy(furColor = it)) }
+            if (pet.coat.hasSecondColor) Swatches(R.string.second_color, FurColor.entries, pet.secondColor) { onLook(pet.copy(secondColor = it)) }
+        }
+        EditorTab.EYES -> Swatches(R.string.group_eyes, PetEyeColor.entries, pet.eyes) { onLook(pet.copy(eyes = it)) }
+        EditorTab.HEAD -> Tiles(R.string.group_mouth, PetMouth.entries, pet.mouth, { pet.copy(mouth = it) }, onLook)
+        EditorTab.WEAR -> {
+            Tiles(R.string.pet_accessory, PetWear.entries, pet.wear, { pet.copy(wear = it) }, onLook)
+            if (pet.wear != PetWear.NONE) Swatches(R.string.group_color, ClothColor.entries, pet.wearColor) { onLook(pet.copy(wearColor = it)) }
+        }
+        EditorTab.SIZE -> {
+            Ruler(R.string.pet_tab_size, R.string.pet_small, R.string.pet_big, pet.size, PetLook.SIZES, { "$it %" }, { onPreview(pet.copy(size = it)) }, onPreviewDone)
+            Ruler(R.string.group_build, R.string.slim, R.string.pet_round, pet.build, PetLook.BUILDS, { "$it %" }, { onPreview(pet.copy(build = it)) }, onPreviewDone)
+        }
+        else -> Unit
+    }
+}
+
+/** Each tile shows the friend or the animal with the option: four in a row, or three when a fifth would be left alone. */
+@Composable
+private fun <T : Option, P : Portrait> Tiles(title: Int, options: List<T>, selected: T, wear: (T) -> P, onLook: (P) -> Unit, crop: AvatarCrop = AvatarCrop.BUST) {
+    val columns = if (options.size == 5) 3 else 4
     SectionTitle(stringResource(title), Modifier.padding(vertical = 8.dp))
     Column(Modifier.selectableGroup().padding(bottom = 12.dp), Arrangement.spacedBy(8.dp)) {
-        options.chunked(4).forEach { row ->
+        options.chunked(columns).forEach { row ->
             Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
                 row.forEach { option ->
                     val on = option == selected
@@ -151,7 +183,7 @@ private fun <T : Option> Tiles(title: Int, options: List<T>, selected: T, wear: 
                         Text(stringResource(option.label()), fontSize = 13.sp, lineHeight = 15.sp, textAlign = TextAlign.Center, fontWeight = if (on) FontWeight.Bold else null)
                     }
                 }
-                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }

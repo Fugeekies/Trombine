@@ -49,12 +49,16 @@ val DetailKind.color: Color
         DetailKind.GIFT -> Color(0xffffd0df)
         DetailKind.NOTE -> Color(0xffefeaf9)
         DetailKind.PHONE, DetailKind.ADDRESS -> Color(0xffbfe8e0)
+        DetailKind.GAME -> Color(0xffc5efda)
+        DetailKind.CARE -> Color(0xffd3e8fd)
+        DetailKind.VET -> Color(0xffc5efda)
     }
 
 val LinkGroup.color: Color
     get() = when (this) {
         LinkGroup.FAMILY -> Color(0xffffe9a8)
         LinkGroup.RELATION -> Color(0xffffd0df)
+        LinkGroup.HOME -> Color(0xffc5efda)
     }
 
 private fun family(font: Int, vararg weights: Int) = FontFamily(

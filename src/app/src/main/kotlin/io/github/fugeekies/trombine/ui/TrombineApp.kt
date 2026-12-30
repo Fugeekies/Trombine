@@ -61,7 +61,7 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
                 else -> {
                     Box(Modifier.weight(1f)) {
                         when (model.tab) {
-                            Tab.FRIENDS -> HomeScreen(friends, model.query, model.damaged, today, { model.query = it }, model::openFriend, model::create)
+                            Tab.FRIENDS -> HomeScreen(friends, model.query, model.filter, model.damaged, today, { model.query = it }, { model.filter = it }, model::openFriend, model::create)
                             Tab.GIFTS -> GiftsScreen(friends, today) { id, index -> model.update(id) { it.toggleGift(index) } }
                             Tab.SETTINGS -> SettingsScreen(settings)
                         }

@@ -7,7 +7,10 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 private const val APP = "trombine"
-private const val VERSION = 1
+private const val VERSION = 2
+
+/** Without an animal, the file stays readable by the first versions. They would lose the animals: they must refuse the others. */
+private const val VERSION_WITHOUT_PETS = 1
 
 /** The same JSON serves the file kept on the phone and the backups. */
 object FriendsJson : BackupFormat {
@@ -18,7 +21,7 @@ object FriendsJson : BackupFormat {
     }
 
     override fun write(friends: List<Friend>): String =
-        json.encodeToString(FileDto(APP, VERSION, friends.map(FriendDto::of)))
+        json.encodeToString(FileDto(APP, if (friends.any { it.isPet }) VERSION else VERSION_WITHOUT_PETS, friends.map(FriendDto::of)))
 
     override fun read(text: String): List<Friend> {
         val file = try {
@@ -47,19 +50,24 @@ private data class FriendDto(
     val look: LookDto,
     val details: List<DetailDto> = emptyList(),
     val links: List<LinkDto> = emptyList(),
+    val pet: PetDto? = null,
+    val breed: String = "",
 ) {
     fun toFriend() = Friend(
         id, name, nickname,
         birthday?.takeIf { Birthday.isValid(it.day, it.month, it.year) }?.let { Birthday(it.day, it.month, it.year) },
         option(card, CardColor.PINK), look.toLook(), details.map(DetailDto::toDetail),
-        links.mapNotNull(LinkDto::toLink),
-    )
+        links.mapNotNull(LinkDto::toLink), pet?.toPetLook(), breed,
+    ).let { friend ->
+        // A kind made for the others would have no place on this sheet: its text must not disappear.
+        friend.copy(details = friend.details.map { if (it.kind.fits(friend)) it else it.copy(kind = DetailKind.NOTE) })
+    }
 
     companion object {
         fun of(f: Friend) = FriendDto(
             f.id, f.name, f.nickname, f.birthday?.let { BirthdayDto(it.day, it.month, it.year) },
             f.card.id, LookDto.of(f.look), f.details.map { DetailDto(it.kind.id, it.text, it.color?.let(::hex), it.done) },
-            f.links.map { LinkDto(it.friendId, it.kind.id) },
+            f.links.map { LinkDto(it.friendId, it.kind.id) }, f.pet?.let(PetDto::of), f.breed,
         )
     }
 }
@@ -102,6 +110,29 @@ private data class LookDto(
         fun of(l: Look) = LookDto(
             l.skin.id, l.face.id, l.hair.id, l.hairColor.id, l.eyes.id, l.mouth.id, l.beard.id, l.mark.id, l.glasses.id,
             l.headwear.id, l.headwearColor.id, l.top.id, l.topColor.id, l.bottom.id, l.height, l.build,
+        )
+    }
+}
+
+@Serializable
+private data class PetDto(
+    val species: String, val ears: String, val coat: String, val fur: String, @SerialName("fur-color") val furColor: String,
+    @SerialName("second-color") val secondColor: String, val eyes: String, val mouth: String,
+    val wear: String, @SerialName("wear-color") val wearColor: String, val size: Int, val build: Int,
+) {
+    fun toPetLook(): PetLook {
+        val d = PetLook(option(species, Species.DOG))
+        return PetLook(
+            d.species, option(ears, d.ears), option(coat, d.coat), option(fur, d.fur), option(furColor, d.furColor),
+            option(secondColor, d.secondColor), option(eyes, d.eyes), option(mouth, d.mouth), option(wear, d.wear),
+            option(wearColor, d.wearColor), size.coerceIn(PetLook.SIZES), build.coerceIn(PetLook.BUILDS),
+        ).of(d.species)
+    }
+
+    companion object {
+        fun of(l: PetLook) = PetDto(
+            l.species.id, l.ears.id, l.coat.id, l.fur.id, l.furColor.id, l.secondColor.id, l.eyes.id, l.mouth.id,
+            l.wear.id, l.wearColor.id, l.size, l.build,
         )
     }
 }

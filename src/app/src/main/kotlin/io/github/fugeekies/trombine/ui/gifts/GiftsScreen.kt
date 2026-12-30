@@ -34,7 +34,7 @@ fun GiftsScreen(friends: List<Friend>, today: LocalDate, onToggle: (friendId: St
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(friend.card.color).padding(start = 8.dp, end = 16.dp, bottom = 6.dp),
                     Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
                 ) {
-                    Avatar(friend.look, AvatarCrop.BUST, Modifier.size(86.dp, 92.dp))
+                    Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(86.dp, 92.dp))
                     Column(Modifier.weight(1f).padding(top = 12.dp)) {
                         Text(friend.displayName(resources), style = title(19.sp))
                         friend.birthday?.let { Text(stringResource(R.string.gift_date, it.dateText(resources), inDays(resources, it.next(today).inDays)), fontSize = 14.sp) }

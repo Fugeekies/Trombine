@@ -1,5 +1,6 @@
 package io.github.fugeekies.trombine.ui.home
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,21 +9,26 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -36,16 +42,41 @@ import io.github.fugeekies.trombine.ui.components.*
 import java.time.LocalDate
 
 private val WELCOME = Look(SkinTone.GOLDEN, Face.HEART, Hair.CURLY, eyes = EyeColor.GREEN, mouth = Mouth.LAUGH, top = Top.STRIPES, topColor = ClothColor.CORAL, build = 30)
+private val EXAMPLE_PET = PetLook(Species.CAT, coat = Coat.STRIPES, furColor = FurColor.GINGER, eyes = PetEyeColor.GREEN, wear = PetWear.COLLAR, wearColor = ClothColor.BLUE)
 
 @Composable
-fun HomeScreen(friends: List<Friend>, query: String, damaged: Boolean, today: LocalDate, onQuery: (String) -> Unit, onOpen: (String) -> Unit, onCreate: () -> Unit) {
+fun HomeScreen(
+    friends: List<Friend>, query: String, filter: ListFilter, damaged: Boolean, today: LocalDate,
+    onQuery: (String) -> Unit, onFilter: (ListFilter) -> Unit, onOpen: (String) -> Unit, onCreate: (pet: Boolean) -> Unit,
+) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    // The shadow of the panel stays above the bar.
+    Box(Modifier.fillMaxSize().clipToBounds()) {
+        FriendList(friends, query, filter, damaged, today, onQuery, onFilter, onOpen, onAdd = { choosing = true }) { onCreate(false) }
+        if (choosing) {
+            BackHandler { choosing = false }
+            NewSheetPanel(onCreate, { choosing = false }, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+}
+
+@Composable
+private fun FriendList(
+    friends: List<Friend>, query: String, filter: ListFilter, damaged: Boolean, today: LocalDate,
+    onQuery: (String) -> Unit, onFilter: (ListFilter) -> Unit, onOpen: (String) -> Unit, onAdd: () -> Unit, onCreate: () -> Unit,
+) {
     val resources = LocalResources.current
     val results = remember(friends, query) { search(friends, query, { resources.getString(it.label()) }) { searchableTraits(resources, it) } }
+    // The filter is only offered, and only applies, when there are both.
+    val mixed = friends.any { it.isPet } && friends.any { !it.isPet }
+    val shown = remember(friends, filter, mixed) {
+        friends.petsBesideTheirHuman().filter { !mixed || filter == ListFilter.ALL || it.isPet == (filter == ListFilter.PETS) }
+    }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             Image(painterResource(R.drawable.logo), null, Modifier.size(40.dp))
             ScreenTitle(stringResource(R.string.friends_title), Modifier.weight(1f))
-            RoundButton(Glyph.PLUS, stringResource(R.string.add_friend), onCreate)
+            RoundButton(Glyph.PLUS, stringResource(R.string.add), onAdd)
         }
         if (friends.isNotEmpty()) {
             PlainField(
@@ -53,6 +84,7 @@ fun HomeScreen(friends: List<Friend>, query: String, damaged: Boolean, today: Lo
                 hint = stringResource(R.string.search_hint), glyph = Glyph.SEARCH, keyboard = KeyboardOptions(imeAction = ImeAction.Search),
             )
         }
+        if (mixed && query.isBlank()) Filters(filter, onFilter)
         LazyVerticalGrid(
             GridCells.Fixed(2), Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 22.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -65,12 +97,57 @@ fun HomeScreen(friends: List<Friend>, query: String, damaged: Boolean, today: Lo
                 }
                 friends.isEmpty() -> full { Welcome(damaged, onCreate) }
                 else -> {
-                    val next = friends.byNextBirthday(today).first()
+                    val next = shown.byNextBirthday(today).first()
                     next.birthday?.next(today)?.let { full { NextBirthdayCard(next, it, onOpen) } }
-                    items(friends, key = { it.id }) { FriendCard(it, onOpen) }
+                    items(shown, key = { it.id }) { FriendCard(it, onOpen) }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun Filters(selected: ListFilter, onSelect: (ListFilter) -> Unit) {
+    Row(Modifier.padding(start = 18.dp, end = 18.dp, bottom = 10.dp).selectableGroup(), Arrangement.spacedBy(8.dp)) {
+        ListFilter.entries.forEach { filter ->
+            val on = filter == selected
+            val label = when (filter) {
+                ListFilter.ALL -> R.string.filter_all
+                ListFilter.PEOPLE -> R.string.tab_friends
+                ListFilter.PETS -> R.string.filter_pets
+            }
+            Box(
+                Modifier.heightIn(min = 44.dp).clip(CircleShape).background(if (on) Palette.Ink else Palette.Field)
+                    .selectable(on, role = Role.RadioButton) { onSelect(filter) }.padding(horizontal = 16.dp),
+                Alignment.Center,
+            ) { Text(stringResource(label), color = if (on) Color.White else Palette.Ink, fontSize = 15.sp, fontWeight = FontWeight.Bold) }
+        }
+    }
+}
+
+/** A friend or an animal? */
+@Composable
+private fun NewSheetPanel(onCreate: (pet: Boolean) -> Unit, onClose: () -> Unit, modifier: Modifier) {
+    BottomPanel(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.add_who), Modifier.weight(1f).semantics { heading() }, style = title(24.sp))
+            RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Choice(WELCOME, CardColor.PINK, R.string.add_person) { onCreate(false) }
+            Choice(EXAMPLE_PET, CardColor.SKY, R.string.add_pet) { onCreate(true) }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.Choice(portrait: Portrait, card: CardColor, label: Int, onClick: () -> Unit) {
+    Column(
+        Modifier.weight(1f).clip(RoundedCornerShape(22.dp)).background(card.color).clickable(role = Role.Button, onClick = onClick).padding(8.dp),
+        Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally,
+    ) {
+        Avatar(portrait, AvatarCrop.BUST, Modifier.fillMaxWidth().height(130.dp))
+        Text(stringResource(label), style = title(19.sp), textAlign = TextAlign.Center)
     }
 }
 
@@ -113,10 +190,11 @@ private fun ResultRow(result: SearchResult, friends: List<Friend>, onOpen: (Stri
         Text(friend.displayName(resources), style = title(19.sp))
         result.matches.forEach { match ->
             val (kind, text) = when (match) {
-                is Match.InDetail -> resources.getString(match.detail.kind.label()) to match.detail.text
+                is Match.InDetail -> resources.getString(match.detail.kind.label(friend.isPet)) to match.detail.text
                 is Match.InLook -> resources.getString(R.string.match_look) to match.text
                 is Match.InLink -> resources.getString(match.link.kind.label()) to friends.first { it.id == match.link.friendId }.displayName(resources)
-                Match.InName -> resources.getString(R.string.match_name) to friend.nickname.ifBlank { friend.name }
+                Match.InName -> if (friend.isPet) (if (friend.breed.isBlank()) resources.getString(R.string.pet_name) to friend.name else resources.getString(R.string.breed) to friend.breed)
+                else resources.getString(R.string.match_name) to friend.nickname.ifBlank { friend.name }
             }
             val allergy = match is Match.InDetail && match.detail.kind == DetailKind.ALLERGY
             Text(
@@ -135,7 +213,7 @@ private fun BustRow(friend: Friend, color: Color, onClick: () -> Unit, modifier:
             .clickable(role = Role.Button, onClick = onClick).padding(start = 10.dp, end = 16.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
-        Avatar(friend.look, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(84.dp, 88.dp))
+        Avatar(friend.portrait, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(84.dp, 88.dp))
         Column(Modifier.weight(1f).padding(vertical = 12.dp), Arrangement.spacedBy(3.dp), content = content)
     }
 }
@@ -147,13 +225,13 @@ private fun FriendCard(friend: Friend, onOpen: (String) -> Unit) {
             Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(friend.card.color)
                 .clickable(role = Role.Button) { onOpen(friend.id) }.padding(start = 4.dp, end = 4.dp, top = 12.dp, bottom = 4.dp),
         ) {
-            Avatar(friend.look, AvatarCrop.BUST, Modifier.fillMaxWidth().height(142.dp))
+            Avatar(friend.portrait, AvatarCrop.BUST, Modifier.fillMaxWidth().height(142.dp))
             Text(
                 friend.displayName(LocalResources.current),
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White).padding(horizontal = 12.dp, vertical = 7.dp),
                 style = title(18.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
-        PaperClip(Palette.Ink, 24.dp, Modifier.offset(18.dp, (-14).dp))
+        PaperClip(if (friend.isPet) ClothColor.CORAL.color else Palette.Ink, 24.dp, Modifier.offset(18.dp, (-14).dp))
     }
 }

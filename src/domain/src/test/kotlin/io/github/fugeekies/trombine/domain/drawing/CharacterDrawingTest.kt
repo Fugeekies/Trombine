@@ -16,7 +16,7 @@ class CharacterDrawingTest {
                 assertTrue(valid.matches(shape.path), "$look: ${shape.path}")
                 assertTrue(shape.fill != null || shape.stroke != null)
             }
-            assertTrue(drawing.headY > 60, "The head leaves the sheet: $look")
+            assertTrue(drawing.bust.y > -27, "The head leaves the sheet: $look")
         }
     }
 

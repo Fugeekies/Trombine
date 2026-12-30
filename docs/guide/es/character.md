@@ -2,7 +2,7 @@
 
 # Dibujar a un amigo
 
-En **Amigos**, toca **+**. Escribe el nombre arriba y ve pasando de pestaña en pestaña:
+En **Amigos**, toca **+** y luego **Un amigo**. Escribe el nombre arriba y ve pasando de pestaña en pestaña:
 
 | Pestaña | Lo que eliges |
 |---|---|

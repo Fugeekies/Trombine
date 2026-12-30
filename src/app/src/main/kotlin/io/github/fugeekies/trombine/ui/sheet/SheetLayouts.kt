@@ -53,7 +53,7 @@ fun TabbedSheet(
             Row(
                 Modifier.fillMaxWidth().background(if (stuck) card else Color.Transparent).selectableGroup().height(58.dp).padding(horizontal = 4.dp),
                 Arrangement.spacedBy(2.dp), Alignment.Bottom,
-            ) { Category.entries.forEach { TabFlap(it, it == selected, card, Modifier.weight(1f)) { onSelect(it) } } }
+            ) { Category.all(friend.isPet).forEach { TabFlap(it, it == selected, card, Modifier.weight(1f)) { onSelect(it) } } }
         }
         item {
             Column(Modifier.fillMaxWidth().background(selected.paper).heightIn(min = 300.dp).padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = BUTTON_ROOM)) {
@@ -91,9 +91,10 @@ fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions
                 .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = BUTTON_ROOM),
             Arrangement.spacedBy(22.dp),
         ) {
-            Category.entries.chunked(2).forEach { pair ->
+            Category.all(friend.isPet).chunked(2).forEach { pair ->
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
                     pair.forEach { FolderTile(friend, it, Modifier.weight(1f)) { onOpen(it) } }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -102,8 +103,9 @@ fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions
 
 @Composable
 private fun FolderTile(friend: Friend, category: Category, modifier: Modifier, onOpen: () -> Unit) {
+    val kinds = category.kinds(friend.isPet)
     // What is still to be known first: a gift already given is no longer an idea.
-    val texts = friend.details.filter { it.kind in category.kinds && !it.done }.sortedBy { category.kinds.indexOf(it.kind) }.map { it.text }
+    val texts = friend.details.filter { it.kind in kinds && !it.done }.sortedBy { kinds.indexOf(it.kind) }.map { it.text }
     Box(modifier.fillMaxHeight()) {
         Column(
             Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = 116.dp).clip(RoundedCornerShape(20.dp)).background(category.paper)
@@ -133,7 +135,7 @@ fun OpenFolder(friend: Friend, category: Category, onBack: () -> Unit, onChange:
             RoundButton(Glyph.BACK, stringResource(R.string.back_to_sheet), onBack)
             ScreenTitle(stringResource(category.label), Modifier.weight(1f))
             PaperClip(category.clip, 26.dp)
-            Avatar(friend.look, AvatarCrop.BUST, Modifier.size(52.dp, 54.dp))
+            Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(52.dp, 54.dp))
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = BUTTON_ROOM)) {
             DetailList(friend, category, onChange, onEdit)
