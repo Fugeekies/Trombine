@@ -14,6 +14,10 @@ Clean Architecture, un module Gradle par couche. Décisions dans [`adr/`](adr/00
 
 Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` ne changera plus), son dessin dans `CharacterDrawing.kt`, son nom dans `Labels.kt` et `strings.xml`. Le compilateur signale les oublis.
 
+## Les liens entre amis
+
+Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link.kt`, les changent toujours ensemble ; ne jamais modifier `Friend.links` à la main. À la lecture d'un fichier, `withMendedLinks()` retire les liens vers personne et rétablit le côté manquant.
+
 ## Le trajet d'une donnée
 
 1. Au lancement, `FileFriendRepository` lit `friends.json` et `TrombineViewModel` garde la liste en mémoire.

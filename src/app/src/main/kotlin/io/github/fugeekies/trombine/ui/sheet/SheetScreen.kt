@@ -41,10 +41,21 @@ private const val NEW = -1
 
 /** A friend's sheet: who they are, then everything noted, section by section. */
 @Composable
-fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend) -> Unit, onDraw: () -> Unit, onBack: () -> Unit, onDelete: () -> Unit) {
+fun SheetScreen(
+    friend: Friend, friends: List<Friend>, today: LocalDate, onChange: ((Friend) -> Friend) -> Unit, onLink: (String, List<LinkKind>) -> Unit,
+    onOpen: (String) -> Unit, onDraw: () -> Unit, onBack: () -> Unit, onDelete: () -> Unit,
+) {
     // Index of the detail being written: a position in the list, NEW or CLOSED.
     var editing by rememberSaveable(friend.id) { mutableIntStateOf(CLOSED) }
     var identity by rememberSaveable(friend.id) { mutableStateOf(false) }
+    var linking by rememberSaveable(friend.id) { mutableStateOf(false) }
+    // The friend whose link is being changed, null for a new link.
+    var linkedId by rememberSaveable(friend.id) { mutableStateOf<String?>(null) }
+    val scroll = key(friend.id) { rememberScrollState() }
+    fun editLink(id: String?) {
+        linkedId = id
+        linking = true
+    }
 
     Box(Modifier.fillMaxSize()) {
         val card = friend.card.color
@@ -53,10 +64,10 @@ fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend)
             Modifier.fillMaxSize().drawBehind {
                 drawRect(card)
                 drawRect(Color.White, Offset(0f, size.height * .6f), Size(size.width, size.height * .4f))
-            }.verticalScroll(rememberScrollState()),
+            }.verticalScroll(scroll),
         ) {
             Header(friend, today, onDraw, onBack) { identity = true }
-            Paper(friend, onChange) { editing = it }
+            Paper(friend, friends, onChange, onOpen, ::editLink) { editing = it }
         }
         if (identity) {
             BackHandler { identity = false }
@@ -68,6 +79,17 @@ fun SheetScreen(friend: Friend, today: LocalDate, onChange: ((Friend) -> Friend)
                 },
                 onClose = { identity = false },
                 onDelete = onDelete,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        } else if (linking) {
+            BackHandler { linking = false }
+            LinkPanel(
+                friend, friends, linkedId,
+                onSave = { id, kinds ->
+                    onLink(id, kinds)
+                    linking = false
+                },
+                onClose = { linking = false },
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         } else if (editing == CLOSED) {
@@ -140,7 +162,9 @@ private fun hello(id: String): Pose {
 }
 
 @Composable
-private fun Paper(friend: Friend, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit) {
+private fun Paper(
+    friend: Friend, friends: List<Friend>, onChange: ((Friend) -> Friend) -> Unit, onOpen: (String) -> Unit, onLink: (String?) -> Unit, onEdit: (Int) -> Unit,
+) {
     Box {
         Column(
             Modifier.fillMaxWidth().heightIn(min = 400.dp).clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Color.White)
@@ -149,7 +173,11 @@ private fun Paper(friend: Friend, onChange: ((Friend) -> Friend) -> Unit, onEdit
         ) {
             if (friend.details.isEmpty()) Text(stringResource(R.string.empty_sheet), color = Palette.Muted)
             val byKind = friend.details.withIndex().groupBy { it.value.kind }
-            DetailKind.entries.forEach { kind -> byKind[kind]?.let { Section(kind, it, onChange, onEdit) } }
+            DetailKind.entries.forEach { kind ->
+                byKind[kind]?.let { Section(kind, it, onChange, onEdit) }
+                // Nothing comes before the allergies.
+                if (kind == DetailKind.ALLERGY && friends.size > 1) LinkSection(friend, friends, onOpen, onLink) { onLink(null) }
+            }
         }
         PaperClip(Palette.Coral, 30.dp, Modifier.align(Alignment.TopEnd).offset((-30).dp, (-24).dp))
     }

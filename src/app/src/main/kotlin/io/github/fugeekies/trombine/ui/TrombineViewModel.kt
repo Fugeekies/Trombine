@@ -8,8 +8,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.domain.FriendRepository
+import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.domain.Look
+import io.github.fugeekies.trombine.domain.link
 import io.github.fugeekies.trombine.domain.nextCardColor
+import io.github.fugeekies.trombine.domain.without
 import java.io.IOException
 import java.util.UUID
 import kotlin.random.Random
@@ -40,6 +43,9 @@ class TrombineViewModel(
         private set
     var unlocked by mutableStateOf(false)
 
+    /** The sheets passed through to reach the open one. */
+    private var trail = emptyList<String>()
+
     private val undoStack = mutableStateListOf<Look>()
     val canUndo: Boolean get() = undoStack.isNotEmpty()
 
@@ -57,6 +63,19 @@ class TrombineViewModel(
     }
 
     fun openFriend(id: String) {
+        trail = emptyList()
+        show(id)
+    }
+
+    /** From a sheet to the one of a linked friend: going back returns to the first. */
+    fun openLinked(id: String) {
+        val from = openId ?: return openFriend(id)
+        // Going round in circles does not make the way back longer.
+        trail = (trail + from).takeWhile { it != id }
+        show(id)
+    }
+
+    private fun show(id: String) {
         openId = id
         drawing = false
         undoStack.clear()
@@ -73,6 +92,7 @@ class TrombineViewModel(
         created = friend
         damaged = false
         replaceAll(listOf(friend) + list)
+        trail = emptyList()
         openId = friend.id
         draw()
     }
@@ -92,7 +112,10 @@ class TrombineViewModel(
                 created = null
             }
             drawing -> finishDrawing()
-            openId != null -> openId = null
+            openId != null -> {
+                openId = trail.lastOrNull()
+                trail = trail.dropLast(1)
+            }
             query.isNotEmpty() && tab == Tab.FRIENDS -> query = ""
             tab != Tab.FRIENDS -> tab = Tab.FRIENDS
             else -> return false
@@ -103,6 +126,12 @@ class TrombineViewModel(
     fun update(id: String, change: (Friend) -> Friend) {
         val list = friends ?: return
         val next = list.map { if (it.id == id) change(it) else it }
+        if (next != list) replaceAll(next)
+    }
+
+    fun link(id: String, otherId: String, kinds: List<LinkKind>) {
+        val list = friends ?: return
+        val next = list.link(id, otherId, kinds)
         if (next != list) replaceAll(next)
     }
 
@@ -122,11 +151,13 @@ class TrombineViewModel(
     }
 
     fun delete(id: String) {
+        trail = trail - id
         if (openId == id) {
-            openId = null
+            openId = trail.lastOrNull()
+            trail = trail.dropLast(1)
             drawing = false
         }
-        replaceAll(friends.orEmpty().filter { it.id != id })
+        replaceAll(friends.orEmpty().without(id))
     }
 
     fun replaceAll(list: List<Friend>) {

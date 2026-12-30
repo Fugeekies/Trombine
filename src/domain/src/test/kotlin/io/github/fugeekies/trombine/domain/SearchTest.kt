@@ -13,4 +13,9 @@ class SearchTest {
     @Test fun `looks can be searched`() = assertEquals(Match.InLook("Yeux verts"), find("yeux VERTS").single().matches.single())
     @Test fun `blank finds nobody`() = assertEquals(emptyList(), find("  "))
     @Test fun `unknown finds nobody`() = assertEquals(emptyList(), find("kiwi"))
+    @Test fun `links can be searched by their name`() {
+        val linked = all.link("ines", "yasmine", listOf(LinkKind.PARENT))
+        val found = search(linked, "enfant", linkText = { if (it == LinkKind.CHILD) "Enfant" else "Parent" }) { emptyList() }.single()
+        assertEquals("yasmine" to listOf(Match.InLink(Link("ines", LinkKind.CHILD))), found.friend.id to found.matches)
+    }
 }

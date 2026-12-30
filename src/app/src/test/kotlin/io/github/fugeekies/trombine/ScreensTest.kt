@@ -42,6 +42,9 @@ class ScreensTest {
     @Test fun editorClothes() = draw("editor-clothes") { it.openFriend("theo"); it.draw(); tap("Habits") }
     @Test fun identity() = draw("identity") { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithContentDescription("Modifier l’identité").performClick() }
     @Test fun newFriend() = draw("new-friend") { it.create() }
+    @Test fun linkChoose() = draw("link-choose") { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithText("Ajouter un lien").performScrollTo().performClick() }
+    @Test fun linkEdit() = draw("link-edit") { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithContentDescription("Modifier le lien avec Malo").performScrollTo().performClick() }
+    @Test fun searchLink() = draw("search-link") { it.query = "couple" }
     @Test fun detail() = draw("detail") { it.openFriend("ines"); tap("Noter un détail") }
 
     private fun tap(text: String) {

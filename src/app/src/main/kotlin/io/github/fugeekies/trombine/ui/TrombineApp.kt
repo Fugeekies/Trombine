@@ -49,7 +49,10 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
                     open, model.canUndo, model::setLook, { name -> model.update(open.id) { it.copy(name = name) } },
                     model::undo, model::randomLook, model::finishDrawing,
                 )
-                open != null -> SheetScreen(open, today, { change -> model.update(open.id, change) }, model::draw, { model.back() }) { model.delete(open.id) }
+                open != null -> SheetScreen(
+                    open, friends, today, { change -> model.update(open.id, change) }, { id, kinds -> model.link(open.id, id, kinds) },
+                    model::openLinked, model::draw, { model.back() },
+                ) { model.delete(open.id) }
                 else -> {
                     Box(Modifier.weight(1f)) {
                         when (model.tab) {

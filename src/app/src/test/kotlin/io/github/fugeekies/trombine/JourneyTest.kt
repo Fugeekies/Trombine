@@ -17,6 +17,7 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class JourneyTest {
     @get:Rule val compose = createComposeRule()
+    private val ines = FRIENDS.first { it.id == "ines" }
     private lateinit var repository: MemoryRepository
     private lateinit var model: TrombineViewModel
 
@@ -72,7 +73,7 @@ class JourneyTest {
         button("Annuler").performClick()
         button("Annuler").performClick()
         compose.waitForIdle()
-        assertEquals(INES.look, saved("ines").look)
+        assertEquals(ines.look, saved("ines").look)
     }
 
     @Test fun `search shows the allergy and opens the sheet`() {
@@ -95,7 +96,7 @@ class JourneyTest {
         text("Persil").performScrollTo().performClick()
         button("Supprimer ce détail").performClick()
         compose.waitForIdle()
-        assertEquals(INES.details.filter { it.text != "Coriandre" }, saved("ines").details)
+        assertEquals(ines.details.filter { it.text != "Coriandre" }, saved("ines").details)
     }
 
     @Test fun `change the birthday, impossible dates refused`() {
@@ -110,7 +111,7 @@ class JourneyTest {
         text("Enregistrer").performClick()
         compose.waitForIdle()
         assertEquals(Birthday(31, 5), saved("ines").birthday)
-        assertEquals(INES.copy(birthday = Birthday(31, 5)), saved("ines"))
+        assertEquals(ines.copy(birthday = Birthday(31, 5)), saved("ines"))
     }
 
     @Test fun `delete a sheet after confirmation`() {
@@ -121,7 +122,7 @@ class JourneyTest {
         assertEquals(6, repository.saved.size)
         text("Supprimer").performClick()
         compose.waitForIdle()
-        assertEquals(FRIENDS.filter { it.id != "malo" }, repository.saved)
+        assertEquals(FRIENDS.without("malo"), repository.saved)
         text("Mes amis").assertIsDisplayed()
     }
 
@@ -131,5 +132,47 @@ class JourneyTest {
         text("Cours de tournage").performClick()
         compose.waitForIdle()
         assertTrue(saved("ines").details.single { it.text == "Cours de tournage" }.done)
+    }
+
+    @Test fun `add a family link, seen from both sheets`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.openFriend("yasmine") }
+        text("Ajouter un lien").performScrollTo().performClick()
+        text("Jules").performScrollTo().performClick()
+        text("Qui est Jules pour Yasmine ?").assertIsDisplayed()
+        text("Enregistrer").assertIsNotEnabled()
+        text("Parent").performClick()
+        text("Amis très proches").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("jules", LinkKind.PARENT), Link("jules", LinkKind.CLOSE_FRIENDS)), saved("yasmine").links)
+        text("Parent, amis très proches").performScrollTo().performClick()
+        text("Enfant, amis très proches").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.back() }
+        text("Parent, amis très proches").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.back() }
+        text("Mes amis").assertIsDisplayed()
+    }
+
+    @Test fun `change then delete a link`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.openFriend("ines") }
+        button("Modifier le lien avec Malo").performScrollTo().performClick()
+        text("Connaissances").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("ines", LinkKind.ACQUAINTANCES)), saved("malo").links)
+        button("Modifier le lien avec Malo").performScrollTo().performClick()
+        button("Supprimer ce lien").performClick()
+        compose.waitForIdle()
+        assertEquals(emptyList<Link>(), saved("malo").links)
+        assertFalse(saved("ines").links.any { it.friendId == "malo" })
+    }
+
+    @Test fun `search a link by its name`() {
+        start(FRIENDS)
+        button("Chercher dans toutes les fiches").performTextInput("couple")
+        text("En couple : Malo").assertIsDisplayed()
+        text("En couple : Inès").assertIsDisplayed()
     }
 }

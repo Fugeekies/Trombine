@@ -24,7 +24,7 @@ val FRIENDS = listOf(
     Friend("theo", "Théo", "Tété", Birthday(2, 9, 1995), CardColor.MINT, Look(face = Face.SQUARE, hairColor = HairColor.CHESTNUT, eyes = EyeColor.HAZEL, mouth = Mouth.SMIRK, mark = Mark.FRECKLES, headwear = Headwear.CAP, top = Top.HOODIE, topColor = ClothColor.YELLOW, bottom = Bottom.SHORTS, height = 176, build = 80), d(GIFT, "Casquette vintage")),
     Friend("yasmine", "Yasmine", "Yaya", Birthday(30, 10, 1998), CardColor.LILAC, Look(SkinTone.TAN, eyes = EyeColor.HAZEL, headwear = Headwear.VEIL, headwearColor = ClothColor.BLUE, top = Top.HOODIE, topColor = ClothColor.PINK, bottom = Bottom.BLACK, height = 158, build = 40), d(DISLIKES, "Arachides (trop sec)") + d(GIFT, "Brassard de course")),
     Friend("jules", "Jules", "", Birthday(11, 12, 1990), CardColor.PEACH, Look(face = Face.LONG, hair = Hair.BOB, hairColor = HairColor.BLOND, eyes = EyeColor.GREY, mouth = Mouth.CALM, glasses = Glasses.SQUARE, topColor = ClothColor.NIGHT, height = 181, build = 45), d(GIFT, "Médiators gravés")),
-)
+).link("ines", "malo", listOf(LinkKind.COUPLE)).link("ines", "awa", listOf(LinkKind.CLOSE_FRIENDS)).link("theo", "ines", listOf(LinkKind.UNCLE_AUNT))
 
 class MemoryRepository(var saved: List<Friend>, private val damaged: Boolean = false) : FriendRepository {
     override fun load() = LoadedFriends(saved, damaged)
