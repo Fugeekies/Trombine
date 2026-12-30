@@ -48,6 +48,7 @@ val DetailKind.color: Color
         DetailKind.HOBBY -> Color(0xffc5efda)
         DetailKind.GIFT -> Color(0xffffd0df)
         DetailKind.NOTE -> Color(0xffefeaf9)
+        DetailKind.PHONE, DetailKind.ADDRESS -> Color(0xffbfe8e0)
     }
 
 val LinkGroup.color: Color

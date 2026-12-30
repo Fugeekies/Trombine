@@ -10,10 +10,10 @@ enum class CardColor(override val id: String, override val rgb: Int) : ColorOpti
     PEACH("peach", 0xffd2ad),
 }
 
-/** Sections of a sheet, in display order. */
+/** What can be noted on a sheet. */
 enum class DetailKind(override val id: String) : Option {
     ALLERGY("allergy"), LIKES_EATING("likes-eating"), DISLIKES("dislikes"), COLOR("color"),
-    SIZE("size"), HOBBY("hobby"), GIFT("gift"), NOTE("note"),
+    SIZE("size"), HOBBY("hobby"), GIFT("gift"), NOTE("note"), PHONE("phone"), ADDRESS("address"),
 }
 
 /** One thing to remember. [color] is the swatch of a favourite colour (0xRRGGBB), [done] a gift already given. */

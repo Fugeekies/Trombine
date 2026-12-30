@@ -1,5 +1,6 @@
 package io.github.fugeekies.trombine
 
+import android.content.Intent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -12,6 +13,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 /** Real gestures, from the button to what is saved. */
 @RunWith(RobolectricTestRunner::class)
@@ -21,10 +24,10 @@ class JourneyTest {
     private lateinit var repository: MemoryRepository
     private lateinit var model: TrombineViewModel
 
-    private fun start(friends: List<Friend>) {
+    private fun start(friends: List<Friend>, folders: Boolean = false) {
         repository = MemoryRepository(friends)
         model = TrombineViewModel(repository, Dispatchers.Unconfined)
-        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions()) } }
+        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(folders = folders)) } }
         compose.waitForIdle()
     }
 
@@ -177,5 +180,63 @@ class JourneyTest {
         button("Chercher dans toutes les fiches").performTextInput("couple")
         text("En couple : Malo").assertIsDisplayed()
         text("En couple : Inès").assertIsDisplayed()
+    }
+
+    @Test fun `each tab shows its notes, allergies stay`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.openFriend("ines") }
+        text("Ramen").assertExists()
+        text("Cheveux bruns").assertDoesNotExist()
+        text("Notes").performClick()
+        text("Ramen").assertDoesNotExist()
+        text("Déteste être en retard").assertExists()
+        text("Arachides").assertIsDisplayed()
+    }
+
+    @Test fun `a new note goes where the tab says`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.openFriend("malo") }
+        text("Contact").performClick()
+        text("Noter un détail").performClick()
+        button("Détail à noter").performTextInput("06 39 98 45 31")
+        button("Enregistrer le détail").performClick()
+        compose.waitForIdle()
+        assertTrue(Detail(DetailKind.PHONE, "06 39 98 45 31") in saved("malo").details)
+        text("06 39 98 45 31").assertExists()
+    }
+
+    @Test fun `call and directions are left to the phone`() {
+        start(FRIENDS)
+        val app = shadowOf(RuntimeEnvironment.getApplication())
+        compose.runOnIdle { model.openFriend("ines") }
+        text("Contact").performClick()
+        text("Appeler").performScrollTo().performClick()
+        app.nextStartedActivity.let { assertEquals(Intent.ACTION_DIAL to "tel:06%2039%2098%2012%2004", it.action to it.dataString) }
+        text("Itinéraire").performScrollTo().performClick()
+        app.nextStartedActivity.let { assertEquals(Intent.ACTION_VIEW to "geo:0,0?q=12%20rue%20des%20Lilas%2C%2069003%20Lyon", it.action to it.dataString) }
+    }
+
+    @Test fun `folders open, take a note and close`() {
+        start(FRIENDS, folders = true)
+        compose.runOnIdle { model.openFriend("ines") }
+        text("Ramen, Tarte au citron, Coriandre, Escalade, Poterie, Vert sapin, Corail").assertExists()
+        text("Cadeaux").performClick()
+        text("Noter un détail").performClick()
+        button("Détail à noter").performTextInput("Bougie")
+        button("Enregistrer le détail").performClick()
+        text("Bougie").assertIsDisplayed()
+        button("Retour à la fiche").performClick()
+        text("Cours de tournage, Bougie").assertExists()
+        assertEquals(Detail(DetailKind.GIFT, "Bougie"), saved("ines").details.last())
+    }
+
+    @Test fun `the settings choose tabs or folders`() {
+        var chosen: Boolean? = null
+        model = TrombineViewModel(MemoryRepository(FRIENDS), Dispatchers.Unconfined)
+        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(folders = chosen == true, onFolders = { chosen = it })) } }
+        compose.runOnIdle { model.tab = Tab.SETTINGS }
+        text("Onglets").assertIsSelected()
+        text("Pochettes").performClick()
+        compose.runOnIdle { assertEquals(true, chosen) }
     }
 }

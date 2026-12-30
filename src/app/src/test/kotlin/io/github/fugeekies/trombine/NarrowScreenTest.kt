@@ -25,9 +25,9 @@ import org.robolectric.annotation.Config
 class NarrowScreenTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun check(name: String, steps: (TrombineViewModel) -> Unit) {
+    private fun check(name: String, folders: Boolean = false, steps: (TrombineViewModel) -> Unit) {
         val model = TrombineViewModel(MemoryRepository(FRIENDS), Dispatchers.Unconfined)
-        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions()) } }
+        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(folders = folders)) } }
         compose.waitForIdle()
         steps(model)
         compose.waitForIdle()
@@ -49,6 +49,9 @@ class NarrowScreenTest {
     @Test fun home() = check("home") {}
     @Test fun sheet() = check("sheet") { it.openFriend("ines") }
     @Test fun noLink() = check("no-link") { it.openFriend("jules") }
+    @Test fun contact() = check("contact") { it.openFriend("ines"); tap("Contact") }
+    @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); tap("Contact") }
+    @Test fun detail() = check("detail") { it.openFriend("ines"); tap("Noter un détail") }
     @Test fun links() = check("links") { it.openFriend("ines"); tap("3 liens") }
     @Test fun linkKinds() = check("link-kinds") { it.openFriend("jules"); tap("Ajouter un lien"); tap("Malo") }
     @Test fun editor() = check("editor") { it.openFriend("ines"); it.draw() }

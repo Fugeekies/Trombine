@@ -30,8 +30,8 @@ fun NextBirthday.countdown(resources: Resources): String =
 fun heightText(resources: Resources, centimetres: Int): String =
     resources.getString(R.string.metres, centimetres / 100, centimetres % 100)
 
-/** The two or three traits shown on the sheet. */
-fun mainTraits(resources: Resources, look: Look): List<String> = listOf(
+/** Hair and eyes in words, for the search. */
+private fun mainTraits(resources: Resources, look: Look): List<String> = listOf(
     when {
         look.headwear == Headwear.VEIL -> resources.getString(R.string.look_veil)
         look.hair == Hair.NONE -> resources.getString(R.string.look_no_hair)
@@ -61,6 +61,8 @@ fun DetailKind.label(): Int = when (this) {
     DetailKind.HOBBY -> R.string.kind_hobby
     DetailKind.GIFT -> R.string.kind_gift
     DetailKind.NOTE -> R.string.kind_note
+    DetailKind.PHONE -> R.string.kind_phone
+    DetailKind.ADDRESS -> R.string.kind_address
 }
 
 @StringRes

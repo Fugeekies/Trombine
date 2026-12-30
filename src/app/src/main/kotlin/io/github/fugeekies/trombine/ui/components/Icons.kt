@@ -30,6 +30,8 @@ enum class Glyph(val path: String) {
     PEN("M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
     CHECK("M5 13l4 4L19 7"),
     BIN("M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"),
+    PHONE("M6 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 6a2 2 0 0 1 2-2"),
+    PIN("M12 21c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4"),
 }
 
 @Composable

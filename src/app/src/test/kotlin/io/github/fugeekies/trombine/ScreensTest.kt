@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import io.github.fugeekies.trombine.domain.Detail
+import io.github.fugeekies.trombine.domain.DetailKind
 import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
@@ -19,9 +21,9 @@ import org.robolectric.RobolectricTestRunner
 class ScreensTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun draw(name: String, friends: List<Friend> = FRIENDS, damaged: Boolean = false, steps: (TrombineViewModel) -> Unit = {}) {
+    private fun draw(name: String, friends: List<Friend> = FRIENDS, damaged: Boolean = false, folders: Boolean = false, steps: (TrombineViewModel) -> Unit = {}) {
         val model = TrombineViewModel(MemoryRepository(friends, damaged), Dispatchers.Unconfined)
-        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(reminders = true)) } }
+        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(reminders = true, folders = folders)) } }
         compose.waitForIdle()
         steps(model)
         compose.waitForIdle()
@@ -33,6 +35,19 @@ class ScreensTest {
     @Test fun empty() = draw("empty", emptyList())
     @Test fun damaged() = draw("damaged", emptyList(), damaged = true)
     @Test fun sheet() = draw("sheet") { it.openFriend("ines") }
+    @Test fun scrolled() = draw("scrolled", listOf(INES.copy(details = INES.details + List(40) { Detail(DetailKind.LIKES_EATING, "Plat n° $it") }))) {
+        it.openFriend("ines")
+        compose.waitForIdle()
+        compose.onNodeWithText("Vert sapin").performScrollTo()
+        compose.onNodeWithText("Contact").assertIsDisplayed()
+    }
+    @Test fun tabGifts() = draw("tab-gifts") { it.openFriend("ines"); tap("Cadeaux") }
+    @Test fun tabNotes() = draw("tab-notes") { it.openFriend("ines"); tap("Notes") }
+    @Test fun tabContact() = draw("tab-contact") { it.openFriend("ines"); tap("Contact") }
+    @Test fun tabNoAllergy() = draw("tab-no-allergy") { it.openFriend("malo") }
+    @Test fun folders() = draw("folders", folders = true) { it.openFriend("ines") }
+    @Test fun foldersNoAllergy() = draw("folders-no-allergy", folders = true) { it.openFriend("malo") }
+    @Test fun folderOpen() = draw("folder-open", folders = true) { it.openFriend("ines"); tap("Goûts") }
     @Test fun search() = draw("search") { it.query = "arachides" }
     @Test fun gifts() = draw("gifts") { it.tab = Tab.GIFTS }
     @Test fun settings() = draw("settings") { it.tab = Tab.SETTINGS }
