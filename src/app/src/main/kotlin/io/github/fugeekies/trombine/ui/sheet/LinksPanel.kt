@@ -26,7 +26,7 @@ import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 
-private const val FACES = 3
+private const val FACES = 2
 
 /** On the sheet, beside the portrait: the faces of the linked friends, or the way to add a first one. */
 @Composable
@@ -34,11 +34,10 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
     val linked = friend.linkedFriends(friends)
     Row(
         modifier.heightIn(min = 44.dp).clip(CircleShape).background(Color.White).clickable(role = Role.Button, onClick = onClick)
-            .padding(start = if (linked.isEmpty()) 12.dp else 5.dp, end = 14.dp),
-        Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+            .padding(start = if (linked.isEmpty()) 14.dp else 5.dp, end = if (linked.isEmpty()) 14.dp else 12.dp),
+        Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
     ) {
-        if (linked.isEmpty()) GlyphIcon(Glyph.PEOPLE, 20.dp)
-        else Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) {
+        if (linked.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) {
             linked.take(FACES).forEach {
                 Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White).padding(2.dp).clip(CircleShape).background(it.card.color), Alignment.BottomCenter) {
                     Avatar(it.look, AvatarCrop.BUST, Modifier.size(29.dp, 30.dp))
@@ -47,7 +46,7 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
         }
         Text(
             if (linked.isEmpty()) stringResource(R.string.add_link) else pluralStringResource(R.plurals.links, linked.size, linked.size),
-            fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+            fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
         )
     }
 }

@@ -1,0 +1,63 @@
+package io.github.fugeekies.trombine
+
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import io.github.fugeekies.trombine.ui.*
+import io.github.fugeekies.trombine.ui.settings.SettingsActions
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Most phones are 360 dp wide, narrower than the mock-up: no text may be cut there. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "fr-w360dp-h800dp-xhdpi")
+class NarrowScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun check(name: String, steps: (TrombineViewModel) -> Unit) {
+        val model = TrombineViewModel(MemoryRepository(FRIENDS), Dispatchers.Unconfined)
+        compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions()) } }
+        compose.waitForIdle()
+        steps(model)
+        compose.waitForIdle()
+        val folder = File(System.getProperty("trombine.screens")!!).apply { mkdirs() }
+        File(folder, "narrow-$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val cut = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().filter { node ->
+            val layouts = mutableListOf<TextLayoutResult>()
+            node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+            layouts.any { it.multiParagraph.didExceedMaxLines }
+        }.map { it.config.getOrNull(SemanticsProperties.Text).toString() }
+        assertEquals(emptyList<String>(), cut)
+    }
+
+    private fun tap(text: String) {
+        compose.waitForIdle()
+        compose.onNodeWithText(text).performClick()
+    }
+
+    @Test fun home() = check("home") {}
+    @Test fun sheet() = check("sheet") { it.openFriend("ines") }
+    @Test fun noLink() = check("no-link") { it.openFriend("jules") }
+    @Test fun links() = check("links") { it.openFriend("ines"); tap("3 liens") }
+    @Test fun linkKinds() = check("link-kinds") { it.openFriend("jules"); tap("Ajouter un lien"); tap("Malo") }
+    @Test fun editor() = check("editor") { it.openFriend("ines"); it.draw() }
+    @Test fun gifts() = check("gifts") { it.tab = Tab.GIFTS }
+    @Test fun settings() = check("settings") { it.tab = Tab.SETTINGS }
+
+    @Config(fontScale = 1.3f)
+    @Test fun noLinkInLargeText() = check("no-link-large") { it.openFriend("jules") }
+
+    @Config(fontScale = 1.3f)
+    @Test fun sheetInLargeText() = check("sheet-large") { it.openFriend("ines") }
+}
