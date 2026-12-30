@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les animaux dans Trombine</title>
+<meta name="claude:search" content="Maquette cliquable des animaux dans l’application Trombine : chien, chat, lapin, hamster et cochon d’Inde dessinés avec un éditeur (oreilles, pelage, couleurs, collier), leur fiche avec des notes rangées en onglets, et la liste où ils côtoient les amis. Trois téléphones reliés, style illustré jaune et bleu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#ffd23f;color:#221a3d;color-scheme:light;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredoka,Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}main>p,.txt p{margin:10px 0;max-width:62ch}
+.kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 40px}.kinds button{font:600 19px/1.1 Fredoka,sans-serif;color:inherit;border:0;border-radius:26px;background:#fff;padding:6px 6px 14px;cursor:pointer}.kinds svg{display:block;width:100%;max-height:190px}.kinds .on{background:#221a3d;color:#fff}.kinds button:focus-visible{outline:3px solid #3d5af1;outline-offset:3px}
+@media(max-width:700px){.kinds{grid-template-columns:repeat(3,1fr)}.kinds button{font-size:16px}}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:44px 28px}.trio>section{display:grid;justify-items:center;align-content:start;gap:16px}.txt{width:min(384px,100%);min-height:124px}.dev{width:min(384px,100%)}
+.scr .stage i{width:auto;height:314px;padding:0}.scr .stage svg{height:100%;width:auto}
+.scr .tl svg{height:78px}.scr .card svg:not(.clip){height:142px}
+.seg{display:flex;gap:8px;padding:0 18px 10px;flex:none}.scr .seg button{height:40px;border-radius:20px;padding:0 16px;background:#efeaf9;font-weight:700;font-size:15px}.scr .seg .on{background:#221a3d;color:#fff}
+.fx{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:var(--c);position:relative}.fx::-webkit-scrollbar{display:none}
+.tp{display:flex;gap:10px;padding:8px 18px 0;flex:none}.tp .rd:nth-child(2){margin-left:auto}
+.wh{display:flex;height:236px;padding:0 6px 0 18px;flex:none}.wh>div{flex:1;padding-top:18px}.wh>i{width:192px;flex:none;margin:-6px -10px 0 -14px}.scr .wh h3{font-size:38px;margin-bottom:4px}.scr .wh p{margin-bottom:8px;line-height:1.3}
+.scr .lk{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:22px;height:44px;padding:0 14px 0 5px;font-weight:700;font-size:14px;white-space:nowrap}.scr .lk i{width:36px;height:36px;border-radius:50%;overflow:hidden}
+.tb{display:flex;gap:3px;padding:34px 6px 0;flex:none;margin-top:-34px;position:relative;z-index:2}.scr .tb button{flex:1;height:52px;border-radius:16px 16px 0 0;text-align:center;font-weight:700;font-size:13px;position:relative;opacity:.75;padding-top:12px}.scr .tb .on{opacity:1;height:58px;margin-top:-6px;font-size:14px;padding-top:16px}.scr .tb svg.clip{left:50%;margin-left:-10px;width:20px;top:-22px}.scr .tb .on svg.clip{width:26px;margin-left:-13px;top:-28px}
+.pp{flex:1 0 auto;padding:22px 18px 96px;min-height:300px}.pp h4{margin:0 0 8px}.pp section{margin-bottom:20px}.col{display:grid;gap:8px}.wrap{display:flex;flex-wrap:wrap;gap:8px}.ln{background:rgba(255,255,255,.75);border-radius:14px;padding:9px 13px;font-weight:600}.ln.al{background:#c9241a;color:#fff}.scr .none{padding:4px 0!important}
+.ct{background:rgba(255,255,255,.75);border-radius:18px;padding:12px 13px;font-weight:600;display:grid;gap:10px}.scr .ct button{height:44px;border-radius:22px;background:#128a5e;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.scr .pickk{position:absolute;inset:auto 0 0;background:#fff;border-radius:30px 30px 0 0;padding:22px 18px 28px;box-shadow:0 -12px 40px rgba(34,26,61,.28);display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:5}.pickk h3{grid-column:1/-1;margin-bottom:4px!important}.scr .pickk button{border-radius:22px;padding:8px 8px 14px;text-align:center;font:600 19px Fredoka,sans-serif}.pickk svg{height:130px}
+</style></head><body><main>
+<h1>Les animaux dans Trombine</h1>
+<p>Choisis un animal, puis dessine-le : les trois téléphones suivent. Les animaux et leurs humains sont inventés.</p>
+<div class="kinds" id="kinds"></div>
+<div class="trio">
+<section><div class="txt"><h2>1. Le dessiner</h2><p>Animal, oreilles, pelage, couleurs, yeux, accessoire et corpulence. Le dé propose un animal au hasard.</p></div><div class="dev" id="E"></div></section>
+<section><div class="txt"><h2>2. Noter</h2><p>Les mêmes onglets que pour un ami, avec « Santé » à la place des tailles et des allergies.</p></div><div class="dev" id="S"></div></section>
+<section><div class="txt"><h2>3. Le retrouver</h2><p>Il est dans la liste avec tes amis. Le bouton + demande si tu ajoutes un ami ou un animal.</p></div><div class="dev" id="H"></div></section>
+</div>
+</main>
+<script src="avatar.js"></script><script src="pets.js"></script><script src="app.js"></script><script>
+{
+  const NOTE = { mange: ['Adore', '#ffe9a8'], evite: ['N’aime pas', '#ffe9a8'], jeu: ['Jeux', '#ffe9a8'], allergie: ['Allergies', '#ffd9d5'], soin: ['Soins', '#ffd9d5'], cadeau: ['Idées cadeaux', '#ffd0df'], note: ['En vrac', '#d3e8fd'], veto: ['Vétérinaire', '#c5efda'] };
+  const G = [['Goûts', '#ffe9a8', '#e09a00', ['mange', 'evite', 'jeu']], ['Santé', '#ffd9d5', '#c9241a', ['allergie', 'soin']], ['Cadeaux', '#ffd0df', '#ff5a4e', ['cadeau']], ['Notes', '#d3e8fd', '#3d5af1', ['note']], ['Contact', '#c5efda', '#128a5e', ['veto']]];
+  const A = (name, breed, bd, bg, with_, a, info) => ({ name, breed, bd, bg, with: with_, a: { ...PET_BASE, ...a }, info: info.map(([k, t]) => ({ k, t })) });
+  // Phone numbers from the range kept for fiction.
+  const pets = [
+    A('Biscotte', 'Beagle', [6, 2, 2021], '#b8def9', 'malo', { kind: 'chien', c1: 2, c2: 7, coat: 'flamme', wear: 'bandana', mouth: 'langue' }, [['mange', 'Carottes'], ['mange', 'Fromage'], ['evite', 'L’orage'], ['jeu', 'Balle qui couine'], ['allergie', 'Poulet'], ['soin', 'Vaccin en mars'], ['soin', 'Antipuces chaque mois'], ['cadeau', 'Tapis de fouille'], ['note', 'Se promène à 18 h'], ['note', 'Tire un peu en laisse'], ['veto', '02 61 91 27 40']]),
+    A('Pixel', 'Européen', [19, 5, 2019], '#ffc2d4', 'ines', { kind: 'chat', c1: 3, coat: 'rayures', eyes: 2, wear: 'collier', wearc: 1 }, [['mange', 'Thon'], ['evite', 'L’aspirateur'], ['jeu', 'Bouchons en liège'], ['soin', 'Croquettes pour les reins'], ['cadeau', 'Arbre à chat'], ['note', 'Dort dans le lavabo'], ['veto', '04 65 71 18 02']]),
+    A('Caramel', 'Bélier', [2, 4, 2023], '#ffe08a', 'awa', { kind: 'lapin', ears: 1, c1: 4, c2: 7, coat: 'ventre clair', wear: 'nœud', wearc: 4 }, [['mange', 'Coriandre'], ['evite', 'Être porté'], ['jeu', 'Tunnel en carton'], ['allergie', 'Foin de luzerne'], ['cadeau', 'Balle à foin'], ['note', 'Grignote les câbles']]),
+    A('Noisette', 'Hamster doré', [25, 8, 2025], '#c5efda', 'theo', { kind: 'hamster', c1: 4, c2: 7, coat: 'ventre clair', eyes: 4 }, [['mange', 'Graines de courge'], ['evite', 'Le bruit'], ['jeu', 'Roue silencieuse'], ['cadeau', 'Maison en bois'], ['note', 'Réveillé après 21 h']]),
+    A('Popcorn', 'Rosette', [13, 1, 2024], '#d9ccff', 'yasmine', { kind: 'cobaye', c1: 7, c2: 2, coat: 'taches', fur: 'long', eyes: 4 }, [['mange', 'Poivron'], ['soin', 'Vitamine C'], ['jeu', 'Pont en osier'], ['cadeau', 'Hamac'], ['note', 'Siffle quand on ouvre le frigo']]),
+  ];
+  const TABS = ['Animal', 'Oreilles', 'Pelage', 'Yeux', 'Tête', 'Accessoire', 'Taille'], S = { i: 0, tab: 'Pelage', open: 0, add: null, seg: 'Tous', plus: false, hist: [] };
+  const by = id => FRIENDS.find(f => f.id === id), P = () => pets[S.i], $ = id => document.getElementById(id);
+  const bar = c => `<div class="bar" style="background:${c}"><span>9:41</span><span class="bat"></span></div>`;
+  const sw = (key, pal, on) => `<div class="sw">${pal.map((c, n) => `<button data-a="set:${key}:${n}" aria-label="Couleur ${n + 1}" aria-pressed="${n === on}" class="${n === on ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>`;
+  const tl = (key, list, on) => `<div class="tl"${list.length === 5 ? ' style="grid-template-columns:repeat(3,1fr)"' : ''}>${list.map(([v, t]) => `<button data-a="set:${key}:${v}" aria-pressed="${v === on}" class="${v === on ? 'on' : ''}">${pet({ ...P().a, [key]: v }, { crop: 'bust' })}${t}</button>`).join('')}</div>`;
+  const cap = s => s[0].toUpperCase() + s.slice(1), same = l => l.map(v => [v, cap(v)]);
+  const opts = () => { const a = P().a; return {
+    Animal: () => tl('kind', Object.entries(PETS).map(([k, v]) => [k, v.name]), a.kind),
+    Oreilles: () => tl('ears', PETS[a.kind].ears.map((t, n) => [n, cap(t)]), a.ears),
+    Pelage: () => `<h4>Motif</h4>${tl('coat', same(COATS), a.coat)}<h4>Longueur</h4>${tl('fur', same(['court', 'long']), a.fur)}<h4>Couleur</h4>${sw('c1', FUR, a.c1)}${['uni', 'rayures'].includes(a.coat) ? '' : `<h4>Deuxième couleur</h4>${sw('c2', FUR, a.c2)}`}`,
+    Yeux: () => sw('eyes', PET_EYES, a.eyes),
+    Tête: () => tl('mouth', same(['content', 'langue', 'calme']), a.mouth),
+    Accessoire: () => tl('wear', same(['aucun', 'collier', 'bandana', 'nœud']), a.wear) + (a.wear === 'aucun' ? '' : `<h4>Couleur</h4>${sw('wearc', PAL.cloth, a.wearc)}`),
+    Taille: () => `<label class="rg">Petit <input type="range" data-r="size" min="0" max="100" value="${a.size}" aria-label="Taille"> Grand</label><label class="rg">Mince <input type="range" data-r="b" min="0" max="100" value="${a.b}" aria-label="Corpulence"> Rond</label>`,
+  }[S.tab](); };
+  const VIEW = {
+    E: () => `${bar('#fff')}<header class="hd"><button class="rd" data-a="undo" aria-label="Annuler" ${S.hist.length ? '' : 'disabled'}>${ic(I.undo)}</button><input class="mid" value="${esc(P().name)}" aria-label="Nom" autocomplete="off"><button class="rd" data-a="dice" aria-label="Au hasard">${ic(I.dice)}</button></header>
+      <div class="stage" style="background:${P().bg}"><i>${pet(P().a)}</i></div><div class="tabs">${TABS.map(t => `<button data-a="tab:${t}" class="${t === S.tab ? 'on' : ''}">${t}</button>`).join('')}</div><div class="body opts">${opts()}</div>`,
+    S: () => { const p = P(), b = birthday(p), [, bg, , ks] = G[S.open], w = by(p.with);
+      const list = ks.map(k => { const it = p.info.map((i, n) => ({ ...i, n })).filter(i => i.k === k); if (!it.length) return '';
+        return `<section>${ks.length > 1 || k === 'veto' ? `<h4>${NOTE[k][0]}</h4>` : ''}${k === 'cadeau' ? it.map(i => `<button class="gift ${i.ok ? 'ok' : ''}" data-a="gift:${i.n}"><u>${i.ok ? ic(I.check, 16) : ''}</u>${esc(i.t)}</button>`).join('') : k === 'veto' ? it.map(i => `<div class="ct"><span>${esc(i.t)}</span><button>${ic('M6 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 6a2 2 0 0 1 2-2', 20)} Appeler</button></div>`).join('') : `<div class="${k === 'note' ? 'col' : 'wrap'}">${it.map(i => `<span class="ln ${k === 'allergie' ? 'al' : ''}">${esc(i.t)}</span>`).join('')}</div>`}</section>`; }).join('') || '<p class="none">Rien pour l’instant.</p>';
+      return `${bar(p.bg)}<div class="fx" style="--c:${p.bg}"><div class="tp"><button class="rd" aria-label="Retour">${ic(I.back)}</button><button class="rd" aria-label="Modifier l’identité">${ic(I.gear)}</button><button class="pill">${ic(I.pen, 18)} Dessiner</button></div>
+      <div class="wh"><div><h3>${esc(p.name)}</h3><p>${esc(p.breed)}</p><p><b>${b.text}</b><br>${b.age} an${b.age > 1 ? 's' : ''} ${inDays(b.days)}</p><button class="lk"><i style="background:${w.bg}">${avatar(w.a, { crop: 'bust' })}</i>Vit avec ${w.name}</button></div><i>${pet(p.a)}</i></div>
+      <div class="tb" role="tablist">${G.map(([t, c, k], i) => `<button role="tab" aria-selected="${i === S.open}" data-a="open:${i}" class="${i === S.open ? 'on' : ''}" style="background:${c}">${clipIcon(k)}${t}</button>`).join('')}</div><div class="pp" style="background:${bg}">${list}</div></div>
+      ${S.add ? `<form class="add" style="z-index:4"><div class="chips">${ks.map(k => `<button type="button" data-a="kind:${k}" class="${S.add === k ? 'on' : ''}" style="background:${NOTE[k][1]}">${NOTE[k][0]}</button>`).join('')}</div><div class="line"><input id="nt" placeholder="Écris un détail…" aria-label="Détail à noter" autocomplete="off"><button class="rd" aria-label="Ajouter">${ic(I.check)}</button></div></form>` : `<button class="fab" style="z-index:3" data-a="kind:${ks[0]}">${ic(I.plus, 20)} Noter un détail</button>`}`; },
+    H: () => { const cards = [];
+      FRIENDS.forEach(f => { cards.push(['Amis', `<button class="card" style="background:${f.bg}">${clipIcon('#221a3d')}${avatar(f.a, { crop: 'bust' })}<b>${f.name}</b></button>`]); pets.forEach((p, n) => p.with === f.id && cards.push(['Animaux', `<button class="card" data-a="show:${n}" style="background:${p.bg}">${clipIcon('#ff5a4e')}${pet(p.a, { crop: 'bust' })}<b>${esc(p.name)}</b></button>`])); });
+      return `${bar('#fff')}<header class="hd"><i class="lg">${logo()}</i><h3>Mes amis</h3><button class="rd" data-a="plus" aria-label="Ajouter">${ic(I.plus)}</button></header><label class="find">${ic(I.find, 20)}<input placeholder="Arachides, vélo, yeux verts…" aria-label="Chercher"></label><div class="seg">${['Tous', 'Amis', 'Animaux'].map(t => `<button data-a="seg:${t}" class="${S.seg === t ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="body"><div class="grid">${cards.filter(c => S.seg === 'Tous' || c[0] === S.seg).map(c => c[1]).join('')}</div></div>${nav('home')}${S.plus ? `<div class="pickk"><h3>Qui ajoutes-tu ?</h3><button data-a="plus" style="background:#ffc2d4">${avatar(FRIENDS[2].a, { crop: 'bust' })}Un ami</button><button data-a="plus" style="background:#b8def9">${pet(pets[1].a, { crop: 'bust' })}Un animal</button></div>` : ''}`; },
+  };
+  const draw = (...ids) => { for (const id of ids.length ? ids : ['E', 'S', 'H']) { const el = $(id), old = [...el.querySelectorAll('.body,.fx,.tabs')].map(x => [x.scrollTop, x.scrollLeft]); el.innerHTML = `<div class="scr">${VIEW[id]()}</div>`; [...el.querySelectorAll('.body,.fx,.tabs')].forEach((x, n) => old[n] && ([x.scrollTop, x.scrollLeft] = old[n])); }
+    $('kinds').innerHTML = pets.map((p, n) => `<button data-a="show:${n}" class="${n === S.i ? 'on' : ''}" aria-pressed="${n === S.i}">${pet(p.a)}${PETS[p.a.kind].name}</button>`).join(''); };
+  const save = () => S.hist.push([S.i, { ...P().a }]), any = l => l[Math.floor(Math.random() * l.length)];
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const [t, x, y] = b.dataset.a.split(':'), sel = `[data-a="${b.dataset.a}"]`, host = b.closest('.dev,.kinds');
+    if (t === 'show') { S.i = +x; S.add = null; } if (t === 'tab') S.tab = x; if (t === 'open') { S.open = +x; S.add = null; } if (t === 'kind') S.add = x; if (t === 'gift') P().info[+x].ok = !P().info[+x].ok; if (t === 'seg') S.seg = x; if (t === 'plus') S.plus = !S.plus;
+    if (t === 'set') { save(); P().a[x] = ['ears', 'c1', 'c2', 'eyes', 'wearc'].includes(x) ? +y : y; if (x === 'kind') P().a.ears = 0; }
+    if (t === 'undo') { const h = S.hist.pop(); if (h) { S.i = h[0]; P().a = h[1]; } }
+    if (t === 'dice') { save(); const k = any(Object.keys(PETS)); P().a = { kind: k, ears: any(PETS[k].ears.map((_, n) => n)), coat: any(COATS), c1: any([0, 1, 2, 3, 4, 5, 6, 7]), c2: any([0, 5, 7]), fur: any(['court', 'court', 'long']), eyes: any([0, 1, 2, 3]), mouth: any(['content', 'langue', 'calme']), wear: any(['aucun', 'collier', 'bandana', 'nœud']), wearc: any([0, 1, 2, 3, 4]), size: any([20, 50, 80]), b: any([20, 40, 70]) }; if (P().a.c1 === P().a.c2) P().a.c2 = P().a.c1 === 7 ? 2 : 7; }
+    draw(); (t === 'kind' ? $('nt') : host?.querySelector(sel))?.focus({ preventScroll: true }); });
+  document.addEventListener('pointerdown', e => e.target.dataset?.r && save());
+  document.addEventListener('input', e => { if (e.target.dataset?.r) { P().a[e.target.dataset.r] = +e.target.value; $('E').querySelector('.stage i').innerHTML = pet(P().a); draw('S', 'H'); } if (e.target.className === 'mid') { P().name = e.target.value; draw('S', 'H'); } });
+  document.addEventListener('submit', e => { e.preventDefault(); const t = $('nt').value.trim(); if (t) P().info.push({ k: S.add, t }); S.add = null; draw('S'); });
+  draw();
+}
+</script></body></html>
