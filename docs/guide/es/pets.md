@@ -24,7 +24,7 @@ El vínculo aparece también en la otra ficha.
 - **Regalos** y **Notas**: como para un amigo.
 - **Contacto**: el número del veterinario, con **Llamar**.
 
-Su raza y su cumpleaños están tras el botón a la izquierda de **Dibujar**.
+Su raza y su cumpleaños están tras el botón a la izquierda de **Dibujar**. Su signo del zodiaco aparece debajo del cumpleaños.
 
 ## Encontrarla
 

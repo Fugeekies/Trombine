@@ -4,6 +4,20 @@
     <string name="language_tag">de</string>
     <string name="birthday_date">%1$d. %2$s</string>
     <string name="birthday_date_first">1. %2$s</string>
+    <!-- Read aloud; only the name of the sign is written. -->
+    <string name="zodiac_sign">Sternzeichen: %1$s</string>
+    <string name="sign_aries">Widder</string>
+    <string name="sign_taurus">Stier</string>
+    <string name="sign_gemini">Zwillinge</string>
+    <string name="sign_cancer">Krebs</string>
+    <string name="sign_leo">Löwe</string>
+    <string name="sign_virgo">Jungfrau</string>
+    <string name="sign_libra">Waage</string>
+    <string name="sign_scorpio">Skorpion</string>
+    <string name="sign_sagittarius">Schütze</string>
+    <string name="sign_capricorn">Steinbock</string>
+    <string name="sign_aquarius">Wassermann</string>
+    <string name="sign_pisces">Fische</string>
 
     <string name="tab_friends">Freunde</string>
     <string name="tab_gifts">Geschenke</string>

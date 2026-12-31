@@ -58,6 +58,22 @@ private fun characterTraits(resources: Resources, look: Look): List<String> = ma
 ).map(resources::getString)
 
 @StringRes
+fun ZodiacSign.label(): Int = when (this) {
+    ZodiacSign.ARIES -> R.string.sign_aries
+    ZodiacSign.TAURUS -> R.string.sign_taurus
+    ZodiacSign.GEMINI -> R.string.sign_gemini
+    ZodiacSign.CANCER -> R.string.sign_cancer
+    ZodiacSign.LEO -> R.string.sign_leo
+    ZodiacSign.VIRGO -> R.string.sign_virgo
+    ZodiacSign.LIBRA -> R.string.sign_libra
+    ZodiacSign.SCORPIO -> R.string.sign_scorpio
+    ZodiacSign.SAGITTARIUS -> R.string.sign_sagittarius
+    ZodiacSign.CAPRICORN -> R.string.sign_capricorn
+    ZodiacSign.AQUARIUS -> R.string.sign_aquarius
+    ZodiacSign.PISCES -> R.string.sign_pisces
+}
+
+@StringRes
 fun DetailKind.label(pet: Boolean): Int = when (this) {
     DetailKind.ALLERGY -> R.string.kind_allergy
     DetailKind.LIKES_EATING -> if (pet) R.string.kind_likes else R.string.kind_likes_eating
