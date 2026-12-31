@@ -6,7 +6,7 @@ Un animal a sa propre fiche, dans la liste avec tes amis : chien, chat, lapin, h
 
 ## Le dessiner
 
-Sur **Amis**, touche **+**, puis **Un animal**. Écris son nom en haut, puis choisis l'animal, ses oreilles, son pelage, ses yeux, sa bouche, son accessoire et sa taille. Le **dé** en propose un au hasard, la **flèche** annule.
+Sur **Amis**, touche **+**, puis **Un animal**. Écris son nom, sa race et son anniversaire, touche **Dessiner**, puis choisis l'animal, ses oreilles, son pelage, ses yeux, sa bouche, son accessoire et sa taille. Le **dé** en propose un au hasard, la **flèche** annule.
 
 ## Avec qui il vit, et sa famille
 
@@ -26,7 +26,7 @@ S'il vit avec toi, crée d'abord [ta fiche](settings.md#ma-fiche), puis choisis 
 - **Cadeaux** et **Notes** : comme pour un ami.
 - **Contact** : le numéro du vétérinaire, avec **Appeler**.
 
-Sa race et son anniversaire se notent avec le bouton à gauche de **Dessiner**. Son signe astrologique s'affiche sous l'anniversaire.
+Son nom, sa race et son anniversaire se modifient avec le bouton à gauche de **Dessiner**. Son signe astrologique s'affiche sous l'anniversaire.
 
 ## Le retrouver
 

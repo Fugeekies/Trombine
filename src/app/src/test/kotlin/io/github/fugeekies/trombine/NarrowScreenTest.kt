@@ -71,6 +71,30 @@ class NarrowScreenTest {
     @Test fun petFamily() = check("pet-family") { it.openFriend("biscotte"); it.link("biscotte", "malo", listOf(LinkKind.PARENT, LinkKind.HUMAN)); it.link("biscotte", "pixel", listOf(LinkKind.SIBLING)); tap("2 liens") }
     @Test fun newSheet() = check("new-sheet") { compose.onNodeWithContentDescription("Ajouter").performClick() }
 
+    @Test fun newFriend() = check("new-friend") { it.create() }
+    @Test fun newPet() = check("new-pet") { it.create(pet = true) }
+
+    /** What the keyboard leaves of a small phone, upright then on its side. */
+    @Config(qualifiers = "fr-w360dp-h300dp-xhdpi")
+    @Test fun newFriendWithKeyboard() = check("new-friend-keyboard") { fillIdentity(it) }
+
+    @Config(qualifiers = "fr-w640dp-h160dp-land-xhdpi")
+    @Test fun newFriendWithKeyboardOnItsSide() = check("new-friend-keyboard-land") { fillIdentity(it) }
+
+    @Config(fontScale = 1.3f)
+    @Test fun newPetInLargeText() = check("new-pet-large") { it.create(pet = true) }
+
+    private fun fillIdentity(model: TrombineViewModel) {
+        model.create()
+        compose.waitForIdle()
+        listOf("Prénom" to "Maximilienne-Alexandrine", "Surnom" to "Max", "Jour" to "31", "Mois" to "12", "Année" to "1990").forEach { (field, text) ->
+            compose.onNodeWithContentDescription(field).performScrollTo().assertIsDisplayed().performTextInput(text)
+        }
+        compose.onNodeWithText("Dessiner").performScrollTo().assertIsDisplayed().performClick()
+        compose.runOnIdle { model.back() }
+        compose.onNodeWithContentDescription("Prénom").assertTextEquals("Maximilienne-Alexandrine")
+    }
+
     @Config(fontScale = 1.3f)
     @Test fun petInLargeText() = check("pet-large") { it.openFriend("biscotte") }
 

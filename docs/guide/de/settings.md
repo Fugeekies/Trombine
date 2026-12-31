@@ -4,7 +4,7 @@
 
 ## Mein Profil
 
-Tippe oben in den **Einstellungen** auf **Mein Profil**, um dich zu zeichnen. Es funktioniert wie das eines Freundes: Geburtstag, Verbindungen, Vorlieben, Größen… Danach kannst du dich [mit deinen Freunden](links.md) und [deinen Tieren](pets.md) verbinden.
+Tippe oben in den **Einstellungen** auf **Mein Profil**, schreib deinen Vornamen auf und zeichne dich dann. Es funktioniert wie das eines Freundes: Geburtstag, Verbindungen, Vorlieben, Größen… Danach kannst du dich [mit deinen Freunden](links.md) und [deinen Tieren](pets.md) verbinden.
 
 Es gibt nur eines. Es erscheint weder in der Liste noch in der Suche, den Geschenken oder den Erinnerungen, ist aber in der Sicherung enthalten.
 
