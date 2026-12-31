@@ -26,14 +26,6 @@ Tout ce que montre la maquette, sur un vrai téléphone.
 - [x] **Recherche, cadeaux et réglages :** sauvegarde, reprise, rappels, verrouillage.
 - [ ] **Essai sur un téléphone :** gestes, clavier, notifications, empreinte.
 
-### Jalon 14 — Plus de choix dans les dessins
-Il manquait de vrais cheveux longs et bouclés, un museau écrasé pour les chiens comme les carlins, et des poils longs sur le corps. Demande du 31/12/2026.
-- [x] **Cheveux :** « long bouclé », en plus de « bouclé ».
-- [x] **Museau :** écrasé, pour les chiens et les chats, et motif « masque » pour la face noire d'un carlin.
-- [x] **Poils longs :** visibles sur tout le corps, pour tous les animaux.
-- [x] **Maquette, traductions et guide**, dans les cinq langues.
-- [ ] **Essai sur un téléphone.**
-
 ### Jalon 8 — Ma fiche
 Dire à l'application qui l'utilise, pour se relier aux autres sans se créer comme un ami. Demande du 31/12/2026.
 - [x] **Emplacement :** à part, dans Réglages, et non dans la liste des amis. Choix du 31/12/2026.
@@ -103,6 +95,14 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 - Thème sombre.
 
 ## Terminés
+
+### Jalon 14 — Plus de choix dans les dessins — 31/12/2026 · PR [#15](https://github.com/Fugeekies/Trombine/pull/15)
+Il manquait de vrais cheveux longs et bouclés, un museau écrasé pour les chiens comme les carlins, et des poils longs sur le corps. Demande du 31/12/2026.
+- [x] **Cheveux :** « long bouclé », en plus de « bouclé ».
+- [x] **Museau :** écrasé, pour les chiens et les chats, et motif « masque » pour la face noire d'un carlin.
+- [x] **Poils longs :** visibles sur tout le corps, pour tous les animaux.
+- [x] **Maquette, traductions et guide**, dans les cinq langues.
+- [x] **Essai sur un téléphone.**
 
 ### Jalon 9 — Les liens des animaux comme ceux des humains — 31/12/2026 · PR [#9](https://github.com/Fugeekies/Trombine/pull/9)
 Aujourd'hui, un animal a un seul lien possible, « Vit avec », et deux animaux ne peuvent pas être reliés. Un animal peut pourtant être l'enfant de quelqu'un, ou avoir des parents, des frères et des sœurs. Demande du 31/12/2026.
