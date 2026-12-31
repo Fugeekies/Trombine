@@ -27,6 +27,7 @@ class PetDrawingTest {
         distinct(Species.entries) { PetLook(it) }
         Species.entries.forEach { species ->
             distinct(species.ears) { PetLook(species, it) }
+            distinct(species.muzzles) { PetLook(species, muzzle = it) }
             distinct(Coat.entries) { PetLook(species, coat = it) }
             distinct(FurLength.entries) { PetLook(species, fur = it) }
             distinct(FurColor.entries) { PetLook(species, furColor = it) }
@@ -37,6 +38,19 @@ class PetDrawingTest {
             distinct(ClothColor.entries) { PetLook(species, wear = PetWear.BANDANA, wearColor = it) }
             distinct(listOf(0, 50, 100)) { PetLook(species, size = it) }
             distinct(listOf(0, 50, 100)) { PetLook(species, build = it) }
+        }
+    }
+
+    @Test fun `a flat muzzle stays on the animals that can have one`() {
+        val pug = PetLook(Species.DOG, muzzle = PetMuzzle.FLAT)
+        assertEquals(PetMuzzle.FLAT, pug.of(Species.CAT).muzzle)
+        assertEquals(PetMuzzle.CLASSIC, pug.of(Species.RABBIT).muzzle)
+    }
+
+    @Test fun `long fur shows on the body, not only on the head`() {
+        Species.entries.forEach { species ->
+            val short = drawPet(PetLook(species)).shapes.size
+            assertTrue(drawPet(PetLook(species, fur = FurLength.LONG)).shapes.size >= short + 7, "$species")
         }
     }
 

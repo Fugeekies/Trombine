@@ -149,6 +149,15 @@ class TranslatedScreensTest(private val language: String) {
             shoot("pet-$name")
         }
         model.finishDrawing()
+        // Only dogs and cats can have a flat muzzle.
+        model.openFriend("biscotte")
+        compose.waitForIdle()
+        model.draw()
+        compose.waitForIdle()
+        compose.onNode(hasText(text(R.string.group_head)) and SemanticsMatcher.expectValue(SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Tab)).performScrollTo().performClick()
+        tap(R.string.muzzle_flat)
+        shoot("pet-muzzle")
+        model.finishDrawing()
         model.replaceAll(model.friends!! + ME)
         model.link("me", "popcorn", listOf(LinkKind.PET))
         model.back()

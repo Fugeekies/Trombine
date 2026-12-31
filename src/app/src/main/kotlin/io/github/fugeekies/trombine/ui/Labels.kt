@@ -190,6 +190,7 @@ fun Option.label(): Int = when (this) {
         Hair.AFRO -> R.string.hair_afro
         Hair.BOB -> R.string.hair_bob
         Hair.LONG -> R.string.hair_long
+        Hair.LONG_CURLY -> R.string.hair_long_curly
         Hair.BUN -> R.string.hair_bun
         Hair.PONYTAIL -> R.string.hair_ponytail
         Hair.BRAIDS -> R.string.hair_braids
@@ -260,6 +261,7 @@ fun Option.label(): Int = when (this) {
         Coat.BLAZE -> R.string.coat_blaze
         Coat.PATCHES -> R.string.coat_patches
         Coat.STRIPES -> R.string.coat_stripes
+        Coat.MASK -> R.string.coat_mask
     }
     is FurLength -> when (this) {
         FurLength.SHORT -> R.string.fur_short
@@ -281,6 +283,10 @@ fun Option.label(): Int = when (this) {
         PetEyeColor.GREEN -> R.string.eyes_green
         PetEyeColor.BLUE -> R.string.eyes_blue
         PetEyeColor.BLACK -> R.string.eyes_black
+    }
+    is PetMuzzle -> when (this) {
+        PetMuzzle.CLASSIC -> R.string.muzzle_classic
+        PetMuzzle.FLAT -> R.string.muzzle_flat
     }
     is PetMouth -> when (this) {
         PetMouth.HAPPY -> R.string.pet_mouth_happy

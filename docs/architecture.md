@@ -16,7 +16,7 @@ Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` n
 
 ## Les animaux
 
-Un animal est un `Friend` avec un `pet` (`PetLook`) : la recherche, les cadeaux, les rappels et la sauvegarde marchent donc sans code en plus. `Friend.portrait` donne ce qui se dessine, `draw(portrait)` choisit entre `CharacterDrawing.kt` et `PetDrawing.kt`, porté de [`pets.js`](design/mockups/pets.js). Les oreilles possibles dépendent de l'espèce (`Species.ears`).
+Un animal est un `Friend` avec un `pet` (`PetLook`) : la recherche, les cadeaux, les rappels et la sauvegarde marchent donc sans code en plus. `Friend.portrait` donne ce qui se dessine, `draw(portrait)` choisit entre `CharacterDrawing.kt` et `PetDrawing.kt`, porté de [`pets.js`](design/mockups/pets.js). Les oreilles et les museaux possibles dépendent de l'espèce (`Species.ears`, `Species.muzzles`).
 
 Une sauvegarde qui contient un animal porte la version 2 : une version de Trombine sans animaux la refuse au lieu de les perdre. Elle porte la version 3 dès qu'un animal a un lien de famille ou de relation, que la version 0.1.0 perdrait.
 

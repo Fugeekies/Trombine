@@ -198,6 +198,7 @@
     <string name="hair_afro">afro</string>
     <string name="hair_bob">media melena</string>
     <string name="hair_long">largo</string>
+    <string name="hair_long_curly">rizado largo</string>
     <string name="hair_bun">moño</string>
     <string name="hair_ponytail">coleta</string>
     <string name="hair_braids">trenzas</string>
@@ -370,6 +371,7 @@
     <string name="coat_blaze">franja</string>
     <string name="coat_patches">manchas</string>
     <string name="coat_stripes">rayas</string>
+    <string name="coat_mask">máscara</string>
     <string name="fur_short">corto</string>
     <string name="fur_long">largo</string>
     <string name="fur_black">negro</string>
@@ -382,6 +384,9 @@
     <string name="fur_white">blanco</string>
     <string name="eyes_amber">ámbar</string>
     <string name="eyes_black">negros</string>
+    <string name="pet_muzzle">Hocico</string>
+    <string name="muzzle_classic">clásico</string>
+    <string name="muzzle_flat">chato</string>
     <string name="pet_mouth_happy">contento</string>
     <string name="pet_mouth_tongue">lengua</string>
     <string name="wear_collar">collar</string>

@@ -5,17 +5,20 @@ enum class PetEars(override val id: String) : Option {
     ROUND("round"), PETAL("petal"),
 }
 
-/** [ears] are the ones the animal can have, the usual one first. */
-enum class Species(override val id: String, val ears: List<PetEars>) : Option {
-    DOG("dog", listOf(PetEars.FLOPPY, PetEars.UPRIGHT, PetEars.FOLDED)),
-    CAT("cat", listOf(PetEars.POINTED, PetEars.FOLDED, PetEars.TUFTED)),
+/** [FLAT] for pugs, bulldogs or Persian cats. */
+enum class PetMuzzle(override val id: String) : Option { CLASSIC("classic"), FLAT("flat") }
+
+/** [ears] and [muzzles] are the ones the animal can have, the usual one first. */
+enum class Species(override val id: String, val ears: List<PetEars>, val muzzles: List<PetMuzzle> = listOf(PetMuzzle.CLASSIC)) : Option {
+    DOG("dog", listOf(PetEars.FLOPPY, PetEars.UPRIGHT, PetEars.FOLDED), PetMuzzle.entries),
+    CAT("cat", listOf(PetEars.POINTED, PetEars.FOLDED, PetEars.TUFTED), PetMuzzle.entries),
     RABBIT("rabbit", listOf(PetEars.UPRIGHT, PetEars.FLOPPY, PetEars.ONE_FOLDED)),
     HAMSTER("hamster", listOf(PetEars.ROUND)),
     GUINEA_PIG("guinea-pig", listOf(PetEars.PETAL)),
 }
 
 enum class Coat(override val id: String) : Option {
-    PLAIN("plain"), BIB("bib"), BLAZE("blaze"), PATCHES("patches"), STRIPES("stripes");
+    PLAIN("plain"), BIB("bib"), BLAZE("blaze"), PATCHES("patches"), STRIPES("stripes"), MASK("mask");
 
     val hasSecondColor: Boolean get() = this != PLAIN && this != STRIPES
 }
@@ -61,9 +64,12 @@ data class PetLook(
     val size: Int = 50,
     /** From 0 (slim) to 100 (round). */
     val build: Int = 40,
+    val muzzle: PetMuzzle = PetMuzzle.CLASSIC,
 ) : Portrait {
-    /** The same animal in another species, with ears that exist there. */
-    fun of(other: Species): PetLook = copy(species = other, ears = ears.takeIf { it in other.ears } ?: other.ears.first())
+    /** The same animal in another species, with ears and a muzzle that exist there. */
+    fun of(other: Species): PetLook = copy(
+        species = other, ears = ears.takeIf { it in other.ears } ?: other.ears.first(), muzzle = muzzle.takeIf { it in other.muzzles } ?: other.muzzles.first(),
+    )
 
     companion object {
         val SIZES = 0..100
@@ -86,6 +92,7 @@ data class PetLook(
                 wearColor = ClothColor.entries.random(random),
                 size = SIZES.random(random),
                 build = BUILDS.random(random),
+                muzzle = species.muzzles.random(random),
             )
         }
     }
