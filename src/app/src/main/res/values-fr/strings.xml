@@ -296,8 +296,6 @@
     <string name="link_human">Vit avec</string>
     <string name="link_pet">Animal</string>
     <string name="lives_with">Vit avec %s</string>
-    <string name="add_human">Vit avec…</string>
-    <string name="link_home_choose">Avec qui vit %s ?</string>
     <string name="link_home">%1$s vit avec %2$s</string>
     <string name="pet_tab_species">Animal</string>
     <string name="pet_tab_ears">Oreilles</string>
