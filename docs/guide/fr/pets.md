@@ -26,7 +26,7 @@ S'il vit avec toi, crée d'abord [ta fiche](settings.md#ma-fiche), puis choisis 
 - **Cadeaux** et **Notes** : comme pour un ami.
 - **Contact** : le numéro du vétérinaire, avec **Appeler**.
 
-Sa race et son anniversaire se notent avec le bouton à gauche de **Dessiner**.
+Sa race et son anniversaire se notent avec le bouton à gauche de **Dessiner**. Son signe astrologique s'affiche sous l'anniversaire.
 
 ## Le retrouver
 

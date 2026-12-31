@@ -21,6 +21,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 - Recherche dans toutes les fiches, apparence comprise. Les allergies passent en premier, en rouge.
 - Liste des idées cadeaux par ordre d'anniversaire.
 - Rappels d'anniversaire, 7 jours avant puis le jour même.
+- Signe astrologique affiché sous l'anniversaire, pour les amis et les animaux.
 - Sauvegarde et reprise des fiches par fichier, et verrouillage par empreinte ou code.
 - Maquette : prototype cliquable, logo et film de présentation.
 

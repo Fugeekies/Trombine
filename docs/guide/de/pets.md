@@ -26,7 +26,7 @@ Lebt es bei dir, erstelle zuerst [dein Profil](settings.md#mein-profil) und wäh
 - **Geschenke** und **Notizen**: wie bei einem Freund.
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
-Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**.
+Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**. Das Sternzeichen erscheint unter dem Geburtstag.
 
 ## Wiederfinden
 

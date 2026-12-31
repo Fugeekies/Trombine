@@ -26,7 +26,7 @@ Si vive contigo, crea primero [tu ficha](settings.md#mi-ficha) y luego elige **Y
 - **Regalos** y **Notas**: como para un amigo.
 - **Contacto**: el número del veterinario, con **Llamar**.
 
-Su raza y su cumpleaños están tras el botón a la izquierda de **Dibujar**.
+Su raza y su cumpleaños están tras el botón a la izquierda de **Dibujar**. Su signo del zodiaco aparece debajo del cumpleaños.
 
 ## Encontrarla
 
