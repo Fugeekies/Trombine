@@ -6,6 +6,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Added
 
+- Ma fiche, dans Réglages : une seule, avec les mêmes détails qu'un ami. On se relie à ses amis et à ses animaux depuis sa fiche ou la leur, en choisissant « Moi ». Ses animaux passent en tête de la liste.
 - Animaux : chien, chat, lapin, hamster et cochon d'Inde à dessiner, avec leur fiche (goûts, santé, cadeaux, notes, vétérinaire), leur race et la personne avec qui ils vivent. Filtre Tous, Amis ou Animaux au-dessus de la liste.
 - Interface en anglais, allemand, italien et espagnol, en plus du français. Trombine suit la langue du téléphone, en anglais pour les autres langues, ou celle choisie dans Réglages › Langue.
 - Guide d'utilisation dans les cinq langues (`docs/guide/`).
@@ -16,9 +17,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 - Éditeur de personnage : cheveux, visage, taille, corpulence, habits et accessoires, avec annulation et tirage au hasard.
 - Fiches : allergies, goûts, couleurs, tailles, passe-temps, idées cadeaux et notes, avec surnom et anniversaire.
 - Liens entre les amis : famille (parent, frère ou sœur, cousin…) et relation (en couple, amis très proches, connaissances), visibles sur les deux fiches et trouvés par la recherche.
+- Liens des animaux : les mêmes que ceux des humains, avec une personne ou entre deux animaux, en plus de « Vit avec ». Une sauvegarde qui en contient n'est pas lisible par la version 0.1.0.
 - Recherche dans toutes les fiches, apparence comprise. Les allergies passent en premier, en rouge.
 - Liste des idées cadeaux par ordre d'anniversaire.
 - Rappels d'anniversaire, 7 jours avant puis le jour même.
+- Signe astrologique affiché sous l'anniversaire, pour les amis et les animaux.
 - Sauvegarde et reprise des fiches par fichier, et verrouillage par empreinte ou code.
 - Maquette : prototype cliquable, logo et film de présentation.
 

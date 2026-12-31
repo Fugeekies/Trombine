@@ -8,9 +8,16 @@ Un animale ha la sua scheda, nella lista con i tuoi amici: cane, gatto, coniglio
 
 In **Amici**, tocca **+**, poi **Un animale**. Scrivi il nome, la razza e il compleanno, tocca **Disegna**, poi scegli l'animale, le orecchie, il pelo, gli occhi, la bocca, l'accessorio e la taglia. Il **dado** ne propone uno a caso, la **freccia** annulla.
 
-## Con chi vive
+## Con chi vive, e la sua famiglia
 
-Nella sua scheda, tocca **Vive con…** e scegli una persona. L'animale appare anche nei legami di quella persona, e subito dopo di lei nella lista.
+Nella sua scheda, tocca **Aggiungi un legame** e scegli una persona o un altro animale.
+
+- Con una persona, tocca per esempio **Rex vive con Inès**: l'animale si sposta subito dopo di lei nella lista.
+- Un animale può avere anche gli stessi [legami](links.md) di un amico, con una persona o un altro animale: figlio di Inès, genitore di un cucciolo, fratello o sorella di un altro gatto.
+
+Il legame appare anche sull'altra scheda.
+
+Se vive con te, crea prima [la tua scheda](settings.md#la-mia-scheda), poi scegli **Io**. I tuoi animali sono in cima alla lista.
 
 ## Cosa puoi annotare
 
@@ -19,7 +26,7 @@ Nella sua scheda, tocca **Vive con…** e scegli una persona. L'animale appare a
 - **Regali** e **Note**: come per un amico.
 - **Contatti**: il numero del veterinario, con **Chiama**.
 
-Il nome, la razza e il compleanno si cambiano con il pulsante a sinistra di **Disegna**.
+Il nome, la razza e il compleanno si cambiano con il pulsante a sinistra di **Disegna**. Il segno zodiacale appare sotto il compleanno.
 
 ## Ritrovarlo
 

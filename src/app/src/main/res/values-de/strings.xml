@@ -4,6 +4,20 @@
     <string name="language_tag">de</string>
     <string name="birthday_date">%1$d. %2$s</string>
     <string name="birthday_date_first">1. %2$s</string>
+    <!-- Read aloud; only the name of the sign is written. -->
+    <string name="zodiac_sign">Sternzeichen: %1$s</string>
+    <string name="sign_aries">Widder</string>
+    <string name="sign_taurus">Stier</string>
+    <string name="sign_gemini">Zwillinge</string>
+    <string name="sign_cancer">Krebs</string>
+    <string name="sign_leo">Löwe</string>
+    <string name="sign_virgo">Jungfrau</string>
+    <string name="sign_libra">Waage</string>
+    <string name="sign_scorpio">Skorpion</string>
+    <string name="sign_sagittarius">Schütze</string>
+    <string name="sign_capricorn">Steinbock</string>
+    <string name="sign_aquarius">Wassermann</string>
+    <string name="sign_pisces">Fische</string>
 
     <string name="tab_friends">Freunde</string>
     <string name="tab_gifts">Geschenke</string>
@@ -236,6 +250,9 @@
 
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
+    <string name="me_title">Mein Profil</string>
+    <string name="me_text">Zeichne dich und verbinde dich mit deinen Freunden und Tieren</string>
+    <string name="me">Ich</string>
     <string name="safe_title">Kein Konto, keine Anmeldung</string>
     <string name="safe_text">Deine Profile bleiben auf diesem Handy. Niemand sonst sieht sie.</string>
     <string name="export_title">Meine Profile sichern</string>
@@ -296,8 +313,6 @@
     <string name="link_human">Lebt bei</string>
     <string name="link_pet">Tier</string>
     <string name="lives_with">Lebt bei %s</string>
-    <string name="add_human">Lebt bei…</string>
-    <string name="link_home_choose">Bei wem lebt %s?</string>
     <string name="link_home">%1$s lebt bei %2$s</string>
     <string name="pet_tab_species">Tier</string>
     <string name="pet_tab_ears">Ohren</string>

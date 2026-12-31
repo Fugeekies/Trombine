@@ -8,9 +8,16 @@ Una mascota tiene su propia ficha, en la lista con tus amigos: perro, gato, cone
 
 En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre, su raza y su cumpleaños, toca **Dibujar** y elige el animal, las orejas, el pelaje, los ojos, la boca, el accesorio y el tamaño. El **dado** propone una al azar, la **flecha** deshace.
 
-## Con quién vive
+## Con quién vive, y su familia
 
-En su ficha, toca **Vive con…** y elige a una persona. La mascota aparece también en los vínculos de esa persona, y justo después de ella en la lista.
+En su ficha, toca **Añadir un vínculo** y elige a una persona o a otra mascota.
+
+- Con una persona, toca por ejemplo **Rex vive con Inès**: la mascota se coloca justo después de ella en la lista.
+- Una mascota también puede tener los mismos [vínculos](links.md) que un amigo, con una persona o con otra mascota: hijo de Inès, padre o madre de un cachorro, hermano o hermana de otro gato.
+
+El vínculo aparece también en la otra ficha.
+
+Si vive contigo, crea primero [tu ficha](settings.md#mi-ficha) y luego elige **Yo**. Tus mascotas están arriba del todo en la lista.
 
 ## Qué puedes anotar
 
@@ -19,7 +26,7 @@ En su ficha, toca **Vive con…** y elige a una persona. La mascota aparece tamb
 - **Regalos** y **Notas**: como para un amigo.
 - **Contacto**: el número del veterinario, con **Llamar**.
 
-Su nombre, su raza y su cumpleaños se cambian con el botón a la izquierda de **Dibujar**.
+Su nombre, su raza y su cumpleaños se cambian con el botón a la izquierda de **Dibujar**. Su signo del zodiaco aparece debajo del cumpleaños.
 
 ## Encontrarla
 

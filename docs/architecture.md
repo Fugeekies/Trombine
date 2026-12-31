@@ -18,7 +18,7 @@ Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` n
 
 Un animal est un `Friend` avec un `pet` (`PetLook`) : la recherche, les cadeaux, les rappels et la sauvegarde marchent donc sans code en plus. `Friend.portrait` donne ce qui se dessine, `draw(portrait)` choisit entre `CharacterDrawing.kt` et `PetDrawing.kt`, porté de [`pets.js`](design/mockups/pets.js). Les oreilles possibles dépendent de l'espèce (`Species.ears`).
 
-Une sauvegarde qui contient un animal porte la version 2 : une version de Trombine sans animaux la refuse au lieu de les perdre.
+Une sauvegarde qui contient un animal porte la version 2 : une version de Trombine sans animaux la refuse au lieu de les perdre. Elle porte la version 3 dès qu'un animal a un lien de famille ou de relation, que la version 0.1.0 perdrait.
 
 ## La fiche
 
@@ -26,7 +26,13 @@ Une sauvegarde qui contient un animal porte la version 2 : une version de Trombi
 
 ## Les liens entre amis
 
-Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link.kt`, les changent toujours ensemble ; ne jamais modifier `Friend.links` à la main. À la lecture d'un fichier, `withMendedLinks()` retire les liens vers personne et rétablit le côté manquant. Entre un animal et une personne, le seul lien possible est « vit avec » (`LinkKind.fits`), et la liste place l'animal juste après cette personne (`petsBesideTheirHuman()`).
+Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link.kt`, les changent toujours ensemble ; ne jamais modifier `Friend.links` à la main. À la lecture d'un fichier, `withMendedLinks()` retire les liens vers personne et rétablit le côté manquant. Les animaux ont les mêmes liens que les humains. « Vit avec » s'y ajoute, seulement entre un animal et une personne (`LinkKind.fits`), et la liste place l'animal juste après cette personne (`petsBesideTheirHuman()`).
+
+## Ma fiche
+
+La fiche de l'utilisateur est un `Friend` avec `me = true`, dans la même liste : les liens, la fiche et la sauvegarde marchent sans code en plus. Tout ce qui parle des autres (liste, recherche, cadeaux, rappels) passe par `others()` ou `inListOrder()`, dans `Me.kt` ; un nouvel écran doit faire de même. `openMe()` n'en crée jamais une deuxième, et `withSingleMe()` n'en garde qu'une à la lecture d'un fichier.
+
+Une sauvegarde qui la contient porte la version 3 : une version plus ancienne la refuse au lieu d'en faire un ami.
 
 ## Le trajet d'une donnée
 

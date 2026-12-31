@@ -36,7 +36,7 @@ fun NewIdentityScreen(form: IdentityForm, onDraw: () -> Unit, onBack: () -> Unit
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 24.dp), Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             RoundButton(Glyph.BACK, stringResource(R.string.back), onBack)
-            ScreenTitle(stringResource(if (form.friend.isPet) R.string.unnamed_pet else R.string.unnamed), Modifier.weight(1f))
+            ScreenTitle(stringResource(if (form.friend.me) R.string.me_title else if (form.friend.isPet) R.string.unnamed_pet else R.string.unnamed), Modifier.weight(1f))
         }
         NameField(form, field = Modifier.focusRequester(focus), style = title(22.sp))
         SecondNameField(form)

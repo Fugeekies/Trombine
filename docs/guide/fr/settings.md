@@ -2,6 +2,12 @@
 
 # Réglages, rappels et sauvegarde
 
+## Ma fiche
+
+En haut de **Réglages**, touche **Ma fiche**, écris ton prénom, puis dessine-toi. Elle marche comme celle d'un ami : anniversaire, liens, goûts, tailles… Tu peux ensuite te [relier à tes amis](links.md) et à [tes animaux](pets.md).
+
+Il n'y en a qu'une. Elle n'apparaît ni dans la liste, ni dans la recherche, ni dans les cadeaux, ni dans les rappels, mais elle est dans la sauvegarde.
+
 ## Sauvegarde
 
 - **Sauvegarder mes fiches** crée un fichier à garder où tu veux.

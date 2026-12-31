@@ -2,6 +2,12 @@
 
 # Settings, reminders and backup
 
+## My profile
+
+At the top of **Settings**, tap **My profile**, write your first name, then draw yourself. It works like a friend's: birthday, links, tastes, sizes… You can then [link yourself to your friends](links.md) and to [your pets](pets.md).
+
+There is only one. It never shows in the list, the search, the gifts or the reminders, but it is in the backup.
+
 ## Backup
 
 - **Back up my profiles** creates a file to keep wherever you like.

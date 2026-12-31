@@ -8,9 +8,16 @@ Ein Tier hat ein eigenes Profil, in der Liste mit deinen Freunden: Hund, Katze, 
 
 Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib Name, Rasse und Geburtstag auf, tippe auf **Zeichnen** und wähle dann Tier, Ohren, Fell, Augen, Mund, Accessoire und Größe. Der **Würfel** schlägt eines zufällig vor, der **Pfeil** macht rückgängig.
 
-## Bei wem es lebt
+## Bei wem es lebt, und seine Familie
 
-Tippe im Profil auf **Lebt bei…** und wähle eine Person. Das Tier erscheint auch in den Verbindungen dieser Person und in der Liste direkt nach ihr.
+Tippe im Profil auf **Verbindung hinzufügen** und wähle eine Person oder ein anderes Tier.
+
+- Bei einer Person tippst du zum Beispiel auf **Rex lebt bei Inès**: Das Tier steht dann in der Liste direkt nach ihr.
+- Ein Tier kann auch dieselben [Verbindungen](links.md) wie ein Freund haben, mit einer Person oder einem anderen Tier: Kind von Inès, Elternteil eines Welpen, Bruder oder Schwester einer anderen Katze.
+
+Die Verbindung erscheint auch im anderen Profil.
+
+Lebt es bei dir, erstelle zuerst [dein Profil](settings.md#mein-profil) und wähle dann **Ich**. Deine eigenen Tiere stehen ganz oben in der Liste.
 
 ## Was du notieren kannst
 
@@ -19,7 +26,7 @@ Tippe im Profil auf **Lebt bei…** und wähle eine Person. Das Tier erscheint a
 - **Geschenke** und **Notizen**: wie bei einem Freund.
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
-Name, Rasse und Geburtstag änderst du mit dem Knopf links von **Zeichnen**.
+Name, Rasse und Geburtstag änderst du mit dem Knopf links von **Zeichnen**. Das Sternzeichen erscheint unter dem Geburtstag.
 
 ## Wiederfinden
 

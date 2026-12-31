@@ -59,6 +59,7 @@ class ScreensTest {
     @Test fun identity() = draw("identity") { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithContentDescription("Modifier l’identité").performClick() }
     @Test fun newFriend() = draw("new-friend") { it.create() }
     @Test fun newPet() = draw("new-pet", EVERYONE) { it.create(pet = true) }
+    @Test fun newMe() = draw("new-me") { it.openMe() }
     @Test fun newFriendDrawing() = draw("new-friend-drawing") { it.create(); it.finishIdentity() }
     @Test fun linkChoose() = draw("link-choose") { it.openFriend("ines"); compose.waitForIdle(); tap("3 liens"); tap("Ajouter un lien") }
     @Test fun linkEdit() = draw("link-edit") { it.openFriend("ines"); compose.waitForIdle(); tap("3 liens"); compose.onNodeWithContentDescription("Modifier le lien avec Malo").performScrollTo().performClick() }
@@ -71,6 +72,10 @@ class ScreensTest {
     @Test fun petSheet() = draw("pet-sheet", EVERYONE) { it.openFriend("biscotte") }
     @Test fun petFolders() = draw("pet-folders", EVERYONE, folders = true) { it.openFriend("biscotte") }
     @Test fun petCoat() = draw("pet-coat", EVERYONE) { it.openFriend("biscotte"); it.draw(); tap("Pelage") }
+    @Test fun me() = draw("me", EVERYONE_AND_ME) { it.openMe() }
+    @Test fun settingsWithMe() = draw("settings-me", EVERYONE_AND_ME) { it.tab = Tab.SETTINGS }
+    @Test fun homeWithMyPet() = draw("home-my-pet", EVERYONE_AND_ME)
+    @Test fun linkToMe() = draw("link-me", EVERYONE_AND_ME) { it.openFriend("yasmine"); tap("Ajouter un lien"); tap("Moi") }
     @Test fun newSheet() = draw("new-sheet", EVERYONE) { compose.onNodeWithContentDescription("Ajouter").performClick() }
 
     private fun tap(text: String) {

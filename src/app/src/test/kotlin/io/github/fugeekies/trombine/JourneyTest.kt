@@ -356,10 +356,11 @@ class JourneyTest {
         text("Terminé").performClick()
         text("Rex").assertIsDisplayed()
         text("Tailles").assertDoesNotExist()
-        text("Vit avec…").performClick()
-        text("Avec qui vit Rex ?").assertIsDisplayed()
+        text("Ajouter un lien").performClick()
+        text("Un lien avec qui ?").assertIsDisplayed()
         text("Inès").performClick()
-        text("Rex vit avec Inès").assertIsDisplayed()
+        text("Qui est Inès pour Rex ?").assertIsDisplayed()
+        text("Rex vit avec Inès").performClick()
         text("Enregistrer").performScrollTo().performClick()
         button("Fermer").performClick()
         text("Vit avec Inès").assertIsDisplayed()
@@ -375,6 +376,43 @@ class JourneyTest {
         assertEquals(listOf(Detail(DetailKind.CARE, "Vaccin")), rex.details)
         assertEquals(listOf(Link("ines", LinkKind.HUMAN)), rex.links)
         assertTrue(Link(rex.id, LinkKind.PET) in saved("ines").links)
+    }
+
+    @Test fun `an animal is the child of the person it lives with`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("biscotte") }
+        text("Vit avec Malo").performClick()
+        button("Modifier le lien avec Malo").performScrollTo().performClick()
+        text("Parent").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("malo", LinkKind.PARENT), Link("malo", LinkKind.HUMAN)), saved("biscotte").links)
+        assertTrue(saved("malo").links.containsAll(listOf(Link("biscotte", LinkKind.CHILD), Link("biscotte", LinkKind.PET))))
+        text("Parent, vit avec").performScrollTo().performClick()
+        text("2 liens").performClick()
+        text("Enfant, animal").performScrollTo().assertIsDisplayed()
+        button("Modifier le lien avec Biscotte").performScrollTo().performClick()
+        text("Biscotte vit avec Malo").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("malo", LinkKind.PARENT)), saved("biscotte").links)
+    }
+
+    @Test fun `a cat is the parent of another animal`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("pixel") }
+        text("Vit avec Inès").performClick()
+        text("Ajouter un lien").performScrollTo().performClick()
+        button("Chercher un ami").performTextInput("caramel")
+        text("Caramel").performClick()
+        text("Pixel vit avec Caramel").assertDoesNotExist()
+        text("Enfant").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(Link("caramel", LinkKind.CHILD) in saved("pixel").links)
+        assertTrue(Link("pixel", LinkKind.PARENT) in saved("caramel").links)
+        button("Fermer").performClick()
+        text("2 liens").assertIsDisplayed()
     }
 
     @Test fun `the dice and undo work on an animal`() {
@@ -406,5 +444,103 @@ class JourneyTest {
         text("Contact").performClick()
         text("Appeler").performScrollTo().performClick()
         assertEquals("tel:02%2061%2091%2027%2040", shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.dataString)
+    }
+
+    @Test fun `make my sheet in the settings, once, and link it from both sides`() {
+        start(FRIENDS)
+        text("Réglages").performClick()
+        text("Ma fiche").performClick()
+        button("Prénom").performTextInput("Camille")
+        text("Dessiner").performClick()
+        text("Terminé").performClick()
+        text("Ajouter un lien").performClick()
+        text("Jules").performScrollTo().performClick()
+        text("En couple").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        val me = repository.saved.me!!
+        assertEquals(listOf(Link("jules", LinkKind.COUPLE)), me.links)
+        assertEquals(listOf(Link(me.id, LinkKind.COUPLE)), saved("jules").links)
+        compose.runOnIdle { model.openFriend("yasmine") }
+        text("Ajouter un lien").performClick()
+        text("Moi").performClick()
+        text("Qui est Camille pour Yasmine ?").assertIsDisplayed()
+        text("Amis très proches").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(Link("yasmine", LinkKind.CLOSE_FRIENDS) in repository.saved.me!!.links)
+        compose.runOnIdle { model.back() }
+        text("Ma fiche").performClick()
+        text("2 liens").assertIsDisplayed()
+        assertEquals(1, repository.saved.count { it.me })
+        assertEquals(7, repository.saved.size)
+    }
+
+    @Test fun `my sheet left untouched is not kept, a deleted one can be made again`() {
+        start(FRIENDS + ME)
+        compose.runOnIdle { model.tab = Tab.SETTINGS; model.openMe() }
+        button("Modifier l’identité").performClick()
+        text("Supprimer cette fiche").performScrollTo().performClick()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Ma fiche").performClick()
+        text("Dessiner").performClick()
+        compose.waitForIdle()
+        assertEquals(7, repository.saved.size)
+        compose.runOnIdle { model.back() }
+        compose.runOnIdle { model.back() }
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Mes amis").assertDoesNotExist()
+        text("Dessine-toi, puis relie-toi à tes amis et à tes animaux").assertIsDisplayed()
+    }
+
+    @Test fun `giving up my sheet leaves nothing and goes back to the settings`() {
+        start(FRIENDS)
+        text("Réglages").performClick()
+        text("Ma fiche").performClick()
+        button("Prénom").performTextInput("Camille")
+        text("Dessiner").performClick()
+        text("afro").performScrollTo().performClick()
+        compose.runOnIdle { model.back() }
+        button("Prénom").assertTextEquals("Camille")
+        button("Retour").performClick()
+        text("Abandonner").performClick()
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Dessine-toi, puis relie-toi à tes amis et à tes animaux").assertIsDisplayed()
+    }
+
+    @Test fun `I am neither in the list, nor in the search, nor in the presents`() {
+        start(EVERYONE_AND_ME)
+        val top = { name: String -> text(name).fetchSemanticsNode().positionInRoot.y }
+        text("Camille").assertDoesNotExist()
+        text("Popcorn").assertIsDisplayed()
+        assertTrue(top("Popcorn") <= top("Malo"))
+        button("Chercher dans toutes les fiches").performTextInput("kiwi")
+        text("Camille").assertDoesNotExist()
+        button("Chercher dans toutes les fiches").performTextReplacement("couple")
+        text("En couple : Camille").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.tab = Tab.GIFTS }
+        text("Pinceaux").assertDoesNotExist()
+    }
+
+    @Test fun `say from its sheet that an animal lives with me`() {
+        start(EVERYONE + ME)
+        compose.runOnIdle { model.openFriend("caramel") }
+        text("Vit avec Awa").performClick()
+        text("Ajouter un lien").performScrollTo().performClick()
+        text("Moi").performClick()
+        text("Caramel vit avec Camille").performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("caramel", LinkKind.PET)), saved("me").links)
+        assertEquals("caramel", repository.saved.inListOrder().first().id)
+    }
+
+    @Test fun `alone, I am still invited to draw a first friend`() {
+        start(listOf(ME))
+        text("Dessine ton premier ami").assertIsDisplayed()
     }
 }

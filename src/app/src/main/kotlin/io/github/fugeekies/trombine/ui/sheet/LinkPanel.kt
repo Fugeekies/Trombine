@@ -1,5 +1,6 @@
 package io.github.fugeekies.trombine.ui.sheet
 
+import android.content.res.Resources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -40,22 +41,21 @@ private const val MANY_FRIENDS = 8
 @Composable
 fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave: (String, List<LinkKind>) -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val resources = LocalResources.current
-    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id && !(friend.isPet && it.isPet) }.sortedBy { normalize(it.displayName(resources)) } }
+    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedWith(compareBy({ !it.me }, { normalize(it.displayName(resources)) })) }
     var otherId by rememberSaveable { mutableStateOf(initialId) }
     var family by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.FAMILY)) }
     var relation by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.RELATION)) }
+    var home by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.HOME)) }
     var filter by rememberSaveable { mutableStateOf("") }
     val other = others.find { it.id == otherId }
-    // Between an animal and a person, there is a single possible link.
-    val home = (if (friend.isPet) LinkKind.HUMAN else LinkKind.PET).takeIf { other != null && it.fits(friend, other) }
+    // Only between an animal and a person.
+    val livesWith = (if (friend.isPet) LinkKind.HUMAN else LinkKind.PET).takeIf { other != null && it.fits(friend, other) }
 
     BottomPanel(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val name = friend.displayName(resources)
             val question = when {
-                other == null -> if (friend.isPet) stringResource(R.string.link_home_choose, name) else stringResource(R.string.link_choose)
-                home == LinkKind.HUMAN -> stringResource(R.string.link_home, name, other.displayName(resources))
-                home == LinkKind.PET -> stringResource(R.string.link_home, other.displayName(resources), name)
+                other == null -> stringResource(R.string.link_choose)
                 else -> stringResource(R.string.link_question, other.displayName(resources), name)
             }
             Text(question, Modifier.weight(1f).semantics { heading() }, style = title(20.sp))
@@ -66,7 +66,7 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
             if (others.size > MANY_FRIENDS) {
                 PlainField(filter, { filter = it }, stringResource(R.string.link_filter), hint = stringResource(R.string.link_filter), glyph = Glyph.SEARCH)
             }
-            val shown = others.filter { normalize(filter) in normalize(it.displayName(resources)) || normalize(filter) in normalize(it.nickname) }
+            val shown = others.filter { normalize(filter) in normalize(it.tileName(resources)) || normalize(filter) in normalize(it.displayName(resources)) || normalize(filter) in normalize(it.nickname) }
             LazyRow(Modifier.selectableGroup(), rememberLazyListState(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(shown, key = { it.id }) { candidate ->
                     FriendTile(candidate, candidate.id == otherId) {
@@ -74,16 +74,21 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
                         // A friend already linked keeps their links until something else is chosen.
                         family = friend.linkWith(candidate.id, LinkGroup.FAMILY)
                         relation = friend.linkWith(candidate.id, LinkGroup.RELATION)
+                        home = friend.linkWith(candidate.id, LinkGroup.HOME)
                     }
                 }
             }
         }
         if (other != null) {
-            if (home == null) {
-                Kinds(LinkGroup.FAMILY, family) { family = it }
-                Kinds(LinkGroup.RELATION, relation) { relation = it }
+            if (livesWith != null) {
+                val (pet, person) = if (friend.isPet) friend to other else other to friend
+                KindChip(stringResource(R.string.link_home, pet.displayName(resources), person.displayName(resources)), LinkGroup.HOME, home != null) {
+                    home = if (it) livesWith else null
+                }
             }
-            val kinds = home?.let(::listOf) ?: listOfNotNull(family, relation)
+            Kinds(LinkGroup.FAMILY, family) { family = it }
+            Kinds(LinkGroup.RELATION, relation) { relation = it }
+            val kinds = listOfNotNull(family, relation, home)
             PillButton(
                 stringResource(R.string.ok), { onSave(other.id, kinds) },
                 Modifier.align(Alignment.End), enabled = kinds.isNotEmpty(),
@@ -93,6 +98,9 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
 }
 
 private fun Friend.linkWith(id: String?, group: LinkGroup): LinkKind? = links.find { it.friendId == id && it.kind.group == group }?.kind
+
+/** The user finds themselves as "Me", first in the row. */
+private fun Friend.tileName(resources: Resources): String = if (me) resources.getString(R.string.me) else displayName(resources)
 
 @Composable
 private fun FriendTile(friend: Friend, selected: Boolean, onSelect: () -> Unit) {
@@ -104,7 +112,7 @@ private fun FriendTile(friend: Friend, selected: Boolean, onSelect: () -> Unit) 
     ) {
         Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(70.dp, 72.dp))
         Text(
-            friend.displayName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
+            friend.tileName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
             fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
@@ -117,13 +125,17 @@ private fun Kinds(group: LinkGroup, selected: LinkKind?, onSelect: (LinkKind?) -
     SectionTitle(stringResource(group.label()))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         LinkKind.entries.filter { it.group == group }.forEach { kind ->
-            val on = kind == selected
-            val shape = RoundedCornerShape(14.dp)
-            Box(
-                Modifier.heightIn(min = 44.dp).clip(shape).background(group.color).border(3.dp, if (on) Palette.Ink else Color.Transparent, shape)
-                    .toggleable(on, role = Role.Checkbox) { onSelect(if (it) kind else null) }.padding(horizontal = 12.dp, vertical = 6.dp),
-                Alignment.Center,
-            ) { Text(stringResource(kind.label()), fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
+            KindChip(stringResource(kind.label()), group, kind == selected) { onSelect(if (it) kind else null) }
         }
     }
+}
+
+@Composable
+private fun KindChip(text: String, group: LinkGroup, on: Boolean, onToggle: (Boolean) -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        Modifier.heightIn(min = 44.dp).clip(shape).background(group.color).border(3.dp, if (on) Palette.Ink else Color.Transparent, shape)
+            .toggleable(on, role = Role.Checkbox, onValueChange = onToggle).padding(horizontal = 12.dp, vertical = 6.dp),
+        Alignment.Center,
+    ) { Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
 }
