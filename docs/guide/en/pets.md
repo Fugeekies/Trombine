@@ -8,6 +8,8 @@ A pet has its own profile, in the list with your friends: dog, cat, rabbit, hams
 
 On **Friends**, tap **+**, then **A pet**. Type its name, breed and birthday, tap **Draw**, then choose the animal, its ears, coat, eyes, mouth, accessory and size. The **dice** suggests one at random, the **arrow** undoes.
 
+A dog or a cat can have a **flat** muzzle, under **Head**. For a pug, add the **mask** pattern under **Coat**, with black as the second colour.
+
 ## Who it lives with, and its family
 
 On its profile, tap **Add a link** and choose a person or another pet.

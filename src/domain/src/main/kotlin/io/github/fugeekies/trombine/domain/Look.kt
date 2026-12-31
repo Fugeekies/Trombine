@@ -54,7 +54,7 @@ enum class Face(override val id: String) : Option { ROUND("round"), LONG("long")
 
 enum class Hair(override val id: String) : Option {
     NONE("none"), SHAVED("shaved"), SHORT("short"), QUIFF("quiff"), CURLY("curly"), AFRO("afro"),
-    BOB("bob"), LONG("long"), BUN("bun"), PONYTAIL("ponytail"), BRAIDS("braids"),
+    BOB("bob"), LONG("long"), LONG_CURLY("long-curly"), BUN("bun"), PONYTAIL("ponytail"), BRAIDS("braids"),
 }
 
 enum class Mouth(override val id: String) : Option { SMILE("smile"), LAUGH("laugh"), SMIRK("smirk"), CALM("calm") }

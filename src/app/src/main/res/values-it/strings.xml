@@ -198,6 +198,7 @@
     <string name="hair_afro">afro</string>
     <string name="hair_bob">caschetto</string>
     <string name="hair_long">lunghi</string>
+    <string name="hair_long_curly">ricci lunghi</string>
     <string name="hair_bun">chignon</string>
     <string name="hair_ponytail">coda</string>
     <string name="hair_braids">trecce</string>
@@ -370,6 +371,7 @@
     <string name="coat_blaze">lista</string>
     <string name="coat_patches">macchie</string>
     <string name="coat_stripes">strisce</string>
+    <string name="coat_mask">maschera</string>
     <string name="fur_short">corto</string>
     <string name="fur_long">lungo</string>
     <string name="fur_black">nero</string>
@@ -382,6 +384,9 @@
     <string name="fur_white">bianco</string>
     <string name="eyes_amber">ambra</string>
     <string name="eyes_black">neri</string>
+    <string name="pet_muzzle">Muso</string>
+    <string name="muzzle_classic">classico</string>
+    <string name="muzzle_flat">schiacciato</string>
     <string name="pet_mouth_happy">felice</string>
     <string name="pet_mouth_tongue">lingua</string>
     <string name="wear_collar">collare</string>

@@ -8,6 +8,8 @@ Un animale ha la sua scheda, nella lista con i tuoi amici: cane, gatto, coniglio
 
 In **Amici**, tocca **+**, poi **Un animale**. Scrivi il nome, la razza e il compleanno, tocca **Disegna**, poi scegli l'animale, le orecchie, il pelo, gli occhi, la bocca, l'accessorio e la taglia. Il **dado** ne propone uno a caso, la **freccia** annulla.
 
+Un cane o un gatto può avere il muso **schiacciato**, in **Testa**. Per un carlino, aggiungi il motivo **maschera** in **Pelo**, con il nero come secondo colore.
+
 ## Con chi vive, e la sua famiglia
 
 Nella sua scheda, tocca **Aggiungi un legame** e scegli una persona o un altro animale.

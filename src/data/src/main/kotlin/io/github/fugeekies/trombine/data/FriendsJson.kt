@@ -149,20 +149,22 @@ private data class PetDto(
     val species: String, val ears: String, val coat: String, val fur: String, @SerialName("fur-color") val furColor: String,
     @SerialName("second-color") val secondColor: String, val eyes: String, val mouth: String,
     val wear: String, @SerialName("wear-color") val wearColor: String, val size: Int, val build: Int,
+    /** Not in the files of version 0.1.0. */
+    val muzzle: String = PetMuzzle.CLASSIC.id,
 ) {
     fun toPetLook(): PetLook {
         val d = PetLook(option(species, Species.DOG))
         return PetLook(
             d.species, option(ears, d.ears), option(coat, d.coat), option(fur, d.fur), option(furColor, d.furColor),
             option(secondColor, d.secondColor), option(eyes, d.eyes), option(mouth, d.mouth), option(wear, d.wear),
-            option(wearColor, d.wearColor), size.coerceIn(PetLook.SIZES), build.coerceIn(PetLook.BUILDS),
+            option(wearColor, d.wearColor), size.coerceIn(PetLook.SIZES), build.coerceIn(PetLook.BUILDS), option(muzzle, d.muzzle),
         ).of(d.species)
     }
 
     companion object {
         fun of(l: PetLook) = PetDto(
             l.species.id, l.ears.id, l.coat.id, l.fur.id, l.furColor.id, l.secondColor.id, l.eyes.id, l.mouth.id,
-            l.wear.id, l.wearColor.id, l.size, l.build,
+            l.wear.id, l.wearColor.id, l.size, l.build, l.muzzle.id,
         )
     }
 }
