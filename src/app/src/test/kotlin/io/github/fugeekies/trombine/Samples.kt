@@ -50,3 +50,10 @@ val PETS = listOf(
 
 val EVERYONE = (FRIENDS + PETS).link("biscotte", "malo", listOf(LinkKind.HUMAN)).link("pixel", "ines", listOf(LinkKind.HUMAN)).link("caramel", "awa", listOf(LinkKind.HUMAN))
     .link("noisette", "theo", listOf(LinkKind.HUMAN)).link("popcorn", "yasmine", listOf(LinkKind.HUMAN))
+
+/** The invented memories of docs/design/mockups/dates.html. */
+val WITH_DATES = EVERYONE
+    .withMoment(Moment("corsica", "Vacances en Corse", MomentDate(2019, season = Season.SUMMER)), listOf("ines", "malo", "awa", "biscotte"))
+    .withMoment(Moment("meeting", "Première rencontre", MomentDate(2017, 9, 4)), listOf("ines", "awa"))
+    .withMoment(Moment("marathon", "Premier marathon", MomentDate(2024)), listOf("ines"))
+    .withMoment(Moment("moving", "Emménagement", MomentDate(2021, 5)), listOf("ines", "malo"))

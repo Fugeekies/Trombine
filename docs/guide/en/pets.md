@@ -22,6 +22,7 @@ The link also appears on the other profile.
 - **Tastes**: what it loves, what it dislikes, its games.
 - **Health**: its allergies, in red, and its care.
 - **Gifts** and **Notes**: the same as for a friend.
+- **Dates**: [the moments you shared](sheet.md#important-dates).
 - **Contact**: the vet's number, with **Call**.
 
 Its breed and birthday are behind the button to the left of **Draw**.

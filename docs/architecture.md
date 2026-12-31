@@ -22,11 +22,15 @@ Une sauvegarde qui contient un animal porte la version 2 : une version de Trombi
 
 ## La fiche
 
-`Category.kt` répartit les sortes de détails (`DetailKind`) en catégories : six pour un ami, cinq pour un animal (`forPeople`, `forPets`). `SheetLayouts.kt` les montre en onglets ou en pochettes, avec la même liste (`DetailList.kt`) ; le choix est gardé dans `Settings`. Une nouvelle sorte de détail va dans une catégorie, sinon elle ne s'affiche nulle part : `CategoryTest` le vérifie.
+`Category.kt` répartit les sortes de détails (`DetailKind`) en catégories : six pour un ami, cinq pour un animal (`forPeople`, `forPets`), plus les dates importantes, qui ne sont pas des détails. `SheetLayouts.kt` les montre en onglets ou en pochettes, avec la même liste (`DetailList.kt`) ; le choix est gardé dans `Settings`. Une nouvelle sorte de détail va dans une catégorie, sinon elle ne s'affiche nulle part : `CategoryTest` le vérifie.
 
 ## Les liens entre amis
 
 Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link.kt`, les changent toujours ensemble ; ne jamais modifier `Friend.links` à la main. À la lecture d'un fichier, `withMendedLinks()` retire les liens vers personne et rétablit le côté manquant. Les animaux ont les mêmes liens que les humains. « Vit avec » s'y ajoute, seulement entre un animal et une personne (`LinkKind.fits`), et la liste place l'animal juste après cette personne (`petsBesideTheirHuman()`).
+
+## Les dates importantes
+
+Une date (`Moment`) est copiée, avec le même `id`, sur la fiche de chaque personne ou animal présent. `withMoment()` et `withoutMoment()`, dans `Moment.kt`, changent toutes les copies ensemble ; ne jamais modifier `Friend.moments` à la main. Supprimer une fiche ne laisse donc aucune référence morte. À la lecture d'un fichier, `withMendedMoments()` donne raison à la première fiche si deux copies diffèrent. `MomentDate` accepte un jour, un mois, une saison ou une année seule. Une sauvegarde qui contient une date porte la version 3.
 
 ## Le trajet d'une donnée
 

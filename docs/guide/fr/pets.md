@@ -22,6 +22,7 @@ Le lien apparaît aussi sur l'autre fiche.
 - **Goûts** : ce qu'il adore, ce qu'il n'aime pas, ses jeux.
 - **Santé** : ses allergies, en rouge, et ses soins.
 - **Cadeaux** et **Notes** : comme pour un ami.
+- **Dates** : [les moments vécus ensemble](sheet.md#dates-importantes).
 - **Contact** : le numéro du vétérinaire, avec **Appeler**.
 
 Sa race et son anniversaire se notent avec le bouton à gauche de **Dessiner**.

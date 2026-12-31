@@ -66,7 +66,7 @@ private fun FriendList(
     onQuery: (String) -> Unit, onFilter: (ListFilter) -> Unit, onOpen: (String) -> Unit, onAdd: () -> Unit, onCreate: () -> Unit,
 ) {
     val resources = LocalResources.current
-    val results = remember(friends, query) { search(friends, query, { resources.getString(it.label()) }) { searchableTraits(resources, it) } }
+    val results = remember(friends, query) { search(friends, query, { resources.getString(it.label()) }, { it.dateText(resources) }) { searchableTraits(resources, it) } }
     // The filter is only offered, and only applies, when there are both.
     val mixed = friends.any { it.isPet } && friends.any { !it.isPet }
     val shown = remember(friends, filter, mixed) {
@@ -193,6 +193,7 @@ private fun ResultRow(result: SearchResult, friends: List<Friend>, onOpen: (Stri
                 is Match.InDetail -> resources.getString(match.detail.kind.label(friend.isPet)) to match.detail.text
                 is Match.InLook -> resources.getString(R.string.match_look) to match.text
                 is Match.InLink -> resources.getString(match.link.kind.label()) to friends.first { it.id == match.link.friendId }.displayName(resources)
+                is Match.InMoment -> match.moment.date.dateText(resources).replaceFirstChar(Char::uppercase) to match.moment.title
                 Match.InName -> if (friend.isPet) (if (friend.breed.isBlank()) resources.getString(R.string.pet_name) to friend.name else resources.getString(R.string.breed) to friend.breed)
                 else resources.getString(R.string.match_name) to friend.nickname.ifBlank { friend.name }
             }

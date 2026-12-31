@@ -22,6 +22,7 @@ Il legame appare anche sull'altra scheda.
 - **Gusti**: cosa adora, cosa non gli piace, i suoi giochi.
 - **Salute**: le allergie, in rosso, e le cure.
 - **Regali** e **Note**: come per un amico.
+- **Date**: [i momenti vissuti insieme](sheet.md#date-importanti).
 - **Contatti**: il numero del veterinario, con **Chiama**.
 
 La razza e il compleanno sono dietro il pulsante a sinistra di **Disegna**.

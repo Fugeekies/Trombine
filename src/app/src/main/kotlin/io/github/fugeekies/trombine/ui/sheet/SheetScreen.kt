@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.domain.LinkKind
+import io.github.fugeekies.trombine.domain.Moment
 import io.github.fugeekies.trombine.ui.Palette
 import io.github.fugeekies.trombine.ui.color
 import io.github.fugeekies.trombine.ui.components.Glyph
@@ -27,10 +28,13 @@ private const val NEW = -1
 @Composable
 fun SheetScreen(
     friend: Friend, friends: List<Friend>, today: LocalDate, folders: Boolean, onTop: (Color) -> Unit, onChange: ((Friend) -> Friend) -> Unit, onLink: (String, List<LinkKind>) -> Unit,
+    onMoment: (Moment, List<String>) -> Unit, onDeleteMoment: (String) -> Unit,
     onOpen: (String) -> Unit, onDraw: () -> Unit, onBack: () -> Unit, onDelete: () -> Unit,
 ) {
     // Index of the detail being written: a position in the list, NEW or CLOSED.
     var editing by rememberSaveable(friend.id) { mutableIntStateOf(CLOSED) }
+    // The important date being written: its id, empty for a new one.
+    var dating by rememberSaveable(friend.id) { mutableStateOf<String?>(null) }
     var identity by rememberSaveable(friend.id) { mutableStateOf(false) }
     // The list of links stays open under the panel that changes one.
     var listing by rememberSaveable(friend.id) { mutableStateOf(false) }
@@ -55,10 +59,10 @@ fun SheetScreen(
         when {
             opened != null -> {
                 BackHandler { folder = null }
-                OpenFolder(friend, opened, { folder = null }, onChange) { editing = it }
+                OpenFolder(friend, friends, opened, { folder = null }, onChange, { editing = it }) { dating = it }
             }
             folders -> FolderSheet(friend, friends, today, actions) { folder = it }
-            else -> TabbedSheet(friend, friends, today, tab, actions, { tab = it }, onChange) { editing = it }
+            else -> TabbedSheet(friend, friends, today, tab, actions, { tab = it }, onChange, { editing = it }) { dating = it }
         }
         if (identity) {
             BackHandler { identity = false }
@@ -86,16 +90,33 @@ fun SheetScreen(
         } else if (listing && friend.links.isNotEmpty()) {
             BackHandler { listing = false }
             LinksPanel(friend, friends, onOpen, ::editLink, { editLink(null) }, { listing = false }, Modifier.align(Alignment.BottomCenter))
+        } else if (dating != null) {
+            BackHandler { dating = null }
+            MomentPanel(
+                friend, friends, friend.moments.find { it.id == dating },
+                onSave = { moment, ids ->
+                    onMoment(moment, ids)
+                    dating = null
+                },
+                onDelete = {
+                    dating?.let(onDeleteMoment)
+                    dating = null
+                },
+                onClose = { dating = null },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
         } else if (editing == CLOSED) {
+            val dates = (if (folders) opened else tab) == Category.DATES
             PillButton(
-                stringResource(R.string.note_detail), { editing = NEW },
+                stringResource(if (dates) R.string.add_moment else R.string.note_detail), { if (dates) dating = "" else editing = NEW },
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 22.dp), Glyph.PLUS, Palette.Ink, 54.dp,
             )
         } else {
             BackHandler { editing = CLOSED }
             DetailPanel(
                 initial = friend.details.getOrNull(editing),
-                category = if (folders) opened else tab,
+                // The important dates have their own panel: from there, any kind of detail can be chosen.
+                category = (if (folders) opened else tab).takeIf { it != Category.DATES },
                 pet = friend.isPet,
                 onSave = { detail ->
                     val index = editing

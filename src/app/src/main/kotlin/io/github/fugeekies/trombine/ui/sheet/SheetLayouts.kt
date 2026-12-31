@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,11 +26,13 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.inOrder
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 import java.time.LocalDate
@@ -42,7 +45,7 @@ private val CLIPS = 24.dp
 @Composable
 fun TabbedSheet(
     friend: Friend, friends: List<Friend>, today: LocalDate, selected: Category, actions: HeaderActions,
-    onSelect: (Category) -> Unit, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit,
+    onSelect: (Category) -> Unit, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit, onMoment: (String) -> Unit,
 ) {
     val card = friend.card.color
     val list = key(friend.id) { rememberLazyListState() }
@@ -50,14 +53,21 @@ fun TabbedSheet(
     LazyColumn(Modifier.fillMaxSize().twoColours(card, selected.paper), list) {
         item { SheetHeader(friend, friends, today, actions, under = 10.dp, clips = CLIPS) }
         stickyHeader {
+            // As wide as their names need: seven equal tabs would leave no room for "Allergies".
+            val measurer = rememberTextMeasurer()
+            val style = LocalTextStyle.current.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold)
             Row(
                 Modifier.fillMaxWidth().background(if (stuck) card else Color.Transparent).selectableGroup().height(58.dp).padding(horizontal = 4.dp),
                 Arrangement.spacedBy(2.dp), Alignment.Bottom,
-            ) { Category.all(friend.isPet).forEach { TabFlap(it, it == selected, card, Modifier.weight(1f)) { onSelect(it) } } }
+            ) {
+                Category.all(friend.isPet).forEach {
+                    TabFlap(it, it == selected, card, Modifier.weight(measurer.measure(stringResource(it.label), style).size.width.toFloat())) { onSelect(it) }
+                }
+            }
         }
         item {
             Column(Modifier.fillMaxWidth().background(selected.paper).heightIn(min = 300.dp).padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = BUTTON_ROOM)) {
-                DetailList(friend, selected, onChange, onEdit)
+                if (selected == Category.DATES) MomentList(friend, friends, onMoment) else DetailList(friend, selected, onChange, onEdit)
             }
         }
     }
@@ -105,7 +115,7 @@ fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions
 private fun FolderTile(friend: Friend, category: Category, modifier: Modifier, onOpen: () -> Unit) {
     val kinds = category.kinds(friend.isPet)
     // What is still to be known first: a gift already given is no longer an idea.
-    val texts = friend.details.filter { it.kind in kinds && !it.done }.sortedBy { kinds.indexOf(it.kind) }.map { it.text }
+    val texts = if (category == Category.DATES) friend.moments.inOrder().map { it.title } else friend.details.filter { it.kind in kinds && !it.done }.sortedBy { kinds.indexOf(it.kind) }.map { it.text }
     Box(modifier.fillMaxHeight()) {
         Column(
             Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = 116.dp).clip(RoundedCornerShape(20.dp)).background(category.paper)
@@ -129,7 +139,10 @@ private fun FolderTile(friend: Friend, category: Category, modifier: Modifier, o
 
 /** A folder, opened over the whole sheet. */
 @Composable
-fun OpenFolder(friend: Friend, category: Category, onBack: () -> Unit, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit) {
+fun OpenFolder(
+    friend: Friend, friends: List<Friend>, category: Category, onBack: () -> Unit,
+    onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit, onMoment: (String) -> Unit,
+) {
     Column(Modifier.fillMaxSize().background(category.paper)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             RoundButton(Glyph.BACK, stringResource(R.string.back_to_sheet), onBack)
@@ -138,7 +151,7 @@ fun OpenFolder(friend: Friend, category: Category, onBack: () -> Unit, onChange:
             Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(52.dp, 54.dp))
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = BUTTON_ROOM)) {
-            DetailList(friend, category, onChange, onEdit)
+            if (category == Category.DATES) MomentList(friend, friends, onMoment) else DetailList(friend, category, onChange, onEdit)
         }
     }
 }

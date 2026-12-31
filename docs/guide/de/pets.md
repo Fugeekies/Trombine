@@ -22,6 +22,7 @@ Die Verbindung erscheint auch im anderen Profil.
 - **Vorlieben**: was es liebt, was es nicht mag, seine Spiele.
 - **Gesundheit**: Allergien, in Rot, und Pflege.
 - **Geschenke** und **Notizen**: wie bei einem Freund.
+- **Momente**: [was ihr zusammen erlebt habt](sheet.md#wichtige-momente).
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
 Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**.

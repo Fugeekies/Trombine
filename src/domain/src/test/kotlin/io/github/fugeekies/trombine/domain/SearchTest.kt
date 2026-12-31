@@ -18,4 +18,13 @@ class SearchTest {
         val found = search(linked, "enfant", linkText = { if (it == LinkKind.CHILD) "Enfant" else "Parent" }) { emptyList() }.single()
         assertEquals("yasmine" to listOf(Match.InLink(Link("ines", LinkKind.CHILD))), found.friend.id to found.matches)
     }
+
+    @Test fun `important dates are found by their title or their date`() {
+        val trip = Moment("m", "Vacances en Corse", MomentDate(2019, season = Season.SUMMER))
+        val friends = all.withMoment(trip, listOf("ines"))
+        for (query in listOf("corse", "ete 2019")) {
+            val found = search(friends, query, dateText = { "Été ${it.year}" }) { emptyList() }.single()
+            assertEquals("ines" to listOf(Match.InMoment(trip)), found.friend.id to found.matches)
+        }
+    }
 }

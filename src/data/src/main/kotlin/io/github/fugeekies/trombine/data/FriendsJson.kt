@@ -9,7 +9,7 @@ import kotlinx.serialization.json.Json
 private const val APP = "trombine"
 private const val VERSION = 3
 
-/** Before animals had family and relation links. Version 0.1.0 would lose these: it must refuse the file. */
+/** Before animals had family and relation links, and sheets important dates. Version 0.1.0 would lose these: it must refuse the file. */
 private const val VERSION_WITHOUT_PET_FAMILIES = 2
 
 /** Without an animal, the file stays readable by the first versions. They would lose the animals: they must refuse the others. */
@@ -29,6 +29,7 @@ object FriendsJson : BackupFormat {
     /** The oldest version able to hold these friends. */
     private fun versionFor(friends: List<Friend>): Int = when {
         friends.any { friend -> friend.isPet && friend.links.any { it.kind.group != LinkGroup.HOME } } -> VERSION
+        friends.any { it.moments.isNotEmpty() } -> VERSION
         friends.any { it.isPet } -> VERSION_WITHOUT_PET_FAMILIES
         else -> VERSION_WITHOUT_PETS
     }
@@ -43,7 +44,7 @@ object FriendsJson : BackupFormat {
         }
         if (file.app != APP) throw UnreadableBackupException("Not a Trombine file")
         if (file.version > VERSION) throw UnreadableBackupException("Written by a newer version")
-        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }.withMendedLinks()
+        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }.withMendedLinks().withMendedMoments()
     }
 }
 
@@ -62,22 +63,24 @@ private data class FriendDto(
     val links: List<LinkDto> = emptyList(),
     val pet: PetDto? = null,
     val breed: String = "",
+    val moments: List<MomentDto> = emptyList(),
 ) {
     fun toFriend() = Friend(
         id, name, nickname,
         birthday?.takeIf { Birthday.isValid(it.day, it.month, it.year) }?.let { Birthday(it.day, it.month, it.year) },
         option(card, CardColor.PINK), look.toLook(), details.map(DetailDto::toDetail),
-        links.mapNotNull(LinkDto::toLink), pet?.toPetLook(), breed,
+        links.mapNotNull(LinkDto::toLink), pet?.toPetLook(), breed, moments.mapNotNull(MomentDto::toMoment),
     ).let { friend ->
         // A kind made for the others would have no place on this sheet: its text must not disappear.
-        friend.copy(details = friend.details.map { if (it.kind.fits(friend)) it else it.copy(kind = DetailKind.NOTE) })
+        // So does the title of a moment whose year cannot be read.
+        friend.copy(details = friend.details.map { if (it.kind.fits(friend)) it else it.copy(kind = DetailKind.NOTE) } + moments.filter { it.toMoment() == null }.map { Detail(DetailKind.NOTE, it.title) })
     }
 
     companion object {
         fun of(f: Friend) = FriendDto(
             f.id, f.name, f.nickname, f.birthday?.let { BirthdayDto(it.day, it.month, it.year) },
             f.card.id, LookDto.of(f.look), f.details.map { DetailDto(it.kind.id, it.text, it.color?.let(::hex), it.done) },
-            f.links.map { LinkDto(it.friendId, it.kind.id) }, f.pet?.let(PetDto::of), f.breed,
+            f.links.map { LinkDto(it.friendId, it.kind.id) }, f.pet?.let(PetDto::of), f.breed, f.moments.map(MomentDto::of),
         )
     }
 }
@@ -95,6 +98,21 @@ private data class DetailDto(val kind: String, val text: String, val color: Stri
 private data class LinkDto(val friend: String, val kind: String) {
     // An unknown kind is dropped: showing another one would be a lie.
     fun toLink() = LinkKind.entries.find { it.id == kind }?.let { Link(friend, it) }
+}
+
+@Serializable
+private data class MomentDto(val id: String, val title: String, val year: Int = 0, val month: Int? = null, val day: Int? = null, val season: String? = null) {
+    /** What cannot be read is left out, the rest of the date stays. Null without a year. */
+    fun toMoment(): Moment? {
+        val known = Season.entries.find { it.id == season }
+        val (month, day, season) = listOf(Triple(month, day, known), Triple(month, null, null), Triple(null, null, known), Triple(null, null, null))
+            .find { (month, day, season) -> MomentDate.isValid(year, month, day, season) } ?: return null
+        return Moment(id, title, MomentDate(year, month, day, season))
+    }
+
+    companion object {
+        fun of(m: Moment) = MomentDto(m.id, m.title, m.date.year, m.date.month, m.date.day, m.date.season?.id)
+    }
 }
 
 @Serializable

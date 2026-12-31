@@ -9,6 +9,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import io.github.fugeekies.trombine.domain.LinkKind
+import io.github.fugeekies.trombine.domain.sharing
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
 import java.io.File
@@ -56,13 +57,16 @@ class NarrowScreenTest {
     @Test fun folders() = check("folders", folders = true, listOf("[Ramen, Tarte au citron, Coriandre, Escalade, Poterie, Vert sapin, Corail]")) { it.openFriend("ines") }
 
     @Test fun contact() = check("contact") { it.openFriend("ines"); tap("Contact") }
-    @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); tap("Contact") }
+    @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithText("Contact").performScrollTo(); tap("Contact") }
     @Test fun detail() = check("detail") { it.openFriend("ines"); tap("Noter un détail") }
     @Test fun links() = check("links") { it.openFriend("ines"); tap("4 liens") }
     @Test fun linkKinds() = check("link-kinds") { it.openFriend("jules"); tap("Ajouter un lien"); tap("Awa") }
     @Test fun editor() = check("editor") { it.openFriend("ines"); it.draw() }
     @Test fun gifts() = check("gifts") { it.tab = Tab.GIFTS }
     @Test fun settings() = check("settings") { it.tab = Tab.SETTINGS }
+
+    @Test fun dates() = check("dates") { model -> model.openFriend("ines"); WITH_DATES.first().moments.forEach { model.saveMoment(it, WITH_DATES.sharing(it.id).map { friend -> friend.id }) }; tap("Dates") }
+    @Test fun newDate() = check("new-date") { it.openFriend("ines"); tap("Dates"); tap("Ajouter une date") }
 
     @Test fun pet() = check("pet") { it.openFriend("biscotte") }
     @Test fun petHealth() = check("pet-health") { it.openFriend("biscotte"); tap("Santé") }

@@ -4,7 +4,7 @@
 
 ## Suchen
 
-Das Feld oben bei **Freunde** durchsucht alle Profile: „Erdnüsse“ vor einem Abendessen, „Rad“, „grüne Augen“, „Paar“… Akzente und Großschreibung spielen keine Rolle. Allergien stehen ganz oben, in Rot.
+Das Feld oben bei **Freunde** durchsucht alle Profile: „Erdnüsse“ vor einem Abendessen, „Rad“, „grüne Augen“, „Paar“, „Sommer 2019“… Akzente und Großschreibung spielen keine Rolle. Allergien stehen ganz oben, in Rot.
 
 ## Geschenke
 

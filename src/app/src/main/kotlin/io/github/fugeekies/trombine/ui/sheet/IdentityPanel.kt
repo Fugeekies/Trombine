@@ -88,7 +88,7 @@ private fun RowScope.Labelled(label: Int, value: String, onChange: (String) -> U
 }
 
 @Composable
-private fun DateField(label: Int, value: String, length: Int, modifier: Modifier, onChange: (String) -> Unit) {
+internal fun DateField(label: Int, value: String, length: Int, modifier: Modifier, onChange: (String) -> Unit) {
     PlainField(
         value, { text -> onChange(text.filter { it in '0'..'9' }.take(length)) }, stringResource(label), modifier,
         hint = stringResource(label), keyboard = KeyboardOptions(keyboardType = KeyboardType.Number),
