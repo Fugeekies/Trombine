@@ -63,6 +63,10 @@
     <string name="year">Anno</string>
     <string name="birthday_help">L’anno è facoltativo.</string>
     <string name="birthday_invalid">Questa data non esiste.</string>
+    <string name="abandon_title">Abbandonare questa scheda?</string>
+    <string name="abandon_text">Quello che hai scritto e disegnato andrà perso.</string>
+    <string name="abandon">Abbandona</string>
+    <string name="keep_going">Continua</string>
     <string name="delete_friend">Elimina questa scheda</string>
     <string name="delete_friend_title">Eliminare la scheda «%s»?</string>
     <string name="delete_friend_text">Il disegno e tutto ciò che hai annotato saranno cancellati dal telefono. È definitivo.</string>

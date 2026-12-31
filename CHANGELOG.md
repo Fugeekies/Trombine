@@ -24,4 +24,5 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Changed
 
+- Créer une fiche se fait en deux étapes : d'abord le prénom, le surnom et l'anniversaire (nom, race et anniversaire pour un animal), ensuite le dessin. L'éditeur n'a plus de champ pour le nom. Abandonner une fiche commencée demande confirmation.
 - Les cheveux, les yeux et la taille ne sont plus écrits à côté du personnage. La recherche les trouve toujours.

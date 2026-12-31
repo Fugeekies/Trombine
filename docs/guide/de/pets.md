@@ -6,7 +6,7 @@ Ein Tier hat ein eigenes Profil, in der Liste mit deinen Freunden: Hund, Katze, 
 
 ## Zeichnen
 
-Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib oben den Namen und wähle dann Tier, Ohren, Fell, Augen, Mund, Accessoire und Größe. Der **Würfel** schlägt eines zufällig vor, der **Pfeil** macht rückgängig.
+Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib Name, Rasse und Geburtstag auf, tippe auf **Zeichnen** und wähle dann Tier, Ohren, Fell, Augen, Mund, Accessoire und Größe. Der **Würfel** schlägt eines zufällig vor, der **Pfeil** macht rückgängig.
 
 ## Bei wem es lebt
 
@@ -19,7 +19,7 @@ Tippe im Profil auf **Lebt bei…** und wähle eine Person. Das Tier erscheint a
 - **Geschenke** und **Notizen**: wie bei einem Freund.
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
-Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**.
+Name, Rasse und Geburtstag änderst du mit dem Knopf links von **Zeichnen**.
 
 ## Wiederfinden
 

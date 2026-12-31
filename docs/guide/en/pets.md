@@ -6,7 +6,7 @@ A pet has its own profile, in the list with your friends: dog, cat, rabbit, hams
 
 ## Draw it
 
-On **Friends**, tap **+**, then **A pet**. Type its name at the top, then choose the animal, its ears, coat, eyes, mouth, accessory and size. The **dice** suggests one at random, the **arrow** undoes.
+On **Friends**, tap **+**, then **A pet**. Type its name, breed and birthday, tap **Draw**, then choose the animal, its ears, coat, eyes, mouth, accessory and size. The **dice** suggests one at random, the **arrow** undoes.
 
 ## Who it lives with
 
@@ -19,7 +19,7 @@ On its profile, tap **Lives with…** and choose a person. The pet also appears 
 - **Gifts** and **Notes**: the same as for a friend.
 - **Contact**: the vet's number, with **Call**.
 
-Its breed and birthday are behind the button to the left of **Draw**.
+To change its name, breed or birthday, tap the button to the left of **Draw**.
 
 ## Find it
 

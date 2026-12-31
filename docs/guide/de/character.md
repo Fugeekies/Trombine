@@ -2,7 +2,7 @@
 
 # Einen Freund zeichnen
 
-Tippe bei **Freunde** auf **+**, dann auf **Einen Freund**. Schreib oben den Vornamen und geh dann von Reiter zu Reiter:
+Tippe bei **Freunde** auf **+**, dann auf **Einen Freund**. Schreib Vorname, Spitzname und Geburtstag auf: Alles ist freiwillig, auch das Jahr. Tippe auf **Zeichnen** und geh dann von Reiter zu Reiter:
 
 | Reiter | Was du auswählst |
 |---|---|
@@ -14,6 +14,7 @@ Tippe bei **Freunde** auf **+**, dann auf **Einen Freund**. Schreib oben den Vor
 
 - Der **Würfel** zeichnet eine zufällige Figur.
 - Der **Pfeil** macht die letzte Änderung rückgängig.
-- **Fertig** führt zurück zum Profil.
+- **Fertig** führt zum Profil.
+- Die **Zurück-Geste** führt zum Namen zurück, ohne dass etwas verloren geht. Noch einmal zurück verwirft das Profil, mit Rückfrage, wenn du schon angefangen hast.
 
 Um eine Zeichnung später zu ändern, öffne das Profil und tippe auf **Zeichnen**.

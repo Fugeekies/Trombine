@@ -45,10 +45,12 @@ Aujourd'hui, un animal a un seul lien possible, « Vit avec », et deux animaux 
 
 ### Jalon 10 — Créer une fiche en deux étapes
 Le nom se saisit aujourd'hui en haut de l'éditeur, entre les boutons, et il est illisible. Demande du 31/12/2026.
-- [ ] **Maquette :** la page d'identité, puis le dessin.
-- [ ] **D'abord l'identité :** une page pour le prénom, le surnom et la date de naissance ; pour un animal, le nom, la race et la date de naissance.
-- [ ] **Ensuite le dessin :** l'éditeur s'ouvre après, sans le champ du nom.
-- [ ] **Traductions et guide**, dans les cinq langues.
+- [x] **Maquette :** la page d'identité, puis le dessin (`creation.html`).
+- [x] **D'abord l'identité :** une page pour le prénom, le surnom et la date de naissance ; pour un animal, le nom, la race et la date de naissance.
+- [x] **Ensuite le dessin :** l'éditeur s'ouvre après, sans le champ du nom.
+- [x] **Abandon :** le retour depuis la première page demande confirmation si quelque chose est écrit ou dessiné. Choix du 31/12/2026.
+- [x] **Traductions et guide**, dans les cinq langues.
+- [ ] **Essai sur un téléphone.**
 
 ### Jalon 11 — Supprimer plus simplement
 Supprimer un lien demande d'ouvrir sa modification, et supprimer une fiche de passer par le panneau d'identité. Demande du 31/12/2026.

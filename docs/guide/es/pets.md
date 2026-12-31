@@ -6,7 +6,7 @@ Una mascota tiene su propia ficha, en la lista con tus amigos: perro, gato, cone
 
 ## Dibujarla
 
-En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre arriba y elige el animal, las orejas, el pelaje, los ojos, la boca, el accesorio y el tamaño. El **dado** propone una al azar, la **flecha** deshace.
+En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre, su raza y su cumpleaños, toca **Dibujar** y elige el animal, las orejas, el pelaje, los ojos, la boca, el accesorio y el tamaño. El **dado** propone una al azar, la **flecha** deshace.
 
 ## Con quién vive
 
@@ -19,7 +19,7 @@ En su ficha, toca **Vive con…** y elige a una persona. La mascota aparece tamb
 - **Regalos** y **Notas**: como para un amigo.
 - **Contacto**: el número del veterinario, con **Llamar**.
 
-Su raza y su cumpleaños están tras el botón a la izquierda de **Dibujar**.
+Su nombre, su raza y su cumpleaños se cambian con el botón a la izquierda de **Dibujar**.
 
 ## Encontrarla
 

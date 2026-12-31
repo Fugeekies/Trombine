@@ -141,6 +141,11 @@ class TranslatedScreensTest(private val language: String) {
         compose.waitForIdle()
         compose.onNodeWithContentDescription(text(R.string.add)).performClick()
         shoot("new-sheet")
+        tap(R.string.add_person)
+        shoot("new-friend")
+        model.back()
+        model.create(pet = true)
+        shoot("new-pet")
         assertEquals(emptyList<String>(), cut)
     }
 

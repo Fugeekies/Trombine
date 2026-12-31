@@ -2,7 +2,7 @@
 
 # Dibujar a un amigo
 
-En **Amigos**, toca **+** y luego **Un amigo**. Escribe el nombre arriba y ve pasando de pestaña en pestaña:
+En **Amigos**, toca **+** y luego **Un amigo**. Escribe el nombre, el apodo y el cumpleaños: todo es opcional, también el año. Toca **Dibujar** y ve pasando de pestaña en pestaña:
 
 | Pestaña | Lo que eliges |
 |---|---|
@@ -14,6 +14,7 @@ En **Amigos**, toca **+** y luego **Un amigo**. Escribe el nombre arriba y ve pa
 
 - El **dado** dibuja un personaje al azar.
 - La **flecha** deshace el último cambio.
-- **Listo** vuelve a la ficha.
+- **Listo** lleva a la ficha.
+- El gesto **atrás** vuelve al nombre sin perder nada. Si vuelves atrás otra vez, la ficha se descarta, con una confirmación si ya habías empezado.
 
 Para cambiar un dibujo, abre la ficha y toca **Dibujar**.
