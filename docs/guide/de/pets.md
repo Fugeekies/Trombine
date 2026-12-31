@@ -12,6 +12,8 @@ Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib oben den Namen
 
 Tippe im Profil auf **Lebt bei…** und wähle eine Person. Das Tier erscheint auch in den Verbindungen dieser Person und in der Liste direkt nach ihr.
 
+Lebt es bei dir, erstelle zuerst [dein Profil](settings.md#mein-profil) und wähle dann **Ich**. Deine eigenen Tiere stehen ganz oben in der Liste.
+
 ## Was du notieren kannst
 
 - **Vorlieben**: was es liebt, was es nicht mag, seine Spiele.

@@ -12,6 +12,8 @@ On **Friends**, tap **+**, then **A pet**. Type its name at the top, then choose
 
 On its profile, tap **Lives with…** and choose a person. The pet also appears in that person's links, and right after them in the list.
 
+If it lives with you, first create [your profile](settings.md#my-profile), then choose **Me**. Your own pets are at the very top of the list.
+
 ## What you can note
 
 - **Tastes**: what it loves, what it dislikes, its games.

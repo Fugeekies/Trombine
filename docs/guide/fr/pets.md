@@ -12,6 +12,8 @@ Sur **Amis**, touche **+**, puis **Un animal**. Écris son nom en haut, puis cho
 
 Sur sa fiche, touche **Vit avec…** et choisis une personne. L'animal apparaît aussi dans les liens de cette personne, et juste après elle dans la liste.
 
+S'il vit avec toi, crée d'abord [ta fiche](settings.md#ma-fiche), puis choisis **Moi**. Tes animaux sont tout en haut de la liste.
+
 ## Ce que tu peux noter
 
 - **Goûts** : ce qu'il adore, ce qu'il n'aime pas, ses jeux.

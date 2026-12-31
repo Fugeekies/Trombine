@@ -10,3 +10,7 @@ On a profile, tap **Add a link**, below the birthday. Choose the friend, then wh
 Two friends can have one family link and one relationship link. The link appears on the other profile by itself, the right way round: parent on one side, child on the other.
 
 Then tap the links button to see the list, open the profile of someone close, or edit and delete a link.
+
+## Link yourself
+
+First create [your profile](settings.md#my-profile) in **Settings**. Then add your links from your own profile, or from a friend's by choosing **Me**, the first one.

@@ -12,6 +12,8 @@ En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre arriba y el
 
 En su ficha, toca **Vive con…** y elige a una persona. La mascota aparece también en los vínculos de esa persona, y justo después de ella en la lista.
 
+Si vive contigo, crea primero [tu ficha](settings.md#mi-ficha) y luego elige **Yo**. Tus mascotas están arriba del todo en la lista.
+
 ## Qué puedes anotar
 
 - **Gustos**: lo que le encanta, lo que no le gusta, sus juegos.

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Ma fiche dans Trombine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#ffd23f;color:#221a3d;color-scheme:light;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredoka,Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}main>p,.txt p{margin:10px 0;max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:44px 28px;margin-top:30px}.trio>section{display:grid;justify-items:center;align-content:start;gap:16px}.txt{width:min(384px,100%);min-height:124px}.dev{width:min(384px,100%)}
+.scr .mine{width:100%;display:flex;align-items:center;gap:12px;min-height:88px;border-radius:24px;padding:0 16px 0 10px;margin-bottom:12px;background:#efeaf9}.mine i{width:84px;flex:none;align-self:flex-end}.mine .rd{margin:0 14px 0 6px}.mine b{font:600 19px/1.15 Fredoka,Figtree,sans-serif;display:block}.mine em{font-size:15px;margin-top:3px}.mine span{padding:12px 0}
+.scr .lk{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:22px;height:44px;padding:0 14px 0 5px;font-weight:700;font-size:14px;white-space:nowrap}.scr .lk i{width:36px;height:36px;border-radius:50%;overflow:hidden}.lk i+i{margin-left:-17px}
+.fx{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:var(--c);position:relative}.fx::-webkit-scrollbar{display:none}
+.tp{display:flex;gap:10px;padding:8px 18px 0;flex:none}.tp .rd:nth-child(2){margin-left:auto}
+.wh{display:flex;height:236px;padding:0 6px 0 18px;flex:none}.wh>div{flex:1;padding-top:18px}.wh>i{width:192px;flex:none;margin:-6px -10px 0 -14px}.scr .wh h3{font-size:38px;margin-bottom:4px}.scr .wh p{margin-bottom:8px;line-height:1.3}
+.tb{display:flex;gap:3px;padding:34px 6px 0;flex:none;margin-top:-34px;position:relative;z-index:2}.scr .tb button{flex:1;height:52px;border-radius:16px 16px 0 0;text-align:center;font-weight:700;font-size:13px;position:relative;opacity:.75;padding-top:12px}.scr .tb .on{opacity:1;height:58px;margin-top:-6px;font-size:14px;padding-top:16px}.scr .tb svg.clip{left:50%;margin-left:-10px;width:20px;top:-22px}.scr .tb .on svg.clip{width:26px;margin-left:-13px;top:-28px}
+.pp{flex:1 0 auto;padding:22px 18px 96px;min-height:300px}.pp h4{margin:0 0 8px}.pp section{margin-bottom:20px}.col{display:grid;gap:8px}.wrap{display:flex;flex-wrap:wrap;gap:8px}.ln{background:rgba(255,255,255,.75);border-radius:14px;padding:9px 13px;font-weight:600}.ln.al{background:#c9241a;color:#fff}.scr .none{padding:4px 0!important}
+.scr .tb button{opacity:1!important}.scr .lk.no{padding-left:14px}
+.scr .link{position:absolute;inset:auto 0 0;background:#fff;border-radius:30px 30px 0 0;padding:22px 18px 28px;box-shadow:0 -12px 40px rgba(34,26,61,.28);z-index:5}.link h3{font-size:20px!important;margin-bottom:12px!important}.tiles{display:flex;gap:8px;overflow:hidden;margin-bottom:14px}.scr .tiles button{width:88px;flex:none;border-radius:18px;padding-top:6px;overflow:hidden;box-shadow:inset 0 0 0 3px transparent;text-align:center;font-weight:700;font-size:14px}.tiles svg{height:72px}.tiles span{display:block;background:rgba(255,255,255,.75);padding:6px}.scr .tiles .on{outline:3px solid #221a3d;outline-offset:-3px}.link h4{margin:12px 0 8px}.link .chips span{padding:8px 12px;font-size:15px}.link .chips .on{box-shadow:inset 0 0 0 3px #221a3d}.link .pill{margin:16px 0 0 auto}
+</style></head><body><main>
+<h1>Ma fiche</h1>
+<p>Dans Réglages, à part de la liste des amis. Touche la carte « Ma fiche » pour la voir avant et après sa création. Les personnes et les animaux sont inventés.</p>
+<div class="trio">
+<section><div class="txt"><h2>1. Dans Réglages</h2><p>Une seule carte, tout en haut. Vide, elle invite à se dessiner ; ensuite, elle ouvre ma fiche.</p></div><div class="dev" id="R"></div></section>
+<section><div class="txt"><h2>2. Ma fiche</h2><p>La même qu’un ami : dessin, liens, goûts, allergies, tailles, cadeaux, notes et contact.</p></div><div class="dev" id="S"></div></section>
+<section><div class="txt"><h2>3. Depuis un ami</h2><p>« Moi » est le premier choix d’un nouveau lien, chez un ami comme chez un animal.</p></div><div class="dev" id="L"></div></section>
+<section><div class="txt"><h2>4. Mes animaux</h2><p>Tout en haut de la liste. Moi, je n’y suis pas, ni dans la recherche, les cadeaux ou les rappels.</p></div><div class="dev" id="H"></div></section>
+</div>
+</main>
+<script src="avatar.js"></script><script src="pets.js"></script><script src="app.js"></script><script>
+{
+  const ME = { name: 'Camille', bd: [17, 4, 1994], bg: '#c5efda', a: { ...BASE, skin: 3, hair: 'chignon', hc: 0, eyes: 1, mouth: 'rire', glasses: 'rondes', top: 'capuche', topc: 0, low: 'jean', h: 168, b: 40 } };
+  const PET = { name: 'Réglisse', bg: '#ffe08a', a: { ...PET_BASE, kind: 'chat', c1: 0, eyes: 2, wear: 'collier', wearc: 0 } };
+  const by = id => FRIENDS.find(f => f.id === id), bust = f => avatar(f.a, { crop: 'bust' }), $ = id => document.getElementById(id);
+  const bar = c => `<div class="bar" style="background:${c}"><span>9:41</span><span class="bat"></span></div>`;
+  const TABS = [['Goûts', '#ffe9a8', '#e09a00'], ['Allergies', '#ffd9d5', '#c9241a'], ['Tailles', '#ddd2ff', '#7a4be0'], ['Cadeaux', '#ffd0df', '#e0488b'], ['Notes', '#d3e8fd', '#3d5af1'], ['Contact', '#c5efda', '#128a5e']];
+  let created = true;
+  const mine = () => created ? `<button class="mine" data-me style="background:${ME.bg}"><i>${bust(ME)}</i><span><b>Ma fiche</b><em>${ME.name}</em></span></button>`
+    : `<button class="mine" data-me><u class="rd">${ic(I.plus)}</u><span><b>Ma fiche</b><em>Dessine-toi, puis relie-toi à tes amis et à tes animaux</em></span></button>`;
+  const sheet = (f, links) => { const b = birthday(f); return `${bar(f.bg)}<div class="fx" style="--c:${f.bg}"><div class="tp"><button class="rd" aria-label="Retour">${ic(I.back)}</button><button class="rd" aria-label="Modifier l’identité">${ic(I.gear)}</button><button class="pill">${ic(I.pen, 18)} Dessiner</button></div>
+    <div class="wh"><div><h3>${f.name}</h3><p><b>${b.text}</b><br>${b.age} ans ${inDays(b.days)}</p><button class="lk ${links.startsWith("<") ? "" : "no"}">${links}</button></div><i>${avatar(f.a)}</i></div>
+    <div class="tb">${TABS.map(([t, c, k], i) => `<button class="${i ? '' : 'on'}" style="background:${c};font-size:11px">${clipIcon(k)}${t}</button>`).join('')}</div><div class="pp" style="background:#ffe9a8"><section><h4>Adore manger</h4><div class="wrap"><span class="ln">Gratin de courge</span></div></section><section><h4>Passe-temps</h4><div class="wrap"><span class="ln">Aquarelle</span><span class="ln">Randonnée</span></div></section></div></div>`; };
+  const face = (f, svg) => `<i style="background:${f.bg}">${svg}</i>`;
+  const tile = (f, name, on) => `<button class="${on ? 'on' : ''}" style="background:${f.bg}">${bust(f)}<span>${name}</span></button>`;
+  const chips = (list, on, c) => `<div class="chips">${list.map(t => `<span class="${t === on ? 'on' : ''}" style="background:${c}">${t}</span>`).join('')}</div>`;
+  const VIEW = {
+    R: () => prefs().replace('<div class="safe">', `${mine()}<div class="safe">`),
+    S: () => `${sheet(ME, `${face(by('jules'), bust(by('jules')))}${face(PET, pet(PET.a, { crop: 'bust' }))}2 liens`)}<button class="fab" style="z-index:3">${ic(I.plus, 20)} Noter un détail</button>`,
+    L: () => `${sheet(by('jules'), 'Ajouter un lien')}<div class="link"><h3>Qui est ${ME.name} pour Jules ?</h3><div class="tiles">${tile(ME, 'Moi', true)}${['awa', 'ines', 'malo'].map(id => tile(by(id), by(id).name)).join('')}</div><h4>Famille</h4>${chips(['Parent', 'Enfant', 'Frère ou sœur', 'Cousin ou cousine'], '', '#ffe9a8')}<h4>Relation</h4>${chips(['En couple', 'Amis très proches', 'Connaissances'], 'En couple', '#ffd0df')}<button class="pill">Enregistrer</button></div>`,
+    H: () => home(initial()).replace('<div class="grid">', `<div class="grid"><button class="card" style="background:${PET.bg}">${clipIcon('#ff5a4e')}${pet(PET.a, { crop: 'bust' })}<b>${PET.name}</b></button>`),
+  };
+  const draw = () => { for (const id in VIEW) $(id).innerHTML = `<div class="scr">${id === 'R' || id === 'H' ? bar('#fff') : ''}${VIEW[id]()}</div>`; };
+  document.addEventListener('click', e => { if (e.target.closest('[data-me]')) { created = !created; draw(); document.querySelector('[data-me]').focus({ preventScroll: true }); } });
+  draw();
+}
+</script></body></html>

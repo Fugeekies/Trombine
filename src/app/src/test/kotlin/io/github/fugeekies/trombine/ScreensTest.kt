@@ -69,6 +69,10 @@ class ScreensTest {
     @Test fun petSheet() = draw("pet-sheet", EVERYONE) { it.openFriend("biscotte") }
     @Test fun petFolders() = draw("pet-folders", EVERYONE, folders = true) { it.openFriend("biscotte") }
     @Test fun petCoat() = draw("pet-coat", EVERYONE) { it.openFriend("biscotte"); it.draw(); tap("Pelage") }
+    @Test fun me() = draw("me", EVERYONE_AND_ME) { it.openMe() }
+    @Test fun settingsWithMe() = draw("settings-me", EVERYONE_AND_ME) { it.tab = Tab.SETTINGS }
+    @Test fun homeWithMyPet() = draw("home-my-pet", EVERYONE_AND_ME)
+    @Test fun linkToMe() = draw("link-me", EVERYONE_AND_ME) { it.openFriend("yasmine"); tap("Ajouter un lien"); tap("Moi") }
     @Test fun newSheet() = draw("new-sheet", EVERYONE) { compose.onNodeWithContentDescription("Ajouter").performClick() }
 
     private fun tap(text: String) {

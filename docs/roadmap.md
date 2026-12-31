@@ -29,12 +29,14 @@ Tout ce que montre la maquette, sur un vrai téléphone.
 ### Jalon 8 — Ma fiche
 Dire à l'application qui l'utilise, pour se relier aux autres sans se créer comme un ami. Demande du 31/12/2026.
 - [x] **Emplacement :** à part, dans Réglages, et non dans la liste des amis. Choix du 31/12/2026.
-- [ ] **À décider :** ce que contient ma fiche, et où se rangent mes animaux dans la liste, puisque je n'y suis pas.
-- [ ] **Maquette :** ma fiche dans Réglages, et mes liens.
-- [ ] **Moi :** une seule fiche « moi », gardée dans la sauvegarde.
-- [ ] **Mes liens :** en couple, famille, amis, notés directement depuis ma fiche ou celle de l'autre.
-- [ ] **Mes animaux :** reliés à moi, sans me créer comme un ami.
-- [ ] **Traductions et guide**, dans les cinq langues.
+- [x] **Contenu :** le même que celui d'un ami, dessin et notes compris. Choix du 31/12/2026.
+- [x] **Place de mes animaux :** tout en haut de la liste. Choix du 31/12/2026.
+- [x] **Maquette :** ma fiche dans Réglages, et mes liens.
+- [x] **Moi :** une seule fiche « moi », gardée dans la sauvegarde.
+- [x] **Mes liens :** en couple, famille, amis, notés directement depuis ma fiche ou celle de l'autre.
+- [x] **Mes animaux :** reliés à moi, sans me créer comme un ami.
+- [x] **Traductions et guide**, dans les cinq langues.
+- [ ] **Essai sur un téléphone.**
 
 ### Jalon 9 — Les liens des animaux comme ceux des humains
 Aujourd'hui, un animal a un seul lien possible, « Vit avec », et deux animaux ne peuvent pas être reliés. Un animal peut pourtant être l'enfant de quelqu'un, ou avoir des parents, des frères et des sœurs. Demande du 31/12/2026.

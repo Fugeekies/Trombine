@@ -12,6 +12,8 @@ In **Amici**, tocca **+**, poi **Un animale**. Scrivi il nome in alto, poi scegl
 
 Nella sua scheda, tocca **Vive con…** e scegli una persona. L'animale appare anche nei legami di quella persona, e subito dopo di lei nella lista.
 
+Se vive con te, crea prima [la tua scheda](settings.md#la-mia-scheda), poi scegli **Io**. I tuoi animali sono in cima alla lista.
+
 ## Cosa puoi annotare
 
 - **Gusti**: cosa adora, cosa non gli piace, i suoi giochi.

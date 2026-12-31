@@ -10,3 +10,7 @@ In una scheda, tocca **Aggiungi un legame**, sotto il compleanno. Scegli l'amico
 Due amici possono avere un legame di famiglia e uno di relazione. Il legame appare da solo anche sull'altra scheda, nel verso giusto: genitore da una parte, figlio o figlia dall'altra.
 
 Tocca poi il pulsante dei legami per vedere l'elenco, aprire la scheda di una persona vicina, oppure modificare ed eliminare un legame.
+
+## Collegarti ai tuoi amici
+
+Crea prima [la tua scheda](settings.md#la-mia-scheda) nelle **Impostazioni**. Aggiungi poi i tuoi legami dalla tua scheda, oppure da quella di un amico scegliendo **Io**, il primo.

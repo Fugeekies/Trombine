@@ -28,6 +28,12 @@ Une sauvegarde qui contient un animal porte la version 2 : une version de Trombi
 
 Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link.kt`, les changent toujours ensemble ; ne jamais modifier `Friend.links` à la main. À la lecture d'un fichier, `withMendedLinks()` retire les liens vers personne et rétablit le côté manquant. Entre un animal et une personne, le seul lien possible est « vit avec » (`LinkKind.fits`), et la liste place l'animal juste après cette personne (`petsBesideTheirHuman()`).
 
+## Ma fiche
+
+La fiche de l'utilisateur est un `Friend` avec `me = true`, dans la même liste : les liens, la fiche et la sauvegarde marchent sans code en plus. Tout ce qui parle des autres (liste, recherche, cadeaux, rappels) passe par `others()` ou `inListOrder()`, dans `Me.kt` ; un nouvel écran doit faire de même. `openMe()` n'en crée jamais une deuxième, et `withSingleMe()` n'en garde qu'une à la lecture d'un fichier.
+
+Une sauvegarde qui la contient porte la version 3 : une version plus ancienne la refuse au lieu d'en faire un ami.
+
 ## Le trajet d'une donnée
 
 1. Au lancement, `FileFriendRepository` lit `friends.json` et `TrombineViewModel` garde la liste en mémoire.

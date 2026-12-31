@@ -306,4 +306,69 @@ class JourneyTest {
         text("Appeler").performScrollTo().performClick()
         assertEquals("tel:02%2061%2091%2027%2040", shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity.dataString)
     }
+
+    @Test fun `make my sheet in the settings, once, and link it from both sides`() {
+        start(FRIENDS)
+        text("Réglages").performClick()
+        text("Ma fiche").performClick()
+        button("Prénom").performTextInput("Camille")
+        text("Terminé").performClick()
+        text("Ajouter un lien").performClick()
+        text("Jules").performScrollTo().performClick()
+        text("En couple").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        val me = repository.saved.me!!
+        assertEquals(listOf(Link("jules", LinkKind.COUPLE)), me.links)
+        assertEquals(listOf(Link(me.id, LinkKind.COUPLE)), saved("jules").links)
+        compose.runOnIdle { model.openFriend("yasmine") }
+        text("Ajouter un lien").performClick()
+        text("Moi").performClick()
+        text("Qui est Camille pour Yasmine ?").assertIsDisplayed()
+        text("Amis très proches").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(Link("yasmine", LinkKind.CLOSE_FRIENDS) in repository.saved.me!!.links)
+        compose.runOnIdle { model.back() }
+        text("Ma fiche").performClick()
+        text("2 liens").assertIsDisplayed()
+        assertEquals(1, repository.saved.count { it.me })
+        assertEquals(7, repository.saved.size)
+    }
+
+    @Test fun `my sheet left untouched is not kept, a deleted one can be made again`() {
+        start(FRIENDS + ME)
+        compose.runOnIdle { model.tab = Tab.SETTINGS; model.openMe() }
+        button("Modifier l’identité").performClick()
+        text("Supprimer cette fiche").performScrollTo().performClick()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Ma fiche").performClick()
+        compose.waitForIdle()
+        assertEquals(7, repository.saved.size)
+        compose.runOnIdle { model.back() }
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Ma fiche").assertIsDisplayed()
+    }
+
+    @Test fun `I am neither in the list, nor in the search, nor in the presents`() {
+        start(EVERYONE_AND_ME)
+        val top = { name: String -> text(name).fetchSemanticsNode().positionInRoot.y }
+        text("Camille").assertDoesNotExist()
+        text("Popcorn").assertIsDisplayed()
+        assertTrue(top("Popcorn") <= top("Malo"))
+        button("Chercher dans toutes les fiches").performTextInput("kiwi")
+        text("Camille").assertDoesNotExist()
+        button("Chercher dans toutes les fiches").performTextReplacement("couple")
+        text("En couple : Camille").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.tab = Tab.GIFTS }
+        text("Pinceaux").assertDoesNotExist()
+    }
+
+    @Test fun `alone, I am still invited to draw a first friend`() {
+        start(listOf(ME))
+        text("Dessine ton premier ami").assertIsDisplayed()
+    }
 }

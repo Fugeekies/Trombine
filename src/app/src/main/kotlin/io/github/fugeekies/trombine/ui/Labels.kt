@@ -7,7 +7,7 @@ import io.github.fugeekies.trombine.domain.*
 import java.time.format.TextStyle
 import java.util.Locale
 
-fun Friend.displayName(resources: Resources): String = name.ifBlank { resources.getString(if (isPet) R.string.unnamed_pet else R.string.unnamed) }
+fun Friend.displayName(resources: Resources): String = name.ifBlank { resources.getString(if (me) R.string.me else if (isPet) R.string.unnamed_pet else R.string.unnamed) }
 
 fun Birthday.dateText(resources: Resources): String {
     val month = java.time.Month.of(month).getDisplayName(TextStyle.FULL, Locale.forLanguageTag(resources.getString(R.string.language_tag)))

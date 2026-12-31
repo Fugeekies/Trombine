@@ -7,9 +7,12 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 private const val APP = "trombine"
-private const val VERSION = 2
+private const val VERSION = 3
 
-/** Without an animal, the file stays readable by the first versions. They would lose the animals: they must refuse the others. */
+/** Without the sheet of the user, the file stays readable by the versions that would take it for a friend. */
+private const val VERSION_WITHOUT_ME = 2
+
+/** Without an animal, it stays readable by the first versions. They would lose the animals: they must refuse the others. */
 private const val VERSION_WITHOUT_PETS = 1
 
 /** The same JSON serves the file kept on the phone and the backups. */
@@ -21,7 +24,13 @@ object FriendsJson : BackupFormat {
     }
 
     override fun write(friends: List<Friend>): String =
-        json.encodeToString(FileDto(APP, if (friends.any { it.isPet }) VERSION else VERSION_WITHOUT_PETS, friends.map(FriendDto::of)))
+        json.encodeToString(FileDto(APP, version(friends), friends.map(FriendDto::of)))
+
+    private fun version(friends: List<Friend>) = when {
+        friends.me != null -> VERSION
+        friends.any { it.isPet } -> VERSION_WITHOUT_ME
+        else -> VERSION_WITHOUT_PETS
+    }
 
     override fun read(text: String): List<Friend> {
         val file = try {
@@ -33,7 +42,7 @@ object FriendsJson : BackupFormat {
         }
         if (file.app != APP) throw UnreadableBackupException("Not a Trombine file")
         if (file.version > VERSION) throw UnreadableBackupException("Written by a newer version")
-        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }.withMendedLinks()
+        return file.friends.map(FriendDto::toFriend).distinctBy { it.id }.withSingleMe().withMendedLinks()
     }
 }
 
@@ -52,12 +61,13 @@ private data class FriendDto(
     val links: List<LinkDto> = emptyList(),
     val pet: PetDto? = null,
     val breed: String = "",
+    val me: Boolean = false,
 ) {
     fun toFriend() = Friend(
         id, name, nickname,
         birthday?.takeIf { Birthday.isValid(it.day, it.month, it.year) }?.let { Birthday(it.day, it.month, it.year) },
         option(card, CardColor.PINK), look.toLook(), details.map(DetailDto::toDetail),
-        links.mapNotNull(LinkDto::toLink), pet?.toPetLook(), breed,
+        links.mapNotNull(LinkDto::toLink), pet?.toPetLook(), breed, me,
     ).let { friend ->
         // A kind made for the others would have no place on this sheet: its text must not disappear.
         friend.copy(details = friend.details.map { if (it.kind.fits(friend)) it else it.copy(kind = DetailKind.NOTE) })
@@ -67,7 +77,7 @@ private data class FriendDto(
         fun of(f: Friend) = FriendDto(
             f.id, f.name, f.nickname, f.birthday?.let { BirthdayDto(it.day, it.month, it.year) },
             f.card.id, LookDto.of(f.look), f.details.map { DetailDto(it.kind.id, it.text, it.color?.let(::hex), it.done) },
-            f.links.map { LinkDto(it.friendId, it.kind.id) }, f.pet?.let(PetDto::of), f.breed,
+            f.links.map { LinkDto(it.friendId, it.kind.id) }, f.pet?.let(PetDto::of), f.breed, f.me,
         )
     }
 }

@@ -20,11 +20,11 @@ import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 import java.time.LocalDate
 
-/** Every gift idea, nearest birthday first. */
+/** Every gift idea for the others, nearest birthday first. */
 @Composable
 fun GiftsScreen(friends: List<Friend>, today: LocalDate, onToggle: (friendId: String, index: Int) -> Unit) {
     val resources = LocalResources.current
-    val sorted = friends.filter { it.giftIdeas.isNotEmpty() }.byNextBirthday(today)
+    val sorted = friends.others().filter { it.giftIdeas.isNotEmpty() }.byNextBirthday(today)
     Column(Modifier.fillMaxSize()) {
         ScreenTitle(stringResource(R.string.gifts_title), Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
         if (sorted.isEmpty()) Text(stringResource(R.string.gifts_empty), Modifier.padding(24.dp), Palette.Muted)

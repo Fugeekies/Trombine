@@ -10,3 +10,7 @@ En una ficha, toca **Añadir un vínculo**, debajo del cumpleaños. Elige al ami
 Dos amigos pueden tener un vínculo de familia y uno de relación. El vínculo aparece solo en la otra ficha, en el sentido correcto: padre o madre en un lado, hijo o hija en el otro.
 
 Toca después el botón de los vínculos para ver la lista, abrir la ficha de alguien cercano, o editar y eliminar un vínculo.
+
+## Relacionarte con tus amigos
+
+Crea primero [tu ficha](settings.md#mi-ficha) en **Ajustes**. Añade después tus vínculos desde tu ficha, o desde la de un amigo eligiendo **Yo**, el primero.
