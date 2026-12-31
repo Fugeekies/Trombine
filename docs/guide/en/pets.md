@@ -19,7 +19,7 @@ On its profile, tap **Lives with…** and choose a person. The pet also appears 
 - **Gifts** and **Notes**: the same as for a friend.
 - **Contact**: the vet's number, with **Call**.
 
-Its breed and birthday are behind the button to the left of **Draw**.
+Its breed and birthday are behind the button to the left of **Draw**. Its zodiac sign appears below the birthday.
 
 ## Find it
 

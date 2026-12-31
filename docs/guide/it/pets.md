@@ -19,7 +19,7 @@ Nella sua scheda, tocca **Vive con…** e scegli una persona. L'animale appare a
 - **Regali** e **Note**: come per un amico.
 - **Contatti**: il numero del veterinario, con **Chiama**.
 
-La razza e il compleanno sono dietro il pulsante a sinistra di **Disegna**.
+La razza e il compleanno sono dietro il pulsante a sinistra di **Disegna**. Il segno zodiacale appare sotto il compleanno.
 
 ## Ritrovarlo
 
