@@ -50,16 +50,44 @@ class LinkTest {
     private val pet = Friend("p", pet = PetLook())
     private val home = friends + pet + Friend("q", pet = PetLook())
 
-    @Test fun `an animal lives with people, and nothing else`() {
-        val linked = home.link("p", "a", listOf(HUMAN, COUSIN))
+    @Test fun `an animal lives with people, not with animals`() {
+        val linked = home.link("p", "a", listOf(HUMAN))
         assertEquals(listOf(Link("a", HUMAN)), linked.links("p"))
         assertEquals(listOf(Link("p", PET)), linked.links("a"))
         assertEquals(linked, home.link("a", "p", listOf(PET)))
-        assertEquals(home, home.link("p", "q", LinkKind.entries))
+        assertEquals(home, home.link("p", "q", listOf(HUMAN, PET)))
         assertEquals(home, home.link("a", "b", listOf(HUMAN, PET)))
-        val broken = listOf(Friend("a", links = listOf(Link("p", COUSIN), Link("b", PET))), Friend("b"), pet)
+        val broken = listOf(Friend("a", links = listOf(Link("p", HUMAN), Link("b", PET))), Friend("b"), pet)
         assertEquals(listOf(Friend("a"), Friend("b"), pet), broken.withMendedLinks())
         assertEquals(linked, linked.withMendedLinks())
+    }
+
+    @Test fun `an animal has every link with a person, besides living with them`() {
+        LinkKind.entries.filter { it.group != LinkGroup.HOME }.forEach { kind ->
+            val linked = home.link("p", "a", listOf(kind, HUMAN))
+            assertEquals(listOf(Link("a", kind), Link("a", HUMAN)), linked.links("p"))
+            assertEquals(listOf(Link("p", kind.inverse), Link("p", PET)), linked.links("a"))
+            assertEquals(linked, linked.withMendedLinks())
+        }
+        val all = home.link("a", "p", listOf(CHILD, CLOSE_FRIENDS, PET))
+        assertEquals(listOf(Link("a", PARENT), Link("a", CLOSE_FRIENDS), Link("a", HUMAN)), all.links("p"))
+        assertEquals(all, all.withMendedLinks())
+    }
+
+    @Test fun `a dog is the parent of its puppies`() {
+        val linked = home.link("q", "p", listOf(PARENT, CLOSE_FRIENDS))
+        assertEquals(listOf(Link("p", PARENT), Link("p", CLOSE_FRIENDS)), linked.links("q"))
+        assertEquals(listOf(Link("q", CHILD), Link("q", CLOSE_FRIENDS)), linked.links("p"))
+        assertEquals(linked, linked.withMendedLinks())
+        val oneSided = linked.map { if (it.id == "q") it.copy(links = emptyList()) else it }
+        assertEquals(linked, oneSided.withMendedLinks())
+        assertEquals(home, linked.link("p", "q", emptyList()))
+    }
+
+    @Test fun `only living together moves an animal in the list`() {
+        val linked = home.link("p", "a", listOf(PARENT)).link("q", "p", listOf(SIBLING))
+        assertEquals(linked, linked.petsBesideTheirHuman())
+        assertEquals(listOf("a", "b", "p", "c", "q"), linked.link("p", "b", listOf(HUMAN)).petsBesideTheirHuman().map { it.id })
     }
 
     @Test fun `an animal comes after the first person it lives with`() {

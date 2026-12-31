@@ -294,8 +294,6 @@
     <string name="link_human">Lives with</string>
     <string name="link_pet">Pet</string>
     <string name="lives_with">Lives with %s</string>
-    <string name="add_human">Lives with…</string>
-    <string name="link_home_choose">Who does %s live with?</string>
     <string name="link_home">%1$s lives with %2$s</string>
     <string name="pet_tab_species">Animal</string>
     <string name="pet_tab_ears">Ears</string>
