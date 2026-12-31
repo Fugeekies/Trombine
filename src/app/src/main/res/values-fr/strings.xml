@@ -100,7 +100,9 @@
     </plurals>
     <string name="add_link">Ajouter un lien</string>
     <string name="edit_link">Modifier le lien avec %s</string>
-    <string name="delete_link">Supprimer ce lien</string>
+    <string name="delete_link">Supprimer le lien avec %s</string>
+    <string name="delete_link_title">Supprimer le lien avec %s ?</string>
+    <string name="delete_link_text">Il disparaîtra des deux fiches. Les fiches elles-mêmes sont gardées.</string>
     <string name="open_sheet">Ouvrir la fiche</string>
     <string name="link_choose">Un lien avec qui ?</string>
     <string name="link_question">Qui est %1$s pour %2$s ?</string>

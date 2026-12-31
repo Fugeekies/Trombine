@@ -59,7 +59,6 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
                 else -> stringResource(R.string.link_question, other.displayName(resources), name)
             }
             Text(question, Modifier.weight(1f).semantics { heading() }, style = title(20.sp))
-            if (initialId != null) RoundButton(Glyph.BIN, stringResource(R.string.delete_link), { onSave(initialId, emptyList()) })
             RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
         }
         if (initialId == null) {

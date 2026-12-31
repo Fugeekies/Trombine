@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
@@ -49,8 +50,9 @@ fun RoundButton(glyph: Glyph, description: String, onClick: () -> Unit, modifier
     }
 }
 
+/** With [shrink], the text gets smaller rather than broken when the room is short. */
 @Composable
-fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, glyph: Glyph? = null, color: Color = Palette.Blue, height: Dp = 46.dp, enabled: Boolean = true) {
+fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, glyph: Glyph? = null, color: Color = Palette.Blue, height: Dp = 46.dp, enabled: Boolean = true, shrink: Boolean = false) {
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         Row(
             modifier.alpha(if (enabled) 1f else .35f).heightIn(min = height).clip(CircleShape).background(color).clickable(enabled, role = Role.Button, onClick = onClick)
@@ -58,7 +60,10 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
             Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
         ) {
             glyph?.let { GlyphIcon(it, 19.dp) }
-            Text(text, fontWeight = FontWeight.Bold)
+            Text(
+                text, fontWeight = FontWeight.Bold, maxLines = if (shrink) 1 else Int.MAX_VALUE,
+                autoSize = if (shrink) TextAutoSize.StepBased(10.sp, LocalTextStyle.current.fontSize, .5.sp) else null,
+            )
         }
     }
 }

@@ -52,9 +52,10 @@ Le nom se saisit aujourd'hui en haut de l'éditeur, entre les boutons, et il est
 
 ### Jalon 11 — Supprimer plus simplement
 Supprimer un lien demande d'ouvrir sa modification, et supprimer une fiche de passer par le panneau d'identité. Demande du 31/12/2026.
-- [ ] **Liens :** une petite poubelle sur chaque ligne de la liste des liens.
-- [ ] **Fiches :** une suppression plus facile à trouver, toujours avec une confirmation.
-- [ ] **Traductions et guide**, dans les cinq langues.
+- [x] **Liens :** une petite poubelle sur chaque ligne de la liste des liens, avec une confirmation.
+- [x] **Fiches :** une poubelle en haut de la fiche, toujours avec une confirmation.
+- [x] **Traductions et guide**, dans les cinq langues.
+- [ ] **Essai sur un téléphone.**
 
 ### Jalon 12 — Signe astrologique
 Le déduire de l'anniversaire, sans rien demander de plus. Demande du 31/12/2026.

@@ -9,4 +9,4 @@ Sur une fiche, touche **Ajouter un lien**, sous l'anniversaire. Choisis l'ami, p
 
 Deux amis peuvent avoir un lien de famille et un lien de relation. Le lien apparaît tout seul sur l'autre fiche, dans le bon sens : parent d'un côté, enfant de l'autre.
 
-Touche ensuite le bouton des liens pour voir la liste, ouvrir la fiche d'un proche, ou modifier et supprimer un lien.
+Touche ensuite le bouton des liens pour voir la liste et ouvrir la fiche d'un proche. Le crayon modifie un lien. La poubelle le supprime des deux fiches, après confirmation.

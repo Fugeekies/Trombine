@@ -97,7 +97,9 @@
     </plurals>
     <string name="add_link">Verbindung hinzufügen</string>
     <string name="edit_link">Verbindung mit %s ändern</string>
-    <string name="delete_link">Diese Verbindung löschen</string>
+    <string name="delete_link">Verbindung mit %s löschen</string>
+    <string name="delete_link_title">Verbindung mit %s löschen?</string>
+    <string name="delete_link_text">Sie verschwindet aus beiden Profilen. Die Profile selbst bleiben erhalten.</string>
     <string name="open_sheet">Profil öffnen</string>
     <string name="link_choose">Eine Verbindung mit wem?</string>
     <string name="link_question">Wer ist %1$s für %2$s?</string>

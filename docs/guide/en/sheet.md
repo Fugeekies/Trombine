@@ -21,4 +21,8 @@ Open a group and tap **Note a detail**. Tap a note to edit it, move it to anothe
 
 ## First name, nickname and birthday
 
-Tap the button to the left of **Draw**. The year of birth is optional: without it, no age is shown. **Delete this profile** is in the same place, and it cannot be undone.
+Tap the button to the left of **Draw**. The year of birth is optional: without it, no age is shown.
+
+## Delete a profile
+
+Tap the bin at the top of the profile, then confirm. This cannot be undone.

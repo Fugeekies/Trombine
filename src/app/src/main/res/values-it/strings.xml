@@ -100,7 +100,9 @@
     </plurals>
     <string name="add_link">Aggiungi un legame</string>
     <string name="edit_link">Modifica il legame con %s</string>
-    <string name="delete_link">Elimina questo legame</string>
+    <string name="delete_link">Elimina il legame con %s</string>
+    <string name="delete_link_title">Eliminare il legame con %s?</string>
+    <string name="delete_link_text">Sparirà da entrambe le schede. Le schede restano.</string>
     <string name="open_sheet">Apri la scheda</string>
     <string name="link_choose">Un legame con chi?</string>
     <string name="link_question">Chi è %1$s per %2$s?</string>

@@ -24,4 +24,5 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Changed
 
+- Supprimer est plus simple : une poubelle sur chaque lien de la liste, et une autre en haut de la fiche. Une confirmation est demandée dans les deux cas.
 - Les cheveux, les yeux et la taille ne sont plus écrits à côté du personnage. La recherche les trouve toujours.

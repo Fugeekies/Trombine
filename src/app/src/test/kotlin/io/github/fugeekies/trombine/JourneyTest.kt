@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.dp
 import io.github.fugeekies.trombine.domain.*
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
@@ -121,9 +122,13 @@ class JourneyTest {
     @Test fun `delete a sheet after confirmation`() {
         start(FRIENDS)
         compose.runOnIdle { model.openFriend("malo") }
-        button("Modifier l’identité").performClick()
-        text("Supprimer cette fiche").performScrollTo().performClick()
-        assertEquals(6, repository.saved.size)
+        button("Supprimer cette fiche").assertTouchWidthIsEqualTo(48.dp).performClick()
+        text("Supprimer la fiche « Malo » ?").assertIsDisplayed()
+        text("Annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Supprimer la fiche « Malo » ?").assertDoesNotExist()
+        button("Supprimer cette fiche").performClick()
         text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(FRIENDS.without("malo"), repository.saved)
@@ -169,11 +174,30 @@ class JourneyTest {
         text("Enregistrer").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(listOf(Link("ines", LinkKind.ACQUAINTANCES)), saved("malo").links)
-        button("Modifier le lien avec Malo").performScrollTo().performClick()
-        button("Supprimer ce lien").performClick()
+        button("Supprimer le lien avec Malo").performScrollTo().performClick()
+        text("Supprimer le lien avec Malo ?").assertIsDisplayed()
+        text("Annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("ines", LinkKind.ACQUAINTANCES)), saved("malo").links)
+        button("Supprimer le lien avec Malo").performScrollTo().performClick()
+        text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(emptyList<Link>(), saved("malo").links)
-        assertFalse(saved("ines").links.any { it.friendId == "malo" })
+        assertEquals(ines.links.filter { it.friendId != "malo" }, saved("ines").links)
+        button("Supprimer le lien avec Malo").assertDoesNotExist()
+        button("Supprimer le lien avec Awa").assertExists()
+    }
+
+    @Test fun `delete the only link of an animal`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("biscotte") }
+        text("Vit avec Malo").performClick()
+        button("Supprimer le lien avec Malo").performClick()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(emptyList<Link>(), saved("biscotte").links)
+        assertFalse(saved("malo").links.any { it.friendId == "biscotte" })
+        text("Vit avec…").assertIsDisplayed()
     }
 
     @Test fun `search a link by its name`() {
