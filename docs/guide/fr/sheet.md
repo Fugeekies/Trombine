@@ -21,4 +21,8 @@ Ouvre un groupe et touche **Noter un détail**. Touche une note pour la modifier
 
 ## Prénom, surnom et anniversaire
 
-Touche le bouton à gauche de **Dessiner**. L'année de naissance est facultative : sans elle, l'âge n'est pas affiché. Le signe astrologique s'affiche tout seul sous l'anniversaire. **Supprimer cette fiche** est au même endroit, et c'est définitif.
+Touche le bouton à gauche de **Dessiner**. L'année de naissance est facultative : sans elle, l'âge n'est pas affiché. Le signe astrologique s'affiche tout seul sous l'anniversaire.
+
+## Supprimer une fiche
+
+Touche la poubelle en haut de la fiche, puis confirme. C'est définitif.

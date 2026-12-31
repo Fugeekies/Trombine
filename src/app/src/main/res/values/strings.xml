@@ -117,7 +117,9 @@
     </plurals>
     <string name="add_link">Add a link</string>
     <string name="edit_link">Edit the link with %s</string>
-    <string name="delete_link">Delete this link</string>
+    <string name="delete_link">Delete the link with %s</string>
+    <string name="delete_link_title">Delete the link with %s?</string>
+    <string name="delete_link_text">Everything that links these two profiles will be erased. The profiles themselves are kept.</string>
     <string name="open_sheet">Open the profile</string>
     <string name="link_choose">A link with whom?</string>
     <string name="link_question">Who is %1$s to %2$s?</string>

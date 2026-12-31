@@ -21,4 +21,8 @@ Apri un gruppo e tocca **Annota un dettaglio**. Tocca una nota per modificarla, 
 
 ## Nome, soprannome e compleanno
 
-Tocca il pulsante a sinistra di **Disegna**. L'anno di nascita è facoltativo: senza, l'età non viene mostrata. Il segno zodiacale appare da solo sotto il compleanno. **Elimina questa scheda** è nello stesso posto, ed è definitivo.
+Tocca il pulsante a sinistra di **Disegna**. L'anno di nascita è facoltativo: senza, l'età non viene mostrata. Il segno zodiacale appare da solo sotto il compleanno.
+
+## Eliminare una scheda
+
+Tocca il cestino in alto nella scheda, poi conferma. È definitivo.

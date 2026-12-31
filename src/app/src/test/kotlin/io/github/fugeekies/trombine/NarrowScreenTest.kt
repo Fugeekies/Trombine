@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
@@ -59,6 +60,12 @@ class NarrowScreenTest {
     @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); tap("Contact") }
     @Test fun detail() = check("detail") { it.openFriend("ines"); tap("Noter un détail") }
     @Test fun links() = check("links") { it.openFriend("ines"); tap("4 liens") }
+    @Test fun longNameInLinks() = check("links-long-name") { model ->
+        model.update("malo") { it.copy(name = "Maximilienne-Alexandrine") }
+        model.openFriend("ines")
+        tap("4 liens")
+        compose.onNodeWithContentDescription("Supprimer le lien avec Maximilienne-Alexandrine").performScrollTo().assertTouchWidthIsEqualTo(48.dp).assertTouchHeightIsEqualTo(48.dp)
+    }
     @Test fun linkKinds() = check("link-kinds") { it.openFriend("jules"); tap("Ajouter un lien"); tap("Awa") }
     @Test fun editor() = check("editor") { it.openFriend("ines"); it.draw() }
     @Test fun gifts() = check("gifts") { it.tab = Tab.GIFTS }
@@ -100,6 +107,13 @@ class NarrowScreenTest {
 
     @Config(fontScale = 1.3f)
     @Test fun noLinkInLargeText() = check("no-link-large") { it.openFriend("jules") }
+
+    /** At these two extreme sizes, the links pill and the names of the tabs do not fit yet; the buttons and the list of links must. */
+    @Config(qualifiers = "fr-w320dp-h640dp-xhdpi", fontScale = 1.3f)
+    @Test fun linksOnTinyScreen() = check("links-tiny", shortened = listOf("[4 liens]")) { it.openFriend("ines"); tap("4 liens") }
+
+    @Config(fontScale = 2f)
+    @Test fun sheetInHugeText() = check("sheet-huge", shortened = listOf("[Allergies]", "[Cadeaux]", "[Contact]")) { it.openFriend("malo") }
 
     @Config(fontScale = 1.3f)
     @Test fun sheetInLargeText() = check("sheet-large") { it.openFriend("ines") }

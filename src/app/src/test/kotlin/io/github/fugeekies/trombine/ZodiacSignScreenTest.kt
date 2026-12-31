@@ -36,7 +36,7 @@ class ZodiacSignScreenTest(language: String) {
 
     @Test fun `each sign is shown whole, and none without a birthday`() {
         var friend by mutableStateOf(INES)
-        compose.setContent { TrombineTheme { SheetHeader(friend, EVERYONE, MOCKUP_DAY, HeaderActions({}, {}, {}, {}), 0.dp, 0.dp) } }
+        compose.setContent { TrombineTheme { SheetHeader(friend, EVERYONE, MOCKUP_DAY, HeaderActions({}, {}, {}, {}, {}), 0.dp, 0.dp) } }
         // The 25th is in the sign begun that month.
         val names = (1..12).map { month ->
             val birthday = Birthday(25, month)

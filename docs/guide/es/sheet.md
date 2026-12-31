@@ -21,4 +21,8 @@ Abre un grupo y toca **Anotar un detalle**. Toca una nota para editarla, cambiar
 
 ## Nombre, apodo y cumpleaños
 
-Toca el botón a la izquierda de **Dibujar**. El año de nacimiento es opcional: sin él, no se muestra la edad. El signo del zodiaco aparece solo, debajo del cumpleaños. **Eliminar esta ficha** está en el mismo sitio, y es definitivo.
+Toca el botón a la izquierda de **Dibujar**. El año de nacimiento es opcional: sin él, no se muestra la edad. El signo del zodiaco aparece solo, debajo del cumpleaños.
+
+## Eliminar una ficha
+
+Toca la papelera en la parte superior de la ficha y confirma. Es definitivo.

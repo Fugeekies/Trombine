@@ -9,6 +9,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.fugeekies.trombine.R
@@ -18,6 +19,7 @@ import io.github.fugeekies.trombine.ui.Palette
 import io.github.fugeekies.trombine.ui.color
 import io.github.fugeekies.trombine.ui.components.Glyph
 import io.github.fugeekies.trombine.ui.components.PillButton
+import io.github.fugeekies.trombine.ui.displayName
 import java.time.LocalDate
 
 private const val CLOSED = -2
@@ -32,6 +34,7 @@ fun SheetScreen(
     // Index of the detail being written: a position in the list, NEW or CLOSED.
     var editing by rememberSaveable(friend.id) { mutableIntStateOf(CLOSED) }
     var identity by rememberSaveable(friend.id) { mutableStateOf(false) }
+    var deleting by rememberSaveable(friend.id) { mutableStateOf(false) }
     // The list of links stays open under the panel that changes one.
     var listing by rememberSaveable(friend.id) { mutableStateOf(false) }
     var linking by rememberSaveable(friend.id) { mutableStateOf(false) }
@@ -47,8 +50,14 @@ fun SheetScreen(
         linking = true
     }
 
+    if (deleting) {
+        DeleteDialog(
+            stringResource(R.string.delete_friend_title, friend.displayName(LocalResources.current)), stringResource(R.string.delete_friend_text),
+            onDelete, { deleting = false },
+        )
+    }
     Box(Modifier.fillMaxSize()) {
-        val actions = HeaderActions(onDraw, onBack, { identity = true }) {
+        val actions = HeaderActions(onDraw, onBack, { deleting = true }, { identity = true }) {
             listing = true
             if (friend.links.isEmpty()) editLink(null)
         }
@@ -69,7 +78,6 @@ fun SheetScreen(
                     identity = false
                 },
                 onClose = { identity = false },
-                onDelete = onDelete,
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         } else if (linking) {
@@ -85,7 +93,7 @@ fun SheetScreen(
             )
         } else if (listing && friend.links.isNotEmpty()) {
             BackHandler { listing = false }
-            LinksPanel(friend, friends, onOpen, ::editLink, { editLink(null) }, { listing = false }, Modifier.align(Alignment.BottomCenter))
+            LinksPanel(friend, friends, onOpen, ::editLink, { onLink(it, emptyList()) }, { editLink(null) }, { listing = false }, Modifier.align(Alignment.BottomCenter))
         } else if (editing == CLOSED) {
             PillButton(
                 stringResource(R.string.note_detail), { editing = NEW },

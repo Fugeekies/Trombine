@@ -30,7 +30,7 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /** What the header can do. */
-class HeaderActions(val onDraw: () -> Unit, val onBack: () -> Unit, val onIdentity: () -> Unit, val onLinks: () -> Unit)
+class HeaderActions(val onDraw: () -> Unit, val onBack: () -> Unit, val onDelete: () -> Unit, val onIdentity: () -> Unit, val onLinks: () -> Unit)
 
 /**
  * Name, birthday and links beside the character. The feet are hidden by what comes below, as if the friend stood behind it:
@@ -40,11 +40,13 @@ class HeaderActions(val onDraw: () -> Unit, val onBack: () -> Unit, val onIdenti
 fun SheetHeader(friend: Friend, friends: List<Friend>, today: LocalDate, actions: HeaderActions, under: Dp, clips: Dp) {
     val resources = LocalResources.current
     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 8.dp)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
             RoundButton(Glyph.BACK, stringResource(R.string.back), actions.onBack)
-            Spacer(Modifier.weight(1f))
-            RoundButton(Glyph.SETTINGS, stringResource(R.string.edit_identity), actions.onIdentity)
-            PillButton(stringResource(R.string.draw), actions.onDraw, glyph = Glyph.PEN)
+            Row(Modifier.weight(1f), Arrangement.spacedBy(8.dp, Alignment.End)) {
+                RoundButton(Glyph.BIN, stringResource(R.string.delete_friend), actions.onDelete)
+                RoundButton(Glyph.SETTINGS, stringResource(R.string.edit_identity), actions.onIdentity)
+                PillButton(stringResource(R.string.draw), actions.onDraw, glyph = Glyph.PEN, shrink = true)
+            }
         }
         Row(Modifier.fillMaxWidth().heightIn(min = 214.dp + clips)) {
             Column(Modifier.weight(1f).padding(top = 22.dp, bottom = 12.dp + clips)) {
@@ -60,7 +62,7 @@ fun SheetHeader(friend: Friend, friends: List<Friend>, today: LocalDate, actions
                     val spoken = stringResource(R.string.zodiac_sign, sign)
                     Text(sign, Modifier.semantics { contentDescription = spoken })
                 }
-                if (friends.any { it.id != friend.id && !(friend.isPet && it.isPet) }) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
+                if (friends.any { it.id != friend.id }) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
             }
             // An animal is small enough to be seen whole.
             if (friend.isPet) Avatar(friend.portrait, AvatarCrop.FULL, Modifier.align(Alignment.Bottom).padding(bottom = clips).size(172.dp, 178.dp))
