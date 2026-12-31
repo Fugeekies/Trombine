@@ -2,7 +2,7 @@
 
 # Draw a friend
 
-On **Friends**, tap **+**, then **A friend**. Write the first name at the top, then go from tab to tab:
+On **Friends**, tap **+**, then **A friend**. Write the first name, nickname and birthday: everything is optional, the year too. Tap **Draw**, then go from tab to tab:
 
 | Tab | What you choose |
 |---|---|
@@ -14,6 +14,7 @@ On **Friends**, tap **+**, then **A friend**. Write the first name at the top, t
 
 - The **dice** draws a random character.
 - The **arrow** undoes the last change.
-- **Done** goes back to the profile.
+- **Done** goes to the profile.
+- The **back** gesture returns to the name without losing anything. Going back once more discards the profile, after asking if you have started.
 
 To change a drawing later, open the profile and tap **Draw**.

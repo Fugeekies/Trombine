@@ -62,7 +62,7 @@ fun SheetHeader(friend: Friend, friends: List<Friend>, today: LocalDate, actions
                     val spoken = stringResource(R.string.zodiac_sign, sign)
                     Text(sign, Modifier.semantics { contentDescription = spoken })
                 }
-                if (friends.any { it.id != friend.id && !(friend.isPet && it.isPet) }) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
+                if (friends.any { it.id != friend.id }) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
             }
             // An animal is small enough to be seen whole.
             if (friend.isPet) Avatar(friend.portrait, AvatarCrop.FULL, Modifier.align(Alignment.Bottom).padding(bottom = clips).size(172.dp, 178.dp))

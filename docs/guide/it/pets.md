@@ -6,7 +6,7 @@ Un animale ha la sua scheda, nella lista con i tuoi amici: cane, gatto, coniglio
 
 ## Disegnarlo
 
-In **Amici**, tocca **+**, poi **Un animale**. Scrivi il nome in alto, poi scegli l'animale, le orecchie, il pelo, gli occhi, la bocca, l'accessorio e la taglia. Il **dado** ne propone uno a caso, la **freccia** annulla.
+In **Amici**, tocca **+**, poi **Un animale**. Scrivi il nome, la razza e il compleanno, tocca **Disegna**, poi scegli l'animale, le orecchie, il pelo, gli occhi, la bocca, l'accessorio e la taglia. Il **dado** ne propone uno a caso, la **freccia** annulla.
 
 ## Con chi vive, e la sua famiglia
 
@@ -26,7 +26,7 @@ Se vive con te, crea prima [la tua scheda](settings.md#la-mia-scheda), poi scegl
 - **Regali** e **Note**: come per un amico.
 - **Contatti**: il numero del veterinario, con **Chiama**.
 
-La razza e il compleanno sono dietro il pulsante a sinistra di **Disegna**. Il segno zodiacale appare sotto il compleanno.
+Il nome, la razza e il compleanno si cambiano con il pulsante a sinistra di **Disegna**. Il segno zodiacale appare sotto il compleanno.
 
 ## Ritrovarlo
 

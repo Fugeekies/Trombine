@@ -77,6 +77,10 @@
     <string name="year">Year</string>
     <string name="birthday_help">The year is optional.</string>
     <string name="birthday_invalid">This date does not exist.</string>
+    <string name="abandon_title">Discard this profile?</string>
+    <string name="abandon_text">What you wrote and drew will be lost.</string>
+    <string name="abandon">Discard</string>
+    <string name="keep_going">Keep going</string>
     <string name="delete_friend">Delete this profile</string>
     <string name="delete_friend_title">Delete the profile “%s”?</string>
     <string name="delete_friend_text">The drawing and everything you noted will be erased from the phone. This cannot be undone.</string>

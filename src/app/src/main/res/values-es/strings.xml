@@ -77,6 +77,10 @@
     <string name="year">Año</string>
     <string name="birthday_help">El año es opcional.</string>
     <string name="birthday_invalid">Esta fecha no existe.</string>
+    <string name="abandon_title">¿Descartar esta ficha?</string>
+    <string name="abandon_text">Se perderá lo que has escrito y dibujado.</string>
+    <string name="abandon">Descartar</string>
+    <string name="keep_going">Continuar</string>
     <string name="delete_friend">Eliminar esta ficha</string>
     <string name="delete_friend_title">¿Eliminar la ficha «%s»?</string>
     <string name="delete_friend_text">El dibujo y todo lo que has anotado se borrarán del teléfono. Es definitivo.</string>

@@ -16,6 +16,7 @@ import io.github.fugeekies.trombine.domain.link
 import io.github.fugeekies.trombine.domain.me
 import io.github.fugeekies.trombine.domain.nextCardColor
 import io.github.fugeekies.trombine.domain.without
+import io.github.fugeekies.trombine.ui.sheet.IdentityForm
 import java.io.IOException
 import java.util.UUID
 import kotlin.random.Random
@@ -48,6 +49,11 @@ class TrombineViewModel(
         private set
     var drawing by mutableStateOf(false)
         private set
+    /** The first page of a new sheet, null elsewhere. Kept here so that neither a rotation nor the lock loses the text. */
+    var identity by mutableStateOf<IdentityForm?>(null)
+        private set
+    /** Asks before losing a sheet already started. */
+    var abandoning by mutableStateOf(false)
     var unlocked by mutableStateOf(false)
 
     /** The sheets passed through to reach the open one. */
@@ -56,7 +62,7 @@ class TrombineViewModel(
     private val undoStack = mutableStateListOf<Portrait>()
     val canUndo: Boolean get() = undoStack.isNotEmpty()
 
-    /** A friend just created with "+", as it was at first: leaving it untouched removes it. */
+    /** The friend being created, as it was at first, until its drawing is done. It joins the list with the drawing. */
     private var created: Friend? = null
 
     val open: Friend? get() = friends?.find { it.id == openId }
@@ -83,6 +89,7 @@ class TrombineViewModel(
     }
 
     private fun show(id: String) {
+        settleCreation()
         openId = id
         drawing = false
         undoStack.clear()
@@ -97,12 +104,45 @@ class TrombineViewModel(
         val list = friends ?: return
         val friend = Friend(UUID.randomUUID().toString(), card = nextCardColor(list), pet = if (pet) PetLook() else null, me = me)
         created = friend
+        undoStack.clear()
+        identity = IdentityForm(friend)
+    }
+
+    /** From the first page of a new sheet to its drawing, whose changes can still be undone after a way back. */
+    fun finishIdentity() {
+        val friend = identity?.takeIf { it.valid }?.result() ?: return
+        identity = null
         damaged = false
-        replaceAll(listOf(friend) + list)
+        keep(friend)
         filter = ListFilter.ALL
         trail = emptyList()
         openId = friend.id
-        draw()
+        drawing = true
+    }
+
+    /** Leaves a new sheet without keeping anything of it. */
+    fun abandon() {
+        val friend = created ?: return
+        created = null
+        identity = null
+        abandoning = false
+        if (friends.orEmpty().any { it.id == friend.id }) delete(friend.id)
+    }
+
+    /** A reminder opens another sheet in the middle of a creation: what was started is kept, an untouched sheet is not. */
+    private fun settleCreation() {
+        val first = created ?: return
+        val current = identity?.result() ?: open ?: first
+        if (current == first) return abandon()
+        keep(current)
+        created = null
+        identity = null
+        abandoning = false
+    }
+
+    private fun keep(friend: Friend) {
+        val list = friends ?: return
+        if (list.any { it.id == friend.id }) update(friend.id) { friend } else replaceAll(listOf(friend) + list)
     }
 
     /** The sheet of the user: created the first time, opened afterwards. */
@@ -115,15 +155,16 @@ class TrombineViewModel(
     fun finishDrawing() {
         created = null
         drawing = false
-        openId?.let { id -> update(id) { it.copy(name = it.name.trim()) } }
     }
 
     /** The system back gesture; false when there is nothing to leave. */
     fun back(): Boolean {
         when {
-            drawing && created != null && open == created -> {
-                delete(created!!.id)
-                created = null
+            identity != null -> if (identity?.let { it.valid && it.result() == created } == true) abandon() else abandoning = true
+            drawing && created != null -> {
+                identity = open?.let(::IdentityForm)
+                drawing = false
+                openId = null
             }
             drawing -> finishDrawing()
             openId != null -> {

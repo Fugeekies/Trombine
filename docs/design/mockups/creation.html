@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Créer une fiche en deux étapes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#ffd23f;color:#221a3d;color-scheme:light;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredoka,Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}main>p,.txt p{margin:10px 0;max-width:62ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 34px}.pick button{font:inherit;font-weight:700;color:inherit;min-height:46px;border:0;border-radius:23px;padding:0 20px;background:#fff;cursor:pointer}.pick .on{background:#221a3d;color:#fff}.pick button:focus-visible{outline:3px solid #3d5af1;outline-offset:3px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:44px 28px}.duo>section{display:grid;justify-items:center;align-content:start;gap:16px}.txt{width:min(384px,100%);min-height:136px}.dev{width:min(384px,100%)}
+.scr .stage i{width:auto;height:314px;padding:0}.scr .stage svg{height:100%;width:auto}
+.id{flex:1;overflow-y:auto;scrollbar-width:none;padding:0 18px 24px;display:flex;flex-direction:column;gap:18px}.id .hd{padding:10px 0 0}.id label{display:grid;gap:6px;font:600 17px/1.2 Fredoka,sans-serif}
+.scr .id input{width:100%;height:50px;border:0;border-radius:25px;background:#efeaf9;padding:0 18px;font:500 16px Figtree,sans-serif}.scr .id input.big{height:58px;border-radius:29px;font:600 22px Fredoka,sans-serif}
+.date{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin-top:6px}.scr .hint{font-size:14px;color:#6b6385;margin-top:8px}.scr .hint.bad{color:#c9241a}.scr .go{justify-content:center;height:54px;border-radius:27px;flex:none}.scr .go:disabled{opacity:.35}
+.ask{position:absolute;inset:0;background:rgba(34,26,61,.5);display:grid;place-items:center;padding:28px;z-index:5}.ask>div{background:#fff;border-radius:28px;padding:24px;display:grid;gap:14px}.scr .ask h3{font-size:22px}.ask div div{display:flex;justify-content:flex-end;gap:22px}.scr .ask button{height:44px;font-weight:700;color:#3d5af1}.scr .ask .no{color:#c9241a}
+</style></head><body><main>
+<h1>Créer une fiche en deux étapes</h1>
+<p>D’abord qui c’est, ensuite le dessin. Tout est facultatif, mais une date impossible bloque « Dessiner ».</p>
+<div class="pick" id="pick"></div>
+<div class="duo">
+<section><div class="txt"><h2>1. Qui est-ce ?</h2><p>Le retour revient à la liste. Si quelque chose est écrit ou dessiné, Trombine demande d’abord s’il faut abandonner.</p></div><div class="dev" id="N"></div></section>
+<section><div class="txt"><h2>2. Le dessin</h2><p>Plus de nom entre les boutons. Le retour revient à la première page, sans rien perdre. Même éditeur quand on redessine.</p></div><div class="dev" id="D"></div></section>
+</div>
+</main>
+<script src="avatar.js"></script><script src="pets.js"></script><script src="app.js"></script><script>
+{
+  const S = { pet: false, ask: false, v: {} }, $ = id => document.getElementById(id), bar = '<div class="bar" style="background:#fff"><span>9:41</span><span class="bat"></span></div>';
+  const field = (k, t, big) => `<label>${t}<input data-k="${k}" class="${big ? 'big' : ''}" maxlength="24" autocomplete="off" value="${esc(S.v[k] || '')}"></label>`;
+  const part = (k, t, n) => `<input data-k="${k}" inputmode="numeric" maxlength="${n}" placeholder="${t}" aria-label="${t}" autocomplete="off" value="${esc(S.v[k] || '')}">`;
+  // The year is optional: 29 February is accepted without it.
+  const valid = () => { const { d = '', m = '', y = '' } = S.v; if (!d && !m && !y) return true; if (!d || !m || (y && (+y < 1900 || +y > 2100))) return false; const t = new Date(+y || 2000, m - 1, d); return t.getMonth() === m - 1 && t.getDate() === +d; };
+  const state = () => { const ok = valid(), h = $('N').querySelector('.hint'); h.textContent = ok ? 'L’année est facultative.' : 'Cette date n’existe pas.'; h.classList.toggle('bad', !ok); $('N').querySelector('.go').disabled = !ok; };
+  const draw = () => {
+    $('pick').innerHTML = [['Un ami', false], ['Un animal', true]].map(([t, p]) => `<button data-p="${+p}" class="${p === S.pet ? 'on' : ''}" aria-pressed="${p === S.pet}">${t}</button>`).join('');
+    $('N').innerHTML = `<div class="scr">${bar}<div class="id"><header class="hd"><button class="rd" data-a="back" aria-label="Retour">${ic(I.back)}</button><h3>${S.pet ? 'Nouvel animal' : 'Nouvel ami'}</h3></header>
+      ${field('name', S.pet ? 'Nom' : 'Prénom', true)}${S.pet ? field('breed', 'Race') : field('nick', 'Surnom')}
+      <div><h4>Anniversaire</h4><div class="date">${part('d', 'Jour', 2)}${part('m', 'Mois', 2)}${part('y', 'Année', 4)}</div><p class="hint"></p></div>
+      <button class="pill go">${ic(I.pen, 20)} Dessiner</button></div>
+      ${S.ask ? '<div class="ask"><div role="alertdialog" aria-label="Abandonner cette fiche ?"><h3>Abandonner cette fiche ?</h3><p>Ce que tu as écrit et dessiné sera perdu.</p><div><button data-a="stay">Continuer</button><button class="no" data-a="leave">Abandonner</button></div></div></div>' : ''}</div>`;
+    const tabs = S.pet ? ['Animal', 'Oreilles', 'Pelage', 'Yeux'] : ['Cheveux', 'Visage', 'Corps', 'Habits'];
+    const tiles = S.pet ? Object.entries(PETS).map(([k, v]) => [pet({ ...PET_BASE, kind: k }, { crop: 'bust' }), v.name]) : [3, 0, 1, 2].map(n => FRIENDS[n]).map(f => [avatar({ ...BASE, hair: f.a.hair }, { crop: 'bust' }), f.a.hair]);
+    $('D').innerHTML = `<div class="scr">${bar}<header class="hd"><button class="rd" disabled aria-label="Annuler">${ic(I.undo)}</button><button class="rd" aria-label="Au hasard">${ic(I.dice)}</button><button class="pill" style="margin-left:auto">Terminé</button></header>
+      <div class="stage" style="background:${S.pet ? '#b8def9' : '#ffc2d4'}"><i>${S.pet ? pet(PET_BASE) : avatar(BASE)}</i></div><div class="tabs">${tabs.map((t, n) => `<button class="${n ? '' : 'on'}">${t}</button>`).join('')}</div>
+      <div class="body opts"><h4>${S.pet ? 'Animal' : 'Coupe'}</h4><div class="tl"${S.pet ? ' style="grid-template-columns:repeat(3,1fr)"' : ''}>${tiles.map(([d, t], n) => `<button class="${n ? '' : 'on'}">${d}${esc(String(t))}</button>`).join('')}</div></div></div>`;
+    state();
+  };
+  document.addEventListener('input', e => { const k = e.target.dataset?.k; if (!k) return; if ('dmy'.includes(k)) e.target.value = e.target.value.replace(/\D/g, ''); S.v[k] = e.target.value; state(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-p],[data-a]'); if (!b) return; const { p, a } = b.dataset;
+    if (p) { S.pet = p === '1'; S.v = {}; S.ask = false; } if (a === 'back') S.ask = Object.values(S.v).some(t => t.trim()); if (a === 'stay') S.ask = false; if (a === 'leave') { S.v = {}; S.ask = false; } draw(); });
+  draw();
+}
+</script></body></html>

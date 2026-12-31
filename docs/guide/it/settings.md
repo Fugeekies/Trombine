@@ -4,7 +4,7 @@
 
 ## La mia scheda
 
-In alto nelle **Impostazioni**, tocca **La mia scheda** per disegnarti. Funziona come quella di un amico: compleanno, legami, gusti, taglie… Puoi poi [collegarti ai tuoi amici](links.md) e ai [tuoi animali](pets.md).
+In alto nelle **Impostazioni**, tocca **La mia scheda**, scrivi il tuo nome, poi disegnati. Funziona come quella di un amico: compleanno, legami, gusti, taglie… Puoi poi [collegarti ai tuoi amici](links.md) e ai [tuoi animali](pets.md).
 
 Ce n'è una sola. Non appare nella lista, nella ricerca, nei regali o nei promemoria, ma è nel backup.
 

@@ -2,7 +2,7 @@
 
 # Disegnare un amico
 
-In **Amici**, tocca **+**, poi **Un amico**. Scrivi il nome in alto, poi passa da una scheda all'altra:
+In **Amici**, tocca **+**, poi **Un amico**. Scrivi il nome, il soprannome e il compleanno: tutto è facoltativo, anche l'anno. Tocca **Disegna**, poi passa da una scheda all'altra:
 
 | Scheda | Cosa scegli |
 |---|---|
@@ -14,6 +14,7 @@ In **Amici**, tocca **+**, poi **Un amico**. Scrivi il nome in alto, poi passa d
 
 - Il **dado** disegna un personaggio a caso.
 - La **freccia** annulla l'ultima modifica.
-- **Fatto** torna alla scheda dell'amico.
+- **Fatto** porta alla scheda dell'amico.
+- Il gesto **indietro** torna al nome senza perdere nulla. Un altro passo indietro abbandona la scheda, con una conferma se hai già iniziato.
 
 Per cambiare un disegno, apri la scheda dell'amico e tocca **Disegna**.

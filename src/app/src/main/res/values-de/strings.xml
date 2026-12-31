@@ -75,6 +75,10 @@
     <string name="year">Jahr</string>
     <string name="birthday_help">Das Jahr ist freiwillig.</string>
     <string name="birthday_invalid">Dieses Datum gibt es nicht.</string>
+    <string name="abandon_title">Dieses Profil verwerfen?</string>
+    <string name="abandon_text">Was du geschrieben und gezeichnet hast, geht verloren.</string>
+    <string name="abandon">Verwerfen</string>
+    <string name="keep_going">Weitermachen</string>
     <string name="delete_friend">Dieses Profil löschen</string>
     <string name="delete_friend_title">Profil „%s“ löschen?</string>
     <string name="delete_friend_text">Die Zeichnung und alle deine Notizen werden vom Handy gelöscht. Das ist endgültig.</string>

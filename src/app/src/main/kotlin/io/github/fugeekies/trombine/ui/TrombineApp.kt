@@ -29,7 +29,9 @@ import io.github.fugeekies.trombine.domain.me
 import io.github.fugeekies.trombine.ui.components.Glyph
 import io.github.fugeekies.trombine.ui.components.GlyphIcon
 import io.github.fugeekies.trombine.ui.components.PillButton
+import io.github.fugeekies.trombine.ui.editor.AbandonDialog
 import io.github.fugeekies.trombine.ui.editor.EditorScreen
+import io.github.fugeekies.trombine.ui.editor.NewIdentityScreen
 import io.github.fugeekies.trombine.ui.gifts.GiftsScreen
 import io.github.fugeekies.trombine.ui.home.HomeScreen
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
@@ -42,7 +44,8 @@ import java.time.LocalDate
 fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsActions) {
     val friends = model.friends
     val open = model.open
-    BackHandler(open != null || model.tab != Tab.FRIENDS || model.query.isNotEmpty()) { model.back() }
+    val identity = model.identity
+    BackHandler(model.identity != null || open != null || model.tab != Tab.FRIENDS || model.query.isNotEmpty()) { model.back() }
     // The colour of the sheet goes up behind the clock.
     var sheetTop by remember(open?.id) { mutableStateOf(open?.card?.color ?: Color.White) }
     val top = if (open != null && !model.drawing) sheetTop else Color.White
@@ -51,10 +54,11 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
         Column(Modifier.fillMaxSize().safeDrawingPadding().widthIn(max = 600.dp)) {
             when {
                 friends == null -> Unit
-                open != null && model.drawing -> EditorScreen(
-                    open, model.canUndo, model::setLook, { name -> model.update(open.id) { it.copy(name = name) } },
-                    model::undo, model::randomLook, model::finishDrawing,
-                )
+                identity != null -> {
+                    NewIdentityScreen(identity, model::finishIdentity) { model.back() }
+                    if (model.abandoning) AbandonDialog(model::abandon) { model.abandoning = false }
+                }
+                open != null && model.drawing -> EditorScreen(open, model.canUndo, model::setLook, model::undo, model::randomLook, model::finishDrawing)
                 open != null -> SheetScreen(
                     open, friends, today, settings.folders, { sheetTop = it }, { change -> model.update(open.id, change) }, { id, kinds -> model.link(open.id, id, kinds) },
                     model::openLinked, model::draw, { model.back() },
