@@ -251,6 +251,9 @@
 
     <!-- Settings -->
     <string name="settings_title">Ajustes</string>
+    <string name="me_title">Mi ficha</string>
+    <string name="me_text">Dibújate y luego relaciónate con tus amigos y tus mascotas</string>
+    <string name="me">Yo</string>
     <string name="safe_title">Sin cuenta, nada que crear</string>
     <string name="safe_text">Tus fichas se quedan en este teléfono. Nadie más las ve.</string>
     <string name="export_title">Guardar mis fichas</string>

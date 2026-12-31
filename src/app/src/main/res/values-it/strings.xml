@@ -251,6 +251,9 @@
 
     <!-- Settings -->
     <string name="settings_title">Impostazioni</string>
+    <string name="me_title">La mia scheda</string>
+    <string name="me_text">Disegnati, poi collegati ai tuoi amici e ai tuoi animali</string>
+    <string name="me">Io</string>
     <string name="safe_title">Nessun account da creare</string>
     <string name="safe_text">Le tue schede restano su questo telefono. Nessun altro le vede.</string>
     <string name="export_title">Salva le mie schede</string>

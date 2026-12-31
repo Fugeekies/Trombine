@@ -250,6 +250,9 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
+    <string name="me_title">My profile</string>
+    <string name="me_text">Draw yourself, then link yourself to your friends and pets</string>
+    <string name="me">Me</string>
     <string name="safe_title">No account, nothing to create</string>
     <string name="safe_text">Your profiles stay on this phone. Nobody else sees them.</string>
     <string name="export_title">Back up my profiles</string>

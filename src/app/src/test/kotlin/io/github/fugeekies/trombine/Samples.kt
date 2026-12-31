@@ -50,3 +50,10 @@ val PETS = listOf(
 
 val EVERYONE = (FRIENDS + PETS).link("biscotte", "malo", listOf(LinkKind.HUMAN)).link("pixel", "ines", listOf(LinkKind.HUMAN)).link("caramel", "awa", listOf(LinkKind.HUMAN))
     .link("noisette", "theo", listOf(LinkKind.HUMAN)).link("popcorn", "yasmine", listOf(LinkKind.HUMAN))
+
+/** The user of docs/design/mockups/ma-fiche.html. */
+val ME = Friend("me", "Camille", birthday = Birthday(17, 4, 1994), card = CardColor.MINT,
+    look = Look(SkinTone.TAN, hair = Hair.BUN, hairColor = HairColor.BLACK, eyes = EyeColor.HAZEL, mouth = Mouth.LAUGH, glasses = Glasses.ROUND, top = Top.HOODIE, topColor = ClothColor.CORAL, height = 168, build = 40),
+    details = d(ALLERGY, "Kiwi") + d(HOBBY, "Aquarelle") + d(GIFT, "Pinceaux"), me = true)
+
+val EVERYONE_AND_ME = (EVERYONE + ME).link("me", "jules", listOf(LinkKind.COUPLE)).link("popcorn", "yasmine", emptyList()).link("popcorn", "me", listOf(LinkKind.HUMAN))

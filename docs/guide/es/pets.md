@@ -17,6 +17,8 @@ En su ficha, toca **Añadir un vínculo** y elige a una persona o a otra mascota
 
 El vínculo aparece también en la otra ficha.
 
+Si vive contigo, crea primero [tu ficha](settings.md#mi-ficha) y luego elige **Yo**. Tus mascotas están arriba del todo en la lista.
+
 ## Qué puedes anotar
 
 - **Gustos**: lo que le encanta, lo que no le gusta, sus juegos.

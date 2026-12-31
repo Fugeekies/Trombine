@@ -43,6 +43,8 @@ data class Friend(
     val pet: PetLook? = null,
     /** Only for an animal. */
     val breed: String = "",
+    /** The user themselves: see [List.me]. */
+    val me: Boolean = false,
 ) {
     val isPet: Boolean get() = pet != null
 

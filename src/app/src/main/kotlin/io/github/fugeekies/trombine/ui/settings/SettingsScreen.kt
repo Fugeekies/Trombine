@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
+import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.platform.Language
 import io.github.fugeekies.trombine.ui.Palette
 import io.github.fugeekies.trombine.ui.components.ScreenTitle
@@ -47,10 +48,11 @@ data class SettingsActions(
 )
 
 @Composable
-fun SettingsScreen(actions: SettingsActions) {
+fun SettingsScreen(actions: SettingsActions, me: Friend?, onMe: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         ScreenTitle(stringResource(R.string.settings_title), Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
         Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, bottom = 22.dp)) {
+            MeCard(me, onMe)
             Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(26.dp)).background(Palette.Yellow).padding(18.dp)) {
                 Image(painterResource(R.drawable.logo_face), null, Modifier.offset((-8).dp, (-6).dp).size(92.dp))
                 Text(stringResource(R.string.safe_title), style = title(23.sp))
