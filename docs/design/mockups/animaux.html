@@ -54,7 +54,7 @@ main{max-width:1280px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredo
     Oreilles: () => tl('ears', PETS[a.kind].ears.map((t, n) => [n, cap(t)]), a.ears),
     Pelage: () => `<h4>Motif</h4>${tl('coat', same(COATS), a.coat)}<h4>Longueur</h4>${tl('fur', same(['court', 'long']), a.fur)}<h4>Couleur</h4>${sw('c1', FUR, a.c1)}${['uni', 'rayures'].includes(a.coat) ? '' : `<h4>Deuxième couleur</h4>${sw('c2', FUR, a.c2)}`}`,
     Yeux: () => sw('eyes', PET_EYES, a.eyes),
-    Tête: () => tl('mouth', same(['content', 'langue', 'calme']), a.mouth),
+    Tête: () => (MUZZLES[a.kind] ? `<h4>Museau</h4>${tl('muzzle', same(MUZZLES[a.kind]), a.muzzle || 'classique')}<h4>Bouche</h4>` : '') + tl('mouth', same(['content', 'langue', 'calme']), a.mouth),
     Accessoire: () => tl('wear', same(['aucun', 'collier', 'bandana', 'nœud']), a.wear) + (a.wear === 'aucun' ? '' : `<h4>Couleur</h4>${sw('wearc', PAL.cloth, a.wearc)}`),
     Taille: () => `<label class="rg">Petit <input type="range" data-r="size" min="0" max="100" value="${a.size}" aria-label="Taille"> Grand</label><label class="rg">Mince <input type="range" data-r="b" min="0" max="100" value="${a.b}" aria-label="Corpulence"> Rond</label>`,
   }[S.tab](); };
@@ -80,7 +80,7 @@ main{max-width:1280px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredo
     if (t === 'show') { S.i = +x; S.add = null; } if (t === 'tab') S.tab = x; if (t === 'open') { S.open = +x; S.add = null; } if (t === 'kind') S.add = x; if (t === 'gift') P().info[+x].ok = !P().info[+x].ok; if (t === 'seg') S.seg = x; if (t === 'plus') S.plus = !S.plus;
     if (t === 'set') { save(); P().a[x] = ['ears', 'c1', 'c2', 'eyes', 'wearc'].includes(x) ? +y : y; if (x === 'kind') P().a.ears = 0; }
     if (t === 'undo') { const h = S.hist.pop(); if (h) { S.i = h[0]; P().a = h[1]; } }
-    if (t === 'dice') { save(); const k = any(Object.keys(PETS)); P().a = { kind: k, ears: any(PETS[k].ears.map((_, n) => n)), coat: any(COATS), c1: any([0, 1, 2, 3, 4, 5, 6, 7]), c2: any([0, 5, 7]), fur: any(['court', 'court', 'long']), eyes: any([0, 1, 2, 3]), mouth: any(['content', 'langue', 'calme']), wear: any(['aucun', 'collier', 'bandana', 'nœud']), wearc: any([0, 1, 2, 3, 4]), size: any([20, 50, 80]), b: any([20, 40, 70]) }; if (P().a.c1 === P().a.c2) P().a.c2 = P().a.c1 === 7 ? 2 : 7; }
+    if (t === 'dice') { save(); const k = any(Object.keys(PETS)); P().a = { kind: k, ears: any(PETS[k].ears.map((_, n) => n)), coat: any(COATS), c1: any([0, 1, 2, 3, 4, 5, 6, 7]), c2: any([0, 5, 7]), fur: any(['court', 'court', 'long']), muzzle: any(MUZZLES[k] || ['classique']), eyes: any([0, 1, 2, 3]), mouth: any(['content', 'langue', 'calme']), wear: any(['aucun', 'collier', 'bandana', 'nœud']), wearc: any([0, 1, 2, 3, 4]), size: any([20, 50, 80]), b: any([20, 40, 70]) }; if (P().a.c1 === P().a.c2) P().a.c2 = P().a.c1 === 7 ? 2 : 7; }
     draw(); (t === 'kind' ? $('nt') : host?.querySelector(sel))?.focus({ preventScroll: true }); });
   document.addEventListener('pointerdown', e => e.target.dataset?.r && save());
   document.addEventListener('input', e => { if (e.target.dataset?.r) { P().a[e.target.dataset.r] = +e.target.value; $('E').querySelector('.stage i').innerHTML = pet(P().a); draw('S', 'H'); } if (e.target.className === 'mid') { P().name = e.target.value; draw('S', 'H'); } });

@@ -16,7 +16,7 @@ Ajouter une option de dessin : une valeur dans l'`enum` de `Look.kt` (son `id` n
 
 ## Les animaux
 
-Un animal est un `Friend` avec un `pet` (`PetLook`) : la recherche, les cadeaux, les rappels et la sauvegarde marchent donc sans code en plus. `Friend.portrait` donne ce qui se dessine, `draw(portrait)` choisit entre `CharacterDrawing.kt` et `PetDrawing.kt`, porté de [`pets.js`](design/mockups/pets.js). Les oreilles possibles dépendent de l'espèce (`Species.ears`).
+Un animal est un `Friend` avec un `pet` (`PetLook`) : la recherche, les cadeaux, les rappels et la sauvegarde marchent donc sans code en plus. `Friend.portrait` donne ce qui se dessine, `draw(portrait)` choisit entre `CharacterDrawing.kt` et `PetDrawing.kt`, porté de [`pets.js`](design/mockups/pets.js). Les oreilles et les museaux possibles dépendent de l'espèce (`Species.ears`, `Species.muzzles`).
 
 Une sauvegarde qui contient un animal porte la version 2 : une version de Trombine sans animaux la refuse au lieu de les perdre. Elle porte la version 3 dès qu'un animal a un lien de famille ou de relation, que la version 0.1.0 perdrait.
 
@@ -50,9 +50,13 @@ Un fichier illisible est mis de côté, jamais écrasé, et l'écran d'accueil l
 
 Android choisit le `strings.xml` selon la langue du téléphone, ou celle choisie dans Réglages (`Language.kt`) : gardée par le système à partir d'Android 13, par `Settings` avant. `language_tag` donne aux dates la langue des textes. `TranslationTest` compare les cinq fichiers ; `TranslatedScreensTest` dessine les écrans dans chaque langue à 360 dp et refuse un texte coupé.
 
+## Les mises à jour
+
+`GitHubReleases` lit la dernière version publiée sur GitHub et l'adresse de son APK. `Release.isNewerThan()` la compare à la version installée. S'il y en a une, le navigateur la télécharge et Android l'installe par-dessus : Trombine n'installe rien elle-même. Une APK compilée sur un PC n'a pas la clé des versions publiées : Android refuse alors de la remplacer.
+
 ## Vie privée
 
-- Pas de permission Internet, vérifié par un test.
+- Internet ne sert qu'à `GitHubReleases`, appelé quand l'utilisateur touche « Mise à jour » dans Réglages, jamais tout seul ([décision](adr/0003-internet-for-updates-only.md)). La demande ne contient rien des fiches ni du téléphone.
 - Rien dans la sauvegarde automatique de Google ; `friends.json` suit seulement un transfert direct vers un nouveau téléphone (Android 12 et plus).
 - Notifications : si le téléphone masque le contenu sensible sur l'écran verrouillé, ni prénom ni cadeau n'y paraît. Avec le verrouillage de Trombine, les idées cadeaux n'y sont jamais.
 - Une sauvegarde est un fichier JSON lisible, non chiffré, téléphones et adresses compris : l'application le dit au moment de l'enregistrer.

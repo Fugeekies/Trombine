@@ -8,6 +8,8 @@ Una mascota tiene su propia ficha, en la lista con tus amigos: perro, gato, cone
 
 En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre, su raza y su cumpleaños, toca **Dibujar** y elige el animal, las orejas, el pelaje, los ojos, la boca, el accesorio y el tamaño. El **dado** propone una al azar, la **flecha** deshace.
 
+Un perro o un gato puede tener el hocico **chato**, en **Cabeza**. Para un carlino, añade el dibujo **máscara** en **Pelaje**, con el negro como segundo color.
+
 ## Con quién vive, y su familia
 
 En su ficha, toca **Añadir un vínculo** y elige a una persona o a otra mascota.

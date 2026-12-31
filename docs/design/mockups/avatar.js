@@ -29,6 +29,8 @@ const FACE = {
 const CAP = 'M-41 2C-47-40-26-58 2-58S47-40 41 2C39-10 36-19 30-26 12-16-12-18-29-28-36-20-39-10-41 2Z';
 const PART = 'M-42 8C-49-38-28-58 0-58S49-38 42 8C39-12 26-26 4-36-6-24-34-18-42 8Z';
 const bumps = (pts, r, c) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+// The ringlets that fall in front of the shoulders: x, y, radius
+const RINGLETS = [[43, 4, 11], [47, 20, 12], [49, 37, 12], [47, 54, 11.5], [44, 69, 10.5], [42, 82, 8.5]];
 const HAIR = {
   aucun: () => ['', '', ''],
   rasé: c => ['', '', `<path d="M-39-4C-42-34-22-46 0-46S42-34 39-4C36-16 32-24 24-28 8-32-8-32-24-28-32-24-36-16-39-4Z" fill="${c}" opacity=".62"/>`],
@@ -38,6 +40,13 @@ const HAIR = {
   afro: c => [`<circle cx="0" cy="-20" r="61" fill="${dark(c, .15)}"/>`, `<circle cx="0" cy="-21" r="57" fill="${c}"/>`, `<path d="M-38-2C-42-30-24-46 0-46S42-30 38-2C34-16 28-25 20-28 8-31-8-31-20-28-28-25-34-16-38-2Z" fill="${c}"/>`],
   carré: c => ['', `<path d="M-46-10C-46-46-24-58 0-58S46-46 46-10L49 38C38 47 28 45 24 38L-24 38C-28 45-38 47-49 38Z" fill="${dark(c, .14)}"/>`, `<path d="M-43 14C-50-38-28-59 0-59S50-38 43 14C41 4 40-6 37-15 14-11-14-11-37-15-40-6-41 4-43 14Z" fill="${c}"/>`],
   long: c => [`<path d="M-45-14C-45-46-24-58 0-58S45-46 45-14C46 24 60 60 54 98 34 110-34 110-54 98-60 60-46 24-45-14Z" fill="${dark(c, .14)}"/>`, '', `<path d="${PART}" fill="${c}"/>`],
+  'long bouclé': c => {
+    const sides = pts => pts.flatMap(([x, y, r]) => [[-x, y, r], [x, y, r]]), balls = (pts, f) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('');
+    const lock = sides(RINGLETS), coil = lock.map(([x, y, r]) => `M${x - r * .6} ${y - 1}Q${x} ${y + r * .8} ${x + r * .6} ${y - 1}`).join('');
+    return [`<path d="M-46-14C-46-46-24-59 0-59S46-46 46-14L50 88H-50Z" fill="${dark(c, .2)}"/>` + balls(sides([[48, 4, 12], [53, 24, 13], [54, 46, 13], [52, 68, 13], [45, 86, 12], [30, 94, 12], [11, 96, 12]]), dark(c, .2)),
+      balls(lock, c) + line(coil, dark(c, .22), 2.6),
+      `<path d="${PART}" fill="${c}"/>` + balls([[-41, -8, 9], [-39, -24, 9], [-29, -38, 9], [-15, -47, 9], [1, -50, 9], [17, -47, 9], [30, -38, 9], [39, -24, 9], [41, -8, 9]], c) + line('M-31-37Q-26-46-17-48M-3-52Q6-55 14-49M-38-18Q-38-25-34-30', mix(c, '#ffffff', .22), 3)];
+  },
   chignon: c => ['', `<circle cx="0" cy="-64" r="19" fill="${c}"/><path d="M-10-69C-4-76 6-76 11-70" stroke="${mix(c, '#ffffff', .22)}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, `<path d="${CAP}" fill="${c}"/><path d="M-13-54Q0-48 13-54" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round"/>`],
   queue: c => ['', `<path d="M26-46C62-58 74-20 62 20 58 38 50 44 46 48 48 20 44-4 24-24Z" fill="${dark(c, .1)}"/>`, `<path d="${PART}" fill="${c}"/>`],
   tresses: c => ['', '', `<path d="${PART}" fill="${c}"/>` + [-1, 1].map(s => [0, 1, 2, 3, 4].map(i => `<ellipse cx="${s * (43 + (i % 2) * 2)}" cy="${12 + i * 15}" rx="${10 - i * .7}" ry="10" fill="${i % 2 ? dark(c, .14) : c}"/>`).join('') + `<rect x="${s * 44 - 7}" y="80" width="14" height="6" rx="3" fill="#ffb81f"/>`).join('')],

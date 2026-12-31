@@ -197,6 +197,7 @@
     <string name="hair_afro">afro</string>
     <string name="hair_bob">bob</string>
     <string name="hair_long">long</string>
+    <string name="hair_long_curly">long curls</string>
     <string name="hair_bun">bun</string>
     <string name="hair_ponytail">ponytail</string>
     <string name="hair_braids">braids</string>
@@ -311,6 +312,14 @@
     <string name="lock_unavailable">First set a code or a fingerprint in the phone settings.</string>
     <string name="unlock">Unlock</string>
     <string name="unlock_prompt">Open your profiles</string>
+    <string name="update_title">Update</string>
+    <string name="update_text">Version %s. Tap to look for a newer one.</string>
+    <string name="update_checking">Searching…</string>
+    <string name="update_none">Version %s, the latest.</string>
+    <string name="update_failed">Could not check. Look at your connection, then tap to try again.</string>
+    <string name="update_found_title">Download version %s</string>
+    <string name="update_found_text">Your browser downloads the file. Open it to install it: your profiles stay.</string>
+    <string name="update_no_browser">No browser to download the update.</string>
 
     <!-- Reminders -->
     <string name="channel_birthdays">Birthdays</string>
@@ -368,6 +377,7 @@
     <string name="coat_blaze">blaze</string>
     <string name="coat_patches">patches</string>
     <string name="coat_stripes">stripes</string>
+    <string name="coat_mask">mask</string>
     <string name="fur_short">short</string>
     <string name="fur_long">long</string>
     <string name="fur_black">black</string>
@@ -380,6 +390,9 @@
     <string name="fur_white">white</string>
     <string name="eyes_amber">amber</string>
     <string name="eyes_black">black</string>
+    <string name="pet_muzzle">Muzzle</string>
+    <string name="muzzle_classic">classic</string>
+    <string name="muzzle_flat">flat</string>
     <string name="pet_mouth_happy">happy</string>
     <string name="pet_mouth_tongue">tongue</string>
     <string name="wear_collar">collar</string>

@@ -30,3 +30,7 @@ Eine Benachrichtigung 7 Tage vorher und dann am Tag selbst, gegen 9 Uhr, mit dei
 ## Trombine sperren
 
 Fragt bei jedem Öffnen nach deinem Fingerabdruck oder Handycode. Geschenkideen erscheinen dann nicht mehr in den Erinnerungen.
+
+## Update
+
+Tippe auf **Update**, um auf GitHub nach einer neueren Version zu suchen. Gibt es eine, tippe auf **herunterladen**: Dein Browser holt die Datei, und du öffnest sie, um sie zu installieren. Deine Profile bleiben. Trombine prüft nie von selbst.

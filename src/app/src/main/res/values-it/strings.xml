@@ -198,6 +198,7 @@
     <string name="hair_afro">afro</string>
     <string name="hair_bob">caschetto</string>
     <string name="hair_long">lunghi</string>
+    <string name="hair_long_curly">ricci lunghi</string>
     <string name="hair_bun">chignon</string>
     <string name="hair_ponytail">coda</string>
     <string name="hair_braids">trecce</string>
@@ -313,6 +314,14 @@
     <string name="lock_unavailable">Imposta prima un codice o un’impronta nelle impostazioni del telefono.</string>
     <string name="unlock">Sblocca</string>
     <string name="unlock_prompt">Apri le tue schede</string>
+    <string name="update_title">Aggiornamento</string>
+    <string name="update_text">Versione %s. Tocca per cercarne una più recente.</string>
+    <string name="update_checking">Ricerca…</string>
+    <string name="update_none">Versione %s, la più recente.</string>
+    <string name="update_failed">Impossibile verificare. Controlla la connessione, poi tocca per riprovare.</string>
+    <string name="update_found_title">Scarica la versione %s</string>
+    <string name="update_found_text">Il browser scarica il file. Aprilo per installarlo: le tue schede restano.</string>
+    <string name="update_no_browser">Nessun browser per scaricare l’aggiornamento.</string>
 
     <!-- Reminders -->
     <string name="channel_birthdays">Compleanni</string>
@@ -370,6 +379,7 @@
     <string name="coat_blaze">lista</string>
     <string name="coat_patches">macchie</string>
     <string name="coat_stripes">strisce</string>
+    <string name="coat_mask">maschera</string>
     <string name="fur_short">corto</string>
     <string name="fur_long">lungo</string>
     <string name="fur_black">nero</string>
@@ -382,6 +392,9 @@
     <string name="fur_white">bianco</string>
     <string name="eyes_amber">ambra</string>
     <string name="eyes_black">neri</string>
+    <string name="pet_muzzle">Muso</string>
+    <string name="muzzle_classic">classico</string>
+    <string name="muzzle_flat">schiacciato</string>
     <string name="pet_mouth_happy">felice</string>
     <string name="pet_mouth_tongue">lingua</string>
     <string name="wear_collar">collare</string>

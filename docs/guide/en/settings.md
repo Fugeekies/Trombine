@@ -30,3 +30,7 @@ A notification 7 days before, then on the day, at about 9 am, with your gift ide
 ## Lock Trombine
 
 Asks for your fingerprint or phone code each time you open the app. Gift ideas then no longer show in reminders.
+
+## Update
+
+Tap **Update** to look for a newer version on GitHub. If there is one, tap **Download**: your browser gets the file, and you open it to install it. Your profiles stay. Trombine never checks by itself.

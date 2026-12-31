@@ -198,6 +198,7 @@
     <string name="hair_afro">afro</string>
     <string name="hair_bob">carré</string>
     <string name="hair_long">long</string>
+    <string name="hair_long_curly">long bouclé</string>
     <string name="hair_bun">chignon</string>
     <string name="hair_ponytail">queue</string>
     <string name="hair_braids">tresses</string>
@@ -313,6 +314,14 @@
     <string name="lock_unavailable">Choisis d’abord un code ou une empreinte dans les réglages du téléphone.</string>
     <string name="unlock">Déverrouiller</string>
     <string name="unlock_prompt">Ouvre tes fiches</string>
+    <string name="update_title">Mise à jour</string>
+    <string name="update_text">Version %s. Touche pour en chercher une plus récente.</string>
+    <string name="update_checking">Recherche…</string>
+    <string name="update_none">Version %s, la plus récente.</string>
+    <string name="update_failed">Impossible de vérifier. Regarde ta connexion, puis touche pour réessayer.</string>
+    <string name="update_found_title">Télécharger la version %s</string>
+    <string name="update_found_text">Ton navigateur télécharge le fichier. Ouvre-le pour l’installer : tes fiches restent.</string>
+    <string name="update_no_browser">Aucun navigateur pour télécharger la mise à jour.</string>
 
     <!-- Rappels -->
     <string name="channel_birthdays">Anniversaires</string>
@@ -370,6 +379,7 @@
     <string name="coat_blaze">flamme</string>
     <string name="coat_patches">taches</string>
     <string name="coat_stripes">rayures</string>
+    <string name="coat_mask">masque</string>
     <string name="fur_short">court</string>
     <string name="fur_long">long</string>
     <string name="fur_black">noir</string>
@@ -382,6 +392,9 @@
     <string name="fur_white">blanc</string>
     <string name="eyes_amber">ambre</string>
     <string name="eyes_black">noirs</string>
+    <string name="pet_muzzle">Museau</string>
+    <string name="muzzle_classic">classique</string>
+    <string name="muzzle_flat">écrasé</string>
     <string name="pet_mouth_happy">content</string>
     <string name="pet_mouth_tongue">langue</string>
     <string name="wear_collar">collier</string>

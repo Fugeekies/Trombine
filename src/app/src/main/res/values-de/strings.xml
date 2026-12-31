@@ -195,6 +195,7 @@
     <string name="hair_afro">Afro</string>
     <string name="hair_bob">Bob</string>
     <string name="hair_long">lang</string>
+    <string name="hair_long_curly">lange Locken</string>
     <string name="hair_bun">Dutt</string>
     <string name="hair_ponytail">Zopf</string>
     <string name="hair_braids">geflochten</string>
@@ -309,6 +310,14 @@
     <string name="lock_unavailable">Richte zuerst einen Code oder Fingerabdruck in den Handyeinstellungen ein.</string>
     <string name="unlock">Entsperren</string>
     <string name="unlock_prompt">Öffne deine Profile</string>
+    <string name="update_title">Update</string>
+    <string name="update_text">Version %s. Tippe, um nach einer neueren zu suchen.</string>
+    <string name="update_checking">Suche läuft…</string>
+    <string name="update_none">Version %s, die neueste.</string>
+    <string name="update_failed">Prüfung nicht möglich. Sieh nach deiner Verbindung und tippe, um es erneut zu versuchen.</string>
+    <string name="update_found_title">Version %s herunterladen</string>
+    <string name="update_found_text">Dein Browser lädt die Datei. Öffne sie, um sie zu installieren: Deine Profile bleiben.</string>
+    <string name="update_no_browser">Kein Browser zum Herunterladen des Updates.</string>
 
     <!-- Reminders -->
     <string name="channel_birthdays">Geburtstage</string>
@@ -366,6 +375,7 @@
     <string name="coat_blaze">Blesse</string>
     <string name="coat_patches">Flecken</string>
     <string name="coat_stripes">Streifen</string>
+    <string name="coat_mask">Maske</string>
     <string name="fur_short">kurz</string>
     <string name="fur_long">lang</string>
     <string name="fur_black">schwarz</string>
@@ -378,6 +388,9 @@
     <string name="fur_white">weiß</string>
     <string name="eyes_amber">bernsteinfarbene</string>
     <string name="eyes_black">schwarze</string>
+    <string name="pet_muzzle">Schnauze</string>
+    <string name="muzzle_classic">normal</string>
+    <string name="muzzle_flat">platt</string>
     <string name="pet_mouth_happy">fröhlich</string>
     <string name="pet_mouth_tongue">Zunge</string>
     <string name="wear_collar">Halsband</string>

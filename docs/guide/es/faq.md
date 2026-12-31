@@ -4,7 +4,7 @@
 
 ## ¿Dónde están mis fichas?
 
-Solo en tu teléfono. Trombine no tiene permiso para acceder a Internet y no forma parte de la copia automática de Google.
+Solo en tu teléfono. Trombine solo se conecta a Internet para buscar una actualización, cuando lo pides en los [ajustes](settings.md#actualización), y no envía nada de tus fichas. No forma parte de la copia automática de Google.
 
 ## ¿Cómo cambio de teléfono?
 

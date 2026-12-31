@@ -30,3 +30,7 @@ Una notificación 7 días antes y otra el mismo día, hacia las 9, con tus ideas
 ## Bloquear Trombine
 
 Pide tu huella o el código del teléfono cada vez que la abres. Las ideas de regalo dejan entonces de aparecer en los avisos.
+
+## Actualización
+
+Toca **Actualización** para buscar una versión más reciente en GitHub. Si la hay, toca **Descargar**: tu navegador baja el archivo y lo abres para instalarlo. Tus fichas se quedan. Trombine nunca lo comprueba por su cuenta.

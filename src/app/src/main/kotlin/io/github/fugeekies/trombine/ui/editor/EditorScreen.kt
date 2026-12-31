@@ -141,7 +141,10 @@ private fun PetOptions(tab: EditorTab, pet: PetLook, onLook: (PetLook) -> Unit, 
             if (pet.coat.hasSecondColor) Swatches(R.string.second_color, FurColor.entries, pet.secondColor) { onLook(pet.copy(secondColor = it)) }
         }
         EditorTab.EYES -> Swatches(R.string.group_eyes, PetEyeColor.entries, pet.eyes) { onLook(pet.copy(eyes = it)) }
-        EditorTab.HEAD -> Tiles(R.string.group_mouth, PetMouth.entries, pet.mouth, { pet.copy(mouth = it) }, onLook)
+        EditorTab.HEAD -> {
+            if (pet.species.muzzles.size > 1) Tiles(R.string.pet_muzzle, pet.species.muzzles, pet.muzzle, { pet.copy(muzzle = it) }, onLook)
+            Tiles(R.string.group_mouth, PetMouth.entries, pet.mouth, { pet.copy(mouth = it) }, onLook)
+        }
         EditorTab.WEAR -> {
             Tiles(R.string.pet_accessory, PetWear.entries, pet.wear, { pet.copy(wear = it) }, onLook)
             if (pet.wear != PetWear.NONE) Swatches(R.string.group_color, ClothColor.entries, pet.wearColor) { onLook(pet.copy(wearColor = it)) }

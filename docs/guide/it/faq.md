@@ -4,7 +4,7 @@
 
 ## Dove sono le mie schede?
 
-Solo sul tuo telefono. Trombine non ha il permesso di accedere a Internet e non fa parte del backup automatico di Google.
+Solo sul tuo telefono. Trombine va su Internet solo per cercare un aggiornamento, quando lo chiedi nelle [impostazioni](settings.md#aggiornamento), e non invia nulla delle tue schede. Non fa parte del backup automatico di Google.
 
 ## Come cambio telefono?
 
