@@ -14,6 +14,28 @@ fun Birthday.dateText(resources: Resources): String {
     return resources.getString(if (day == 1) R.string.birthday_date_first else R.string.birthday_date, day, month)
 }
 
+/** "12 août 2019", "août 2019", "été 2019" or "2019". */
+fun MomentDate.dateText(resources: Resources): String {
+    val month = this.month
+    val day = this.day
+    val season = this.season
+    val start = when {
+        season != null -> resources.getString(season.label())
+        month == null -> return year.toString()
+        day == null -> java.time.Month.of(month).getDisplayName(TextStyle.FULL, Locale.forLanguageTag(resources.getString(R.string.language_tag)))
+        else -> Birthday(day, month, year).dateText(resources)
+    }
+    return resources.getString(R.string.moment_date, start, year)
+}
+
+@StringRes
+fun Season.label(): Int = when (this) {
+    Season.SPRING -> R.string.season_spring
+    Season.SUMMER -> R.string.season_summer
+    Season.AUTUMN -> R.string.season_autumn
+    Season.WINTER -> R.string.season_winter
+}
+
 fun inDays(resources: Resources, days: Int): String = when (days) {
     0 -> resources.getString(R.string.today)
     1 -> resources.getString(R.string.tomorrow)

@@ -10,12 +10,15 @@ import io.github.fugeekies.trombine.domain.Friend
 import io.github.fugeekies.trombine.domain.FriendRepository
 import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.domain.Look
+import io.github.fugeekies.trombine.domain.Moment
 import io.github.fugeekies.trombine.domain.PetLook
 import io.github.fugeekies.trombine.domain.Portrait
 import io.github.fugeekies.trombine.domain.link
 import io.github.fugeekies.trombine.domain.me
 import io.github.fugeekies.trombine.domain.nextCardColor
+import io.github.fugeekies.trombine.domain.withMoment
 import io.github.fugeekies.trombine.domain.without
+import io.github.fugeekies.trombine.domain.withoutMoment
 import io.github.fugeekies.trombine.ui.sheet.IdentityForm
 import java.io.IOException
 import java.util.UUID
@@ -188,6 +191,17 @@ class TrombineViewModel(
         val list = friends ?: return
         val next = list.link(id, otherId, kinds)
         if (next != list) replaceAll(next)
+    }
+
+    /** An important date, on the sheets of [friendIds]. */
+    fun saveMoment(moment: Moment, friendIds: List<String>) {
+        val list = friends ?: return
+        val next = list.withMoment(moment, friendIds)
+        if (next != list) replaceAll(next)
+    }
+
+    fun deleteMoment(id: String) {
+        friends?.let { replaceAll(it.withoutMoment(id)) }
     }
 
     fun setLook(look: Portrait) {

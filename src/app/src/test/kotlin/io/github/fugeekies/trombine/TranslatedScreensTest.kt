@@ -68,7 +68,7 @@ class TranslatedScreensTest(private val language: String) {
     }
 
     @Test fun screens() {
-        val model = TrombineViewModel(MemoryRepository(EVERYONE.map { it.translated() }), Dispatchers.Unconfined)
+        val model = TrombineViewModel(MemoryRepository(WITH_DATES.map { it.translated() }), Dispatchers.Unconfined)
         var folders by mutableStateOf(false)
         compose.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions(reminders = true, folders = folders)) } }
         shoot("home")
@@ -83,6 +83,11 @@ class TranslatedScreensTest(private val language: String) {
         shoot("sheet")
         tap(R.string.category_contact)
         shoot("contact")
+        tap(R.string.category_dates)
+        shoot("dates")
+        tap(R.string.add_moment)
+        shoot("new-date")
+        compose.onNodeWithContentDescription(text(R.string.close)).performClick()
         tap(R.string.kind_allergy)
         shoot("allergies")
         folders = true
@@ -176,6 +181,7 @@ class TranslatedScreensTest(private val language: String) {
             nickname = NOTES[nickname]?.get(index) ?: nickname,
             breed = NOTES[breed]?.get(index) ?: breed,
             details = details.map { it.copy(text = NOTES[it.text]?.get(index) ?: it.text) },
+            moments = moments.map { it.copy(title = NOTES[it.title]?.get(index) ?: it.title) },
         )
     }
 
@@ -184,6 +190,10 @@ class TranslatedScreensTest(private val language: String) {
 
         /** The invented notes of Samples.kt, in the other languages. */
         private val NOTES = mapOf(
+            "Vacances en Corse" to listOf("Holiday in Corsica", "Urlaub auf Korsika", "Vacanza in Corsica", "Vacaciones en Córcega"),
+            "Première rencontre" to listOf("First meeting", "Kennenlernen", "Primo incontro", "Primer encuentro"),
+            "Premier marathon" to listOf("First marathon", "Erster Marathon", "Prima maratona", "Primer maratón"),
+            "Emménagement" to listOf("Moving in together", "Zusammenziehen", "Convivenza", "Mudanza"),
             "Le Grand" to listOf("Big M", "Der Lange", "Il Lungo", "El Largo"),
             "Arachides" to listOf("Peanuts", "Erdnüsse", "Arachidi", "Cacahuetes"),
             "Poils de chat" to listOf("Cat hair", "Katzenhaare", "Peli di gatto", "Pelo de gato"),

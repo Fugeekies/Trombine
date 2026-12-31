@@ -102,12 +102,33 @@
     <string name="category_sizes">Taglie</string>
     <string name="category_gifts">Regali</string>
     <string name="category_notes">Note</string>
+    <string name="category_dates">Date</string>
     <string name="category_contact">Contatti</string>
     <string name="nothing_yet">Ancora niente.</string>
     <string name="back_to_sheet">Torna alla scheda</string>
     <string name="call">Chiama</string>
     <string name="directions">Indicazioni</string>
     <string name="no_app">Nessuna app del telefono può farlo.</string>
+
+    <!-- Date importanti -->
+    <string name="moments_title">Date importanti</string>
+    <string name="moments_empty">Ancora niente. Annota il vostro primo incontro, una vacanza insieme…</string>
+    <string name="add_moment">Aggiungi una data</string>
+    <string name="moment_title">Data importante</string>
+    <string name="moment_label">Cosa è successo</string>
+    <string name="moment_hint">Primo incontro, vacanze…</string>
+    <string name="moment_help">Solo l’anno è obbligatorio. Un giorno richiede anche il mese.</string>
+    <string name="moment_who">Con chi?</string>
+    <string name="moment_with">Con %s</string>
+    <string name="delete_moment">Elimina questa data</string>
+    <string name="delete_moment_title">Eliminare questa data?</string>
+    <string name="delete_moment_alone">È definitivo.</string>
+    <string name="delete_moment_text">È condivisa con %s: sparirà da tutte le schede.</string>
+    <string name="moment_date">%1$s %2$d</string>
+    <string name="season_spring">primavera</string>
+    <string name="season_summer">estate</string>
+    <string name="season_autumn">autunno</string>
+    <string name="season_winter">inverno</string>
 
     <!-- Links between friends -->
     <string name="links_title">Legami</string>

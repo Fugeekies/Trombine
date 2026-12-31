@@ -99,7 +99,7 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
 private fun Friend.linkWith(id: String?, group: LinkGroup): LinkKind? = links.find { it.friendId == id && it.kind.group == group }?.kind
 
 /** The user finds themselves as "Me", first in the row. */
-private fun Friend.tileName(resources: Resources): String = if (me) resources.getString(R.string.me) else displayName(resources)
+internal fun Friend.tileName(resources: Resources): String = if (me) resources.getString(R.string.me) else displayName(resources)
 
 @Composable
 private fun FriendTile(friend: Friend, selected: Boolean, onSelect: () -> Unit) {

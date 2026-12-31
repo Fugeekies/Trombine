@@ -100,12 +100,33 @@
     <string name="category_sizes">Größen</string>
     <string name="category_gifts">Geschenke</string>
     <string name="category_notes">Notizen</string>
+    <string name="category_dates">Momente</string>
     <string name="category_contact">Kontakt</string>
     <string name="nothing_yet">Noch nichts.</string>
     <string name="back_to_sheet">Zurück zum Profil</string>
     <string name="call">Anrufen</string>
     <string name="directions">Route</string>
     <string name="no_app">Keine App auf diesem Handy kann das.</string>
+
+    <!-- Wichtige Momente -->
+    <string name="moments_title">Wichtige Momente</string>
+    <string name="moments_empty">Noch nichts. Notiere euer Kennenlernen, einen gemeinsamen Urlaub…</string>
+    <string name="add_moment">Moment hinzufügen</string>
+    <string name="moment_title">Wichtiger Moment</string>
+    <string name="moment_label">Was passiert ist</string>
+    <string name="moment_hint">Kennenlernen, Urlaub…</string>
+    <string name="moment_help">Nur das Jahr ist nötig. Zu einem Tag gehört auch ein Monat.</string>
+    <string name="moment_who">Wer war dabei?</string>
+    <string name="moment_with">Mit %s</string>
+    <string name="delete_moment">Diesen Moment löschen</string>
+    <string name="delete_moment_title">Diesen Moment löschen?</string>
+    <string name="delete_moment_alone">Das ist endgültig.</string>
+    <string name="delete_moment_text">Er ist mit %s geteilt und verschwindet aus allen Profilen.</string>
+    <string name="moment_date">%1$s %2$d</string>
+    <string name="season_spring">Frühling</string>
+    <string name="season_summer">Sommer</string>
+    <string name="season_autumn">Herbst</string>
+    <string name="season_winter">Winter</string>
 
     <!-- Links between friends -->
     <string name="links_title">Verbindungen</string>

@@ -2,6 +2,7 @@ package io.github.fugeekies.trombine.ui.sheet
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -12,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,14 +24,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.inOrder
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 import java.time.LocalDate
@@ -37,12 +44,14 @@ import java.time.LocalDate
 /** Room at the bottom of a page for the "Noter un détail" button. */
 private val BUTTON_ROOM = 100.dp
 private val CLIPS = 24.dp
+private val TAB_GAP = 2.dp
+private val SMALLEST_TAB = 9.sp
 
 /** One category at a time, chosen by its coloured tab. The tabs stay in sight when the page is scrolled. */
 @Composable
 fun TabbedSheet(
     friend: Friend, friends: List<Friend>, today: LocalDate, selected: Category, actions: HeaderActions,
-    onSelect: (Category) -> Unit, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit,
+    onSelect: (Category) -> Unit, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit, onMoment: (String) -> Unit,
 ) {
     val card = friend.card.color
     val list = key(friend.id) { rememberLazyListState() }
@@ -50,17 +59,36 @@ fun TabbedSheet(
     LazyColumn(Modifier.fillMaxSize().twoColours(card, selected.paper), list) {
         item { SheetHeader(friend, friends, today, actions, under = 10.dp, clips = CLIPS) }
         stickyHeader {
-            Row(
-                Modifier.fillMaxWidth().background(if (stuck) card else Color.Transparent).selectableGroup().height(58.dp).padding(horizontal = 4.dp),
-                Arrangement.spacedBy(2.dp), Alignment.Bottom,
-            ) { Category.all(friend.isPet).forEach { TabFlap(it, it == selected, card, Modifier.weight(1f)) { onSelect(it) } } }
+            BoxWithConstraints(Modifier.fillMaxWidth().background(if (stuck) card else Color.Transparent)) {
+                val categories = Category.all(friend.isPet)
+                // As wide as their names need: seven equal tabs would leave no room for "Allergies".
+                val names = tabWidths(categories, 13.sp)
+                val fits = tabWidths(categories, SMALLEST_TAB).reduce(Dp::plus) + (TAB_GAP + 2.dp) * categories.size + 8.dp <= maxWidth
+                // In a very large text they do not fit: the row slides instead of cutting them.
+                Row(
+                    (if (fits) Modifier.fillMaxWidth() else Modifier.horizontalScroll(rememberScrollState())).selectableGroup().height(58.dp).padding(horizontal = 4.dp),
+                    Arrangement.spacedBy(TAB_GAP), Alignment.Bottom,
+                ) {
+                    categories.forEachIndexed { i, category ->
+                        TabFlap(category, category == selected, card, if (fits) Modifier.weight(names[i].value) else Modifier.width(names[i] + 16.dp)) { onSelect(category) }
+                    }
+                }
+            }
         }
         item {
             Column(Modifier.fillMaxWidth().background(selected.paper).heightIn(min = 300.dp).padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = BUTTON_ROOM)) {
-                DetailList(friend, selected, onChange, onEdit)
+                if (selected == Category.DATES) MomentList(friend, friends, onMoment) else DetailList(friend, selected, onChange, onEdit)
             }
         }
     }
+}
+
+/** The room taken by each name, in bold. */
+@Composable
+private fun tabWidths(categories: List<Category>, size: TextUnit): List<Dp> {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.copy(fontSize = size, fontWeight = FontWeight.Bold)
+    return with(LocalDensity.current) { categories.map { measurer.measure(stringResource(it.label), style).size.width.toDp() } }
 }
 
 @Composable
@@ -73,7 +101,7 @@ private fun TabFlap(category: Category, selected: Boolean, card: Color, modifier
         ) {
             Text(
                 stringResource(category.label), color = if (selected) Palette.Ink else Palette.Muted, fontWeight = FontWeight.Bold, maxLines = 1,
-                autoSize = TextAutoSize.StepBased(9.sp, if (selected) 14.sp else 13.sp, .5.sp),
+                autoSize = TextAutoSize.StepBased(SMALLEST_TAB, if (selected) 14.sp else 13.sp, .5.sp),
             )
         }
         PaperClip(category.clip, if (selected) 26.dp else 20.dp, Modifier.align(Alignment.TopCenter).offset(y = if (selected) (-28).dp else (-22).dp))
@@ -105,7 +133,7 @@ fun FolderSheet(friend: Friend, friends: List<Friend>, today: LocalDate, actions
 private fun FolderTile(friend: Friend, category: Category, modifier: Modifier, onOpen: () -> Unit) {
     val kinds = category.kinds(friend.isPet)
     // What is still to be known first: a gift already given is no longer an idea.
-    val texts = friend.details.filter { it.kind in kinds && !it.done }.sortedBy { kinds.indexOf(it.kind) }.map { it.text }
+    val texts = if (category == Category.DATES) friend.moments.inOrder().map { it.title } else friend.details.filter { it.kind in kinds && !it.done }.sortedBy { kinds.indexOf(it.kind) }.map { it.text }
     Box(modifier.fillMaxHeight()) {
         Column(
             Modifier.fillMaxWidth().fillMaxHeight().heightIn(min = 116.dp).clip(RoundedCornerShape(20.dp)).background(category.paper)
@@ -129,7 +157,10 @@ private fun FolderTile(friend: Friend, category: Category, modifier: Modifier, o
 
 /** A folder, opened over the whole sheet. */
 @Composable
-fun OpenFolder(friend: Friend, category: Category, onBack: () -> Unit, onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit) {
+fun OpenFolder(
+    friend: Friend, friends: List<Friend>, category: Category, onBack: () -> Unit,
+    onChange: ((Friend) -> Friend) -> Unit, onEdit: (Int) -> Unit, onMoment: (String) -> Unit,
+) {
     Column(Modifier.fillMaxSize().background(category.paper)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             RoundButton(Glyph.BACK, stringResource(R.string.back_to_sheet), onBack)
@@ -138,7 +169,7 @@ fun OpenFolder(friend: Friend, category: Category, onBack: () -> Unit, onChange:
             Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(52.dp, 54.dp))
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = BUTTON_ROOM)) {
-            DetailList(friend, category, onChange, onEdit)
+            if (category == Category.DATES) MomentList(friend, friends, onMoment) else DetailList(friend, category, onChange, onEdit)
         }
     }
 }

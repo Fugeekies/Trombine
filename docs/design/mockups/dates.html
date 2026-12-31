@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les dates importantes dans Trombine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#ffd23f;color:#221a3d;color-scheme:light;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:36px 16px 60px}h1,h2{font-family:Fredoka,Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}main>p,.txt p{margin:10px 0;max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:44px 28px;margin-top:34px}.trio>section{display:grid;justify-items:center;align-content:start;gap:16px}.txt{width:min(384px,100%);min-height:124px}.dev{width:min(384px,100%)}
+.fx{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:var(--c)}
+.tp{display:flex;gap:10px;padding:8px 18px 0;flex:none}.tp .rd:nth-child(2){margin-left:auto}
+.wh{display:flex;height:236px;padding:0 18px;flex:none;overflow:hidden}.wh>div{flex:1;padding-top:22px}.wh>i{width:160px;margin:-14px -4px 0 0;flex:none}.scr .wh h3{font-size:42px;margin-bottom:4px}.scr .wh p{margin-bottom:8px;line-height:1.3}
+.tb{display:flex;gap:2px;padding:34px 4px 0;flex:none;margin-top:-34px;position:relative;z-index:2}.scr .tb button{height:52px;border-radius:16px 16px 0 0;text-align:center;font-weight:700;font-size:12px;position:relative;opacity:.72;padding-top:12px}.scr .tb .on{opacity:1;height:58px;margin-top:-6px;font-size:13px;padding-top:16px}.scr .tb svg.clip{left:50%;margin-left:-10px;width:20px;top:-22px}.scr .tb .on svg.clip{width:26px;margin-left:-13px;top:-28px}
+.pp{flex:1 0 auto;padding:22px 18px 96px;min-height:300px}.pp h4{margin:0 0 8px}
+.scr .mo{display:flex;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.75);border-radius:18px;padding:11px 13px;margin-bottom:8px}.mo span{flex:1}.mo em{font-size:14px;color:#5a5275}.mo b{display:block;font-weight:600}
+.fc{display:flex}.scr .fc i{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #fff}.fc i+i{margin-left:-10px}
+.fo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:44px 16px 96px;background:#fff;border-radius:30px 30px 0 0;margin-top:-18px;flex:1 0 auto;align-content:start}
+.scr .fo button{border-radius:20px;padding:20px 14px 12px;height:116px;position:relative;display:flex;flex-direction:column}.scr .fo svg.clip{left:14px;top:-16px;width:22px}.fo b{font:600 18px/1.2 Fredoka,sans-serif;display:flex;justify-content:space-between}.fo b span{font:700 14px/22px Figtree,sans-serif;background:#fff;border-radius:11px;padding:0 9px}.scr .fo em{font-size:14px;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.oh{display:flex;align-items:center;gap:12px;padding:10px 18px 14px;flex:none}.oh h3{flex:1}.scr .oh svg.clip{position:static;width:26px}.scr .fab{z-index:3}
+.pn{position:absolute;inset:auto 0 0;z-index:4;background:#fff;border-radius:30px 30px 0 0;padding:14px 18px 24px;box-shadow:0 -12px 40px rgba(34,26,61,.28);display:grid;gap:12px}.pn .ti{display:flex;align-items:center;gap:10px}.pn .ti h3{flex:1;font-size:22px}
+.scr .pn input{height:48px;border:0;border-radius:24px;background:#efeaf9;padding:0 18px;width:100%}.d3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}.pn small{color:#5a5275;font-size:14px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.scr .ch button{min-height:44px;border-radius:14px;padding:6px 12px;font-weight:600;font-size:15px;background:#ffd9b8}.scr .ch .on,.scr .wt .on{box-shadow:inset 0 0 0 3px #221a3d}
+.wt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.scr .wt button{width:76px;flex:none;border-radius:18px;padding:6px 3px 3px;text-align:center;font-weight:700;font-size:14px}.wt svg{height:54px}.pn .pill{justify-self:end}
+</style></head><body><main>
+<h1>Les dates importantes</h1>
+<p>Une date se note une fois, avec ceux qui y étaient, et se voit sur chacune de leurs fiches. Elle peut être incomplète : un mois, une saison ou seulement l'année. Choix du 31/12/2026. Les amis et leurs souvenirs sont inventés.</p>
+<div class="trio">
+<section><div class="txt"><h2>1. En onglets</h2><p>Un onglet « Dates », de la plus ancienne à la plus récente. Touche une date pour la modifier.</p></div><div class="dev" id="A"></div></section>
+<section><div class="txt"><h2>2. En pochettes</h2><p>Une pochette de plus, avec l'aperçu des titres. Touche-la pour l'ouvrir.</p></div><div class="dev" id="B"></div></section>
+<section><div class="txt"><h2>3. Noter une date</h2><p>Seule l'année est obligatoire. Une saison remplace le jour et le mois.</p></div><div class="dev" id="C"></div></section>
+</div>
+</main>
+<script src="avatar.js"></script><script src="app.js"></script><script>
+{
+  const SEASONS = ['Printemps', 'Été', 'Automne', 'Hiver'], PAPER = '#ffd9b8', CLIP = '#d95f02';
+  // [year, month, day, season, title, who]
+  let dates = [
+    { y: 2017, m: 9, d: 4, t: 'Première rencontre, au cours de poterie', who: ['ines', 'awa'] },
+    { y: 2019, s: 1, t: 'Vacances en Corse', who: ['ines', 'malo', 'awa'] },
+    { y: 2021, m: 5, t: 'Emménagement avec Malo', who: ['ines', 'malo'] },
+    { y: 2024, t: 'Premier marathon', who: ['ines'] },
+  ];
+  const G = [['Goûts', '#ffe9a8', '#e09a00', ['mange', 'evite', 'loisir', 'couleur']], ['Allergies', '#ffd9d5', '#c9241a', ['allergie']], ['Tailles', '#ddd2ff', '#7a4be0', ['taille']], ['Cadeaux', '#ffd0df', '#e0488b', ['cadeau']], ['Notes', '#d3e8fd', '#3d5af1', ['note']], ['Dates', PAPER, CLIP], ['Contact', '#c5efda', '#128a5e', []]];
+  const by = id => FRIENDS.find(f => f.id === id), f = by('ines'), $ = id => document.getElementById(id), DATES = 5;
+  const key = x => x.y * 1e4 + (x.s != null ? [3, 6, 9, 12][x.s] : x.m || 0) * 100 + (x.d || 0);
+  const when = x => x.s != null ? `${SEASONS[x.s]} ${x.y}` : x.m ? (t => t[0].toUpperCase() + t.slice(1))(`${x.d ? `${x.d === 1 ? '1er' : x.d} ` : ''}${MONTHS[x.m - 1]} ${x.y}`) : `${x.y}`;
+  const bar = c => `<div class="bar" style="background:${c}"><span>9:41</span><span class="bat"></span></div>`;
+  const head = () => { const b = birthday(f); return `<div class="tp"><button class="rd" aria-label="Retour">${ic(I.back)}</button><button class="rd" aria-label="Modifier l’identité">${ic(I.gear)}</button><button class="pill">${ic(I.pen, 18)} Dessiner</button></div><div class="wh"><div><h3>${f.name}</h3><p>« ${f.nick} »</p><p><b>${b.text}</b><br>${b.age} ans ${inDays(b.days)}</p></div><i>${avatar(f.a)}</i></div>`; };
+  const faces = x => `<div class="fc">${x.who.filter(w => w !== f.id).slice(0, 3).map(w => `<i style="background:${by(w).bg}">${avatar(by(w).a, { crop: 'bust' })}</i>`).join('')}</div>`;
+  const list = i => i === DATES ? `<h4>Dates importantes</h4>${dates.map((x, n) => [x, n]).sort((a, b) => key(a[0]) - key(b[0])).map(([x, n]) => `<button class="mo" data-a="edit:${n}"><span><em>${when(x)}</em><b>${esc(x.t)}</b></span>${faces(x)}</button>`).join('')}`
+    : `<div class="chips">${f.info.filter(x => G[i][3].includes(x.k)).map(x => `<span style="background:rgba(255,255,255,.75)">${esc(x.t)}</span>`).join('') || 'Rien pour l’instant.'}</div>`;
+  const fab = i => `<button class="fab" data-a="${i === DATES ? 'new' : ''}">${ic(I.plus, 20)} ${i === DATES ? 'Ajouter une date' : 'Noter un détail'}</button>`;
+  const fresh = () => ({ n: null, t: '', y: '', m: '', d: '', s: null, who: ['ines'] });
+  const S = { A: DATES, B: null, e: { ...dates[1], n: 1, m: '', d: '' } };
+  const VIEW = {
+    A: () => `${bar(f.bg)}<div class="fx" style="--c:${f.bg}">${head()}<div class="tb" role="tablist">${G.map(([t, c, k], i) => `<button role="tab" aria-selected="${i === S.A}" data-a="tab:${i}" class="${i === S.A ? 'on' : ''}" style="background:${c};flex:${t.length + 2}">${clipIcon(k)}${t}</button>`).join('')}</div><div class="pp" style="background:${G[S.A][1]}">${list(S.A)}</div></div>${fab(S.A)}`,
+    B: () => S.B != null ? `${bar(G[S.B][1])}<div class="fx" style="--c:${G[S.B][1]}"><div class="oh"><button class="rd" data-a="folder:" aria-label="Retour à la fiche">${ic(I.back)}</button><h3>${G[S.B][0]}</h3>${clipIcon(G[S.B][2])}</div><div class="pp" style="padding-top:8px">${list(S.B)}</div></div>${fab(S.B)}`
+      : `${bar(f.bg)}<div class="fx" style="--c:${f.bg}">${head()}<div class="fo">${G.map(([t, c, k, ks], i) => { const it = i === DATES ? [...dates].sort((a, b) => key(a) - key(b)).map(x => x.t) : f.info.filter(x => ks.includes(x.k) && !x.ok).map(x => x.t); return `<button data-a="folder:${i}" style="background:${c}">${clipIcon(k)}<b>${t}${it.length ? `<span>${it.length}</span>` : ''}</b><em>${it.map(esc).join(', ') || 'Rien pour l’instant'}</em></button>`; }).join('')}</div></div>${fab(null)}`,
+    C: () => { const e = S.e; return `${bar(PAPER)}<div class="fx" style="--c:${PAPER}"><div class="pp">${list(DATES)}</div></div><form class="pn"><div class="ti"><h3>Date importante</h3>${e.n != null ? `<button type="button" class="rd" data-a="del" aria-label="Supprimer cette date">${ic('M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13')}</button>` : ''}<button type="button" class="rd" data-a="new" aria-label="Fermer">${ic('M6 6l12 12M18 6L6 18')}</button></div>
+      <input data-k="t" value="${esc(e.t)}" placeholder="Première rencontre, vacances…" aria-label="Titre"><div class="d3">${[['d', 'Jour'], ['m', 'Mois'], ['y', 'Année']].map(([k, t]) => `<input data-k="${k}" value="${e[k] ?? ''}" placeholder="${t}" aria-label="${t}" inputmode="numeric">`).join('')}</div>
+      <div class="ch">${SEASONS.map((t, i) => `<button type="button" data-a="season:${i}" class="${e.s === i ? 'on' : ''}" aria-pressed="${e.s === i}">${t}</button>`).join('')}</div><small>Seule l’année est obligatoire. Un jour demande aussi un mois.</small>
+      <h4>Avec qui ?</h4><div class="wt">${FRIENDS.filter(x => x !== f).map(x => `<button type="button" data-a="who:${x.id}" class="${e.who.includes(x.id) ? 'on' : ''}" aria-pressed="${e.who.includes(x.id)}" style="background:${x.bg}">${avatar(x.a, { crop: 'bust' })}${x.name}</button>`).join('')}</div><button class="pill">Enregistrer</button></form>`; },
+  };
+  const draw = () => { for (const id of 'ABC') { const el = $(id), top = el.querySelector('.fx')?.scrollTop || 0, x = el.querySelector('.wt')?.scrollLeft || 0; el.innerHTML = `<div class="scr">${VIEW[id]()}</div>`; el.querySelector('.fx').scrollTop = top; if (x) el.querySelector('.wt').scrollLeft = x; } };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const [a, x] = b.dataset.a.split(':');
+    if (a === 'tab') S.A = +x; if (a === 'folder') S.B = x === '' ? null : +x; if (a === 'new') S.e = fresh(); if (a === 'edit') S.e = { m: '', d: '', ...clone(dates[+x]), n: +x };
+    if (a === 'season') { S.e.s = S.e.s === +x ? null : +x; S.e.m = S.e.d = ''; } if (a === 'who') S.e.who = S.e.who.includes(x) ? S.e.who.filter(w => w !== x) : [...S.e.who, x];
+    if (a === 'del') { dates = dates.filter((_, n) => n !== S.e.n); S.e = fresh(); } draw(); });
+  document.addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; S.e[k] = e.target.value; if ((k === 'd' || k === 'm') && S.e.s != null) { S.e.s = null; $('C').querySelector('.ch .on')?.classList.remove('on'); } });
+  document.addEventListener('submit', e => { e.preventDefault(); const { n, t, y, m, d, s, who } = S.e; if (!t.trim() || !(+y > 0) || (d && !m)) return; const x = { t: t.trim(), y: +y, m: +m || undefined, d: +d || undefined, s: s ?? undefined, who }; if (n == null) dates.push(x); else dates[n] = x; S.e = fresh(); draw(); });
+  draw();
+}
+</script></body></html>

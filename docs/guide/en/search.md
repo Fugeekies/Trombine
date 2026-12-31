@@ -4,7 +4,7 @@
 
 ## Search
 
-The field at the top of **Friends** searches every profile: “peanuts” before a dinner, “cycling”, “green eyes”, “couple”… Accents and capitals do not matter. Allergies come first, in red.
+The field at the top of **Friends** searches every profile: “peanuts” before a dinner, “cycling”, “green eyes”, “couple”, “summer 2019”… Accents and capitals do not matter. Allergies come first, in red.
 
 ## Gifts
 

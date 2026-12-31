@@ -4,7 +4,7 @@
 
 ## Cercare
 
-Il campo in alto in **Amici** cerca in tutte le schede: «arachidi» prima di una cena, «bici», «occhi verdi», «coppia»… Accenti e maiuscole non contano. Le allergie compaiono per prime, in rosso.
+Il campo in alto in **Amici** cerca in tutte le schede: «arachidi» prima di una cena, «bici», «occhi verdi», «coppia», «estate 2019»… Accenti e maiuscole non contano. Le allergie compaiono per prime, in rosso.
 
 ## Regali
 

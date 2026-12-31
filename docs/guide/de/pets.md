@@ -24,6 +24,7 @@ Lebt es bei dir, erstelle zuerst [dein Profil](settings.md#mein-profil) und wäh
 - **Vorlieben**: was es liebt, was es nicht mag, seine Spiele.
 - **Gesundheit**: Allergien, in Rot, und Pflege.
 - **Geschenke** und **Notizen**: wie bei einem Freund.
+- **Momente**: [was ihr zusammen erlebt habt](sheet.md#wichtige-momente).
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
 Name, Rasse und Geburtstag änderst du mit dem Knopf links von **Zeichnen**. Das Sternzeichen erscheint unter dem Geburtstag.

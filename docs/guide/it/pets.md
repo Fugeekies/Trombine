@@ -24,6 +24,7 @@ Se vive con te, crea prima [la tua scheda](settings.md#la-mia-scheda), poi scegl
 - **Gusti**: cosa adora, cosa non gli piace, i suoi giochi.
 - **Salute**: le allergie, in rosso, e le cure.
 - **Regali** e **Note**: come per un amico.
+- **Date**: [i momenti vissuti insieme](sheet.md#date-importanti).
 - **Contatti**: il numero del veterinario, con **Chiama**.
 
 Il nome, la razza e il compleanno si cambiano con il pulsante a sinistra di **Disegna**. Il segno zodiacale appare sotto il compleanno.

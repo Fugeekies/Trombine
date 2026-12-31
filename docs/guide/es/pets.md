@@ -24,6 +24,7 @@ Si vive contigo, crea primero [tu ficha](settings.md#mi-ficha) y luego elige **Y
 - **Gustos**: lo que le encanta, lo que no le gusta, sus juegos.
 - **Salud**: sus alergias, en rojo, y sus cuidados.
 - **Regalos** y **Notas**: como para un amigo.
+- **Fechas**: [los momentos vividos juntos](sheet.md#fechas-importantes).
 - **Contacto**: el número del veterinario, con **Llamar**.
 
 Su nombre, su raza y su cumpleaños se cambian con el botón a la izquierda de **Dibujar**. Su signo del zodiaco aparece debajo del cumpleaños.

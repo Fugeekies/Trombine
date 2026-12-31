@@ -61,6 +61,7 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
                 open != null && model.drawing -> EditorScreen(open, model.canUndo, model::setLook, model::undo, model::randomLook, model::finishDrawing)
                 open != null -> SheetScreen(
                     open, friends, today, settings.folders, { sheetTop = it }, { change -> model.update(open.id, change) }, { id, kinds -> model.link(open.id, id, kinds) },
+                    model::saveMoment, model::deleteMoment,
                     model::openLinked, model::draw, { model.back() },
                 ) { model.delete(open.id) }
                 else -> {

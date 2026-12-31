@@ -4,7 +4,7 @@
 
 ## Buscar
 
-El campo de arriba en **Amigos** busca en todas las fichas: «cacahuetes» antes de una cena, «bici», «ojos verdes», «pareja»… Los acentos y las mayúsculas no cuentan. Las alergias salen primero, en rojo.
+El campo de arriba en **Amigos** busca en todas las fichas: «cacahuetes» antes de una cena, «bici», «ojos verdes», «pareja», «verano de 2019»… Los acentos y las mayúsculas no cuentan. Las alergias salen primero, en rojo.
 
 ## Regalos
 

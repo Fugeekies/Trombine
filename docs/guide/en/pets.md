@@ -24,6 +24,7 @@ If it lives with you, first create [your profile](settings.md#my-profile), then 
 - **Tastes**: what it loves, what it dislikes, its games.
 - **Health**: its allergies, in red, and its care.
 - **Gifts** and **Notes**: the same as for a friend.
+- **Dates**: [the moments you shared](sheet.md#important-dates).
 - **Contact**: the vet's number, with **Call**.
 
 To change its name, breed or birthday, tap the button to the left of **Draw**. Its zodiac sign appears below the birthday.

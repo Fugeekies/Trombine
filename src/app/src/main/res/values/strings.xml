@@ -102,12 +102,33 @@
     <string name="category_sizes">Sizes</string>
     <string name="category_gifts">Gifts</string>
     <string name="category_notes">Notes</string>
+    <string name="category_dates">Dates</string>
     <string name="category_contact">Contact</string>
     <string name="nothing_yet">Nothing yet.</string>
     <string name="back_to_sheet">Back to the profile</string>
     <string name="call">Call</string>
     <string name="directions">Directions</string>
     <string name="no_app">No app on this phone can do that.</string>
+
+    <!-- Important dates -->
+    <string name="moments_title">Important dates</string>
+    <string name="moments_empty">Nothing yet. Note when you first met, a holiday together…</string>
+    <string name="add_moment">Add a date</string>
+    <string name="moment_title">Important date</string>
+    <string name="moment_label">What happened</string>
+    <string name="moment_hint">First meeting, holiday…</string>
+    <string name="moment_help">Only the year is required. A day also needs a month.</string>
+    <string name="moment_who">Who was there?</string>
+    <string name="moment_with">With %s</string>
+    <string name="delete_moment">Delete this date</string>
+    <string name="delete_moment_title">Delete this date?</string>
+    <string name="delete_moment_alone">This cannot be undone.</string>
+    <string name="delete_moment_text">It is shared with %s: it will disappear from every profile.</string>
+    <string name="moment_date">%1$s %2$d</string>
+    <string name="season_spring">spring</string>
+    <string name="season_summer">summer</string>
+    <string name="season_autumn">autumn</string>
+    <string name="season_winter">winter</string>
 
     <!-- Links between friends -->
     <string name="links_title">Links</string>

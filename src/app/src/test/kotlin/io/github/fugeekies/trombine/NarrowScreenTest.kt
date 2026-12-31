@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import io.github.fugeekies.trombine.domain.LinkKind
+import io.github.fugeekies.trombine.domain.sharing
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
 import java.io.File
@@ -57,7 +58,7 @@ class NarrowScreenTest {
     @Test fun folders() = check("folders", folders = true, listOf("[Ramen, Tarte au citron, Coriandre, Escalade, Poterie, Vert sapin, Corail]")) { it.openFriend("ines") }
 
     @Test fun contact() = check("contact") { it.openFriend("ines"); tap("Contact") }
-    @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); tap("Contact") }
+    @Test fun folder() = check("folder", folders = true) { it.openFriend("ines"); compose.waitForIdle(); compose.onNodeWithText("Contact").performScrollTo(); tap("Contact") }
     @Test fun detail() = check("detail") { it.openFriend("ines"); tap("Noter un détail") }
     @Test fun links() = check("links") { it.openFriend("ines"); tap("4 liens") }
     @Test fun longNameInLinks() = check("links-long-name") { model ->
@@ -70,6 +71,9 @@ class NarrowScreenTest {
     @Test fun editor() = check("editor") { it.openFriend("ines"); it.draw() }
     @Test fun gifts() = check("gifts") { it.tab = Tab.GIFTS }
     @Test fun settings() = check("settings") { it.tab = Tab.SETTINGS }
+
+    @Test fun dates() = check("dates") { model -> model.openFriend("ines"); WITH_DATES.first().moments.forEach { model.saveMoment(it, WITH_DATES.sharing(it.id).map { friend -> friend.id }) }; tap("Dates") }
+    @Test fun newDate() = check("new-date") { it.openFriend("ines"); tap("Dates"); tap("Ajouter une date") }
 
     @Test fun pet() = check("pet") { it.openFriend("biscotte") }
     @Test fun petHealth() = check("pet-health") { it.openFriend("biscotte"); tap("Santé") }
@@ -108,12 +112,12 @@ class NarrowScreenTest {
     @Config(fontScale = 1.3f)
     @Test fun noLinkInLargeText() = check("no-link-large") { it.openFriend("jules") }
 
-    /** At these two extreme sizes, the links pill and the names of the tabs do not fit yet; the buttons and the list of links must. */
+    /** At this extreme size, the links pill does not fit yet; the buttons, the tabs and the list of links must. */
     @Config(qualifiers = "fr-w320dp-h640dp-xhdpi", fontScale = 1.3f)
     @Test fun linksOnTinyScreen() = check("links-tiny", shortened = listOf("[4 liens]")) { it.openFriend("ines"); tap("4 liens") }
 
     @Config(fontScale = 2f)
-    @Test fun sheetInHugeText() = check("sheet-huge", shortened = listOf("[Allergies]", "[Cadeaux]", "[Contact]")) { it.openFriend("malo") }
+    @Test fun sheetInHugeText() = check("sheet-huge") { it.openFriend("malo") }
 
     @Config(fontScale = 1.3f)
     @Test fun sheetInLargeText() = check("sheet-large") { it.openFriend("ines") }

@@ -63,11 +63,12 @@ Le déduire de l'anniversaire, sans rien demander de plus. Demande du 31/12/2026
 
 ### Jalon 13 — Dates importantes
 Garder les moments vécus ensemble : première rencontre, vacances de telle année. Demande du 31/12/2026.
-- [ ] **À décider :** une date partagée entre plusieurs fiches ou notée sur une seule, une date parfois incomplète (« été 2019 »), et un rappel ou non.
-- [ ] **Maquette :** la section dans la fiche, en onglets et en pochettes.
-- [ ] **Section « Dates importantes » :** ajouter, modifier et supprimer une date avec son titre, dans l'ordre du temps.
-- [ ] **Recherche et sauvegarde :** les dates sont trouvées par la recherche et gardées dans le fichier.
-- [ ] **Traductions et guide**, dans les cinq langues.
+- [x] **Choix du 31/12/2026 :** une date est partagée entre plusieurs fiches, peut être incomplète (« août 2019 », « été 2019 » ou « 2019 »), et n'a pas de rappel. « Moi » est proposé parmi les présents, sans être coché d'office.
+- [x] **Maquette :** la section dans la fiche, en onglets et en pochettes.
+- [x] **Section « Dates importantes » :** ajouter, modifier et supprimer une date avec son titre, dans l'ordre du temps.
+- [x] **Recherche et sauvegarde :** les dates sont trouvées par la recherche et gardées dans le fichier.
+- [x] **Traductions et guide**, dans les cinq langues.
+- [ ] **Essai sur un téléphone.**
 
 ### Jalon 2 — Valider l'idée
 Savoir si des gens veulent vraiment dessiner et noter leurs amis.

@@ -85,4 +85,22 @@ class FriendsFileTest {
         assertEquals(PetLook(Species.HAMSTER), read.pet)
         assertEquals(listOf(Detail(DetailKind.NOTE, "Vaccin")), read.details)
     }
+
+    @Test fun `important dates are read back, whole or not`() {
+        val dates = listOf(MomentDate(2019, 8, 12), MomentDate(2019, 8), MomentDate(2019, season = Season.WINTER), MomentDate(2019))
+        val all = dates.foldIndexed(friends) { i, list, date -> list.withMoment(Moment("m$i", "Été \"$i\"", date), listOf("f1", "f${i + 2}")) }
+        assertEquals(all, FriendsJson.read(FriendsJson.write(all)))
+        assertTrue("\"version\": 3" in FriendsJson.write(all))
+        assertEquals(friends, FriendsJson.read(FriendsJson.write(friends)))
+    }
+
+    @Test fun `what cannot be read in a date never loses its title`() {
+        fun read(date: MomentDate, old: String, new: String): Friend =
+            FriendsJson.read(FriendsJson.write(listOf(Friend("a", moments = listOf(Moment("m", "Corse", date))))).also { assertTrue(old in it) }.replace(old, new)).single()
+        assertEquals(MomentDate(2019), read(MomentDate(2019, season = Season.SUMMER), "\"summer\"", "\"later\"").moments.single().date)
+        assertEquals(MomentDate(2019, 8), read(MomentDate(2019, 8, 12), "\"day\": 12", "\"day\": 45").moments.single().date)
+        assertEquals(MomentDate(2019), read(MomentDate(2019, 8), "\"month\": 8", "\"month\": 13").moments.single().date)
+        val lost = read(MomentDate(2019), "\"year\": 2019", "\"year\": 3")
+        assertEquals(emptyList<Moment>() to listOf(Detail(DetailKind.NOTE, "Corse")), lost.moments to lost.details)
+    }
 }

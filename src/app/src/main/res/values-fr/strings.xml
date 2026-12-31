@@ -102,12 +102,33 @@
     <string name="category_sizes">Tailles</string>
     <string name="category_gifts">Cadeaux</string>
     <string name="category_notes">Notes</string>
+    <string name="category_dates">Dates</string>
     <string name="category_contact">Contact</string>
     <string name="nothing_yet">Rien pour l’instant.</string>
     <string name="back_to_sheet">Retour à la fiche</string>
     <string name="call">Appeler</string>
     <string name="directions">Itinéraire</string>
     <string name="no_app">Aucune application du téléphone ne sait faire ça.</string>
+
+    <!-- Dates importantes -->
+    <string name="moments_title">Dates importantes</string>
+    <string name="moments_empty">Rien pour l’instant. Note votre première rencontre, des vacances ensemble…</string>
+    <string name="add_moment">Ajouter une date</string>
+    <string name="moment_title">Date importante</string>
+    <string name="moment_label">Ce qui s’est passé</string>
+    <string name="moment_hint">Première rencontre, vacances…</string>
+    <string name="moment_help">Seule l’année est obligatoire. Un jour demande aussi un mois.</string>
+    <string name="moment_who">Avec qui ?</string>
+    <string name="moment_with">Avec %s</string>
+    <string name="delete_moment">Supprimer cette date</string>
+    <string name="delete_moment_title">Supprimer cette date ?</string>
+    <string name="delete_moment_alone">C’est définitif.</string>
+    <string name="delete_moment_text">Elle est partagée avec %s : elle disparaîtra de toutes les fiches.</string>
+    <string name="moment_date">%1$s %2$d</string>
+    <string name="season_spring">printemps</string>
+    <string name="season_summer">été</string>
+    <string name="season_autumn">automne</string>
+    <string name="season_winter">hiver</string>
 
     <!-- Liens entre amis -->
     <string name="links_title">Liens</string>
