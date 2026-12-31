@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
 import java.io.File
@@ -66,7 +67,8 @@ class NarrowScreenTest {
     @Test fun pet() = check("pet") { it.openFriend("biscotte") }
     @Test fun petHealth() = check("pet-health") { it.openFriend("biscotte"); tap("Santé") }
     @Test fun petFolders() = check("pet-folders", folders = true) { it.openFriend("biscotte") }
-    @Test fun petHome() = check("pet-home") { it.openFriend("popcorn"); it.link("popcorn", "yasmine", emptyList()); tap("Vit avec…"); tap("Inès") }
+    @Test fun petHome() = check("pet-home") { it.openFriend("popcorn"); it.link("popcorn", "yasmine", emptyList()); tap("Ajouter un lien"); tap("Inès") }
+    @Test fun petFamily() = check("pet-family") { it.openFriend("biscotte"); it.link("biscotte", "malo", listOf(LinkKind.PARENT, LinkKind.HUMAN)); it.link("biscotte", "pixel", listOf(LinkKind.SIBLING)); tap("2 liens") }
     @Test fun newSheet() = check("new-sheet") { compose.onNodeWithContentDescription("Ajouter").performClick() }
 
     @Config(fontScale = 1.3f)

@@ -310,8 +310,6 @@
     <string name="link_human">Vive con</string>
     <string name="link_pet">Mascota</string>
     <string name="lives_with">Vive con %s</string>
-    <string name="add_human">Vive con…</string>
-    <string name="link_home_choose">¿Con quién vive %s?</string>
     <string name="link_home">%1$s vive con %2$s</string>
     <string name="pet_tab_species">Animal</string>
     <string name="pet_tab_ears">Orejas</string>
