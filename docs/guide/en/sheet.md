@@ -21,7 +21,7 @@ Open a group and tap **Note a detail**. Tap a note to edit it, move it to anothe
 
 ## First name, nickname and birthday
 
-Tap the button to the left of **Draw**. The year of birth is optional: without it, no age is shown.
+Tap the button to the left of **Draw**. The year of birth is optional: without it, no age is shown. The zodiac sign appears by itself below the birthday.
 
 ## Delete a profile
 

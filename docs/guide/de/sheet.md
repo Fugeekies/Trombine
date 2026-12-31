@@ -21,7 +21,7 @@ Die Gruppen sind als Register angeordnet. Mappen mit Vorschau findest du in [den
 
 ## Vorname, Spitzname und Geburtstag
 
-Tippe auf die Schaltfläche links neben **Zeichnen**. Das Geburtsjahr ist freiwillig: Ohne Jahr wird kein Alter angezeigt.
+Tippe auf die Schaltfläche links neben **Zeichnen**. Das Geburtsjahr ist freiwillig: Ohne Jahr wird kein Alter angezeigt. Das Sternzeichen erscheint von selbst unter dem Geburtstag.
 
 ## Ein Profil löschen
 

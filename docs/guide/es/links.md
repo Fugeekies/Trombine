@@ -9,4 +9,6 @@ En una ficha, toca **Añadir un vínculo**, debajo del cumpleaños. Elige al ami
 
 Dos amigos pueden tener un vínculo de familia y uno de relación. El vínculo aparece solo en la otra ficha, en el sentido correcto: padre o madre en un lado, hijo o hija en el otro.
 
+Las [mascotas](pets.md) tienen los mismos vínculos, con tus amigos o entre ellas. Entre una mascota y una persona, también puedes anotar que viven juntas.
+
 Toca después el botón de los vínculos para ver la lista y abrir la ficha de alguien cercano. El lápiz edita un vínculo. La papelera lo elimina de las dos fichas, después de confirmar.

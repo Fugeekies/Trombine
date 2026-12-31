@@ -4,6 +4,20 @@
     <string name="language_tag">es</string>
     <string name="birthday_date">%1$d de %2$s</string>
     <string name="birthday_date_first">1 de %2$s</string>
+    <!-- Read aloud; only the name of the sign is written. -->
+    <string name="zodiac_sign">Signo del zodiaco: %1$s</string>
+    <string name="sign_aries">Aries</string>
+    <string name="sign_taurus">Tauro</string>
+    <string name="sign_gemini">Géminis</string>
+    <string name="sign_cancer">Cáncer</string>
+    <string name="sign_leo">Leo</string>
+    <string name="sign_virgo">Virgo</string>
+    <string name="sign_libra">Libra</string>
+    <string name="sign_scorpio">Escorpio</string>
+    <string name="sign_sagittarius">Sagitario</string>
+    <string name="sign_capricorn">Capricornio</string>
+    <string name="sign_aquarius">Acuario</string>
+    <string name="sign_pisces">Piscis</string>
 
     <string name="tab_friends">Amigos</string>
     <string name="tab_gifts">Regalos</string>
@@ -102,7 +116,7 @@
     <string name="edit_link">Editar el vínculo con %s</string>
     <string name="delete_link">Eliminar el vínculo con %s</string>
     <string name="delete_link_title">¿Eliminar el vínculo con %s?</string>
-    <string name="delete_link_text">Desaparecerá de las dos fichas. Las fichas se conservan.</string>
+    <string name="delete_link_text">Todo lo que une estas dos fichas se borrará. Las fichas se conservan.</string>
     <string name="open_sheet">Abrir la ficha</string>
     <string name="link_choose">¿Un vínculo con quién?</string>
     <string name="link_question">¿Quién es %1$s para %2$s?</string>
@@ -298,8 +312,6 @@
     <string name="link_human">Vive con</string>
     <string name="link_pet">Mascota</string>
     <string name="lives_with">Vive con %s</string>
-    <string name="add_human">Vive con…</string>
-    <string name="link_home_choose">¿Con quién vive %s?</string>
     <string name="link_home">%1$s vive con %2$s</string>
     <string name="pet_tab_species">Animal</string>
     <string name="pet_tab_ears">Orejas</string>

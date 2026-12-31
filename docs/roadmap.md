@@ -36,13 +36,6 @@ Dire à l'application qui l'utilise, pour se relier aux autres sans se créer co
 - [ ] **Mes animaux :** reliés à moi, sans me créer comme un ami.
 - [ ] **Traductions et guide**, dans les cinq langues.
 
-### Jalon 9 — Les liens des animaux comme ceux des humains
-Aujourd'hui, un animal a un seul lien possible, « Vit avec », et deux animaux ne peuvent pas être reliés. Un animal peut pourtant être l'enfant de quelqu'un, ou avoir des parents, des frères et des sœurs. Demande du 31/12/2026.
-- [ ] **Animal et humain :** tous les liens de famille et de relation, en plus de « Vit avec ».
-- [ ] **Entre animaux :** les mêmes liens, par exemple une chienne et ses chiots.
-- [ ] **Des deux côtés :** chaque lien reste visible sur les deux fiches, dans le bon sens, et les fiches existantes gardent les leurs.
-- [ ] **Traductions et guide**, dans les cinq langues.
-
 ### Jalon 10 — Créer une fiche en deux étapes
 Le nom se saisit aujourd'hui en haut de l'éditeur, entre les boutons, et il est illisible. Demande du 31/12/2026.
 - [ ] **Maquette :** la page d'identité, puis le dessin.
@@ -59,9 +52,10 @@ Supprimer un lien demande d'ouvrir sa modification, et supprimer une fiche de pa
 
 ### Jalon 12 — Signe astrologique
 Le déduire de l'anniversaire, sans rien demander de plus. Demande du 31/12/2026.
-- [ ] **Calcul :** d'après le jour et le mois, l'année n'est pas nécessaire. Rien ne s'affiche sans anniversaire.
-- [ ] **Fiche :** le signe affiché avec l'anniversaire.
-- [ ] **Traductions et guide**, dans les cinq langues.
+- [x] **Calcul :** d'après le jour et le mois, l'année n'est pas nécessaire. Rien ne s'affiche sans anniversaire.
+- [x] **Fiche :** le signe affiché avec l'anniversaire.
+- [x] **Traductions et guide**, dans les cinq langues.
+- [ ] **Essai sur un téléphone.**
 
 ### Jalon 13 — Dates importantes
 Garder les moments vécus ensemble : première rencontre, vacances de telle année. Demande du 31/12/2026.
@@ -89,6 +83,13 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 - Thème sombre.
 
 ## Terminés
+
+### Jalon 9 — Les liens des animaux comme ceux des humains — 31/12/2026 · PR [#9](https://github.com/Fugeekies/Trombine/pull/9)
+Aujourd'hui, un animal a un seul lien possible, « Vit avec », et deux animaux ne peuvent pas être reliés. Un animal peut pourtant être l'enfant de quelqu'un, ou avoir des parents, des frères et des sœurs. Demande du 31/12/2026.
+- [x] **Animal et humain :** tous les liens de famille et de relation, en plus de « Vit avec ».
+- [x] **Entre animaux :** les mêmes liens, par exemple une chienne et ses chiots.
+- [x] **Des deux côtés :** chaque lien reste visible sur les deux fiches, dans le bon sens, et les fiches existantes gardent les leurs.
+- [x] **Traductions et guide**, dans les cinq langues.
 
 ### Jalon 5 — Une fiche bien rangée — 30/12/2026 · PR [#3](https://github.com/Fugeekies/Trombine/pull/3)
 Garder une fiche lisible même avec beaucoup de notes. Choix fait sur maquette le 30/12/2026 : les onglets d'office, les pochettes en option.

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 
@@ -47,18 +48,17 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
                 }
             }
         }
+        // An animal says who it lives with, unless it is also linked to others.
+        val onlyHome = linked.all { other -> friend.links.any { it.friendId == other.id && it.kind == LinkKind.HUMAN } }
         val text = when {
-            friend.isPet -> when (linked.size) {
-                0 -> stringResource(R.string.add_human)
-                1 -> stringResource(R.string.lives_with, linked.single().displayName(LocalResources.current))
-                else -> pluralStringResource(R.plurals.lives_with_count, linked.size, linked.size)
-            }
             linked.isEmpty() -> stringResource(R.string.add_link)
+            onlyHome && linked.size == 1 -> stringResource(R.string.lives_with, linked.single().displayName(LocalResources.current))
+            onlyHome -> pluralStringResource(R.plurals.lives_with_count, linked.size, linked.size)
             else -> pluralStringResource(R.plurals.links, linked.size, linked.size)
         }
         Text(
             text,
-            lineHeight = 18.sp, fontWeight = FontWeight.Bold, maxLines = if (linked.isEmpty() || friend.isPet) 2 else 1, overflow = TextOverflow.Ellipsis,
+            lineHeight = 18.sp, fontWeight = FontWeight.Bold, maxLines = if (onlyHome) 2 else 1, overflow = TextOverflow.Ellipsis,
             autoSize = TextAutoSize.StepBased(12.sp, 14.sp, .5.sp),
         )
     }
@@ -118,7 +118,7 @@ fun LinksPanel(
             Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
         ) {
             GlyphIcon(Glyph.PLUS, 18.dp)
-            Text(stringResource(if (friend.isPet) R.string.add_human else R.string.add_link), fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.add_link), fontWeight = FontWeight.SemiBold)
         }
     }
 }

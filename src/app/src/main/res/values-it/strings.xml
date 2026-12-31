@@ -4,6 +4,20 @@
     <string name="language_tag">it</string>
     <string name="birthday_date">%1$d %2$s</string>
     <string name="birthday_date_first">1º %2$s</string>
+    <!-- Read aloud; only the name of the sign is written. -->
+    <string name="zodiac_sign">Segno zodiacale: %1$s</string>
+    <string name="sign_aries">Ariete</string>
+    <string name="sign_taurus">Toro</string>
+    <string name="sign_gemini">Gemelli</string>
+    <string name="sign_cancer">Cancro</string>
+    <string name="sign_leo">Leone</string>
+    <string name="sign_virgo">Vergine</string>
+    <string name="sign_libra">Bilancia</string>
+    <string name="sign_scorpio">Scorpione</string>
+    <string name="sign_sagittarius">Sagittario</string>
+    <string name="sign_capricorn">Capricorno</string>
+    <string name="sign_aquarius">Acquario</string>
+    <string name="sign_pisces">Pesci</string>
 
     <string name="tab_friends">Amici</string>
     <string name="tab_gifts">Regali</string>
@@ -102,7 +116,7 @@
     <string name="edit_link">Modifica il legame con %s</string>
     <string name="delete_link">Elimina il legame con %s</string>
     <string name="delete_link_title">Eliminare il legame con %s?</string>
-    <string name="delete_link_text">Sparirà da entrambe le schede. Le schede restano.</string>
+    <string name="delete_link_text">Tutto ciò che lega queste due schede sarà cancellato. Le schede restano.</string>
     <string name="open_sheet">Apri la scheda</string>
     <string name="link_choose">Un legame con chi?</string>
     <string name="link_question">Chi è %1$s per %2$s?</string>
@@ -298,8 +312,6 @@
     <string name="link_human">Vive con</string>
     <string name="link_pet">Animale</string>
     <string name="lives_with">Vive con %s</string>
-    <string name="add_human">Vive con…</string>
-    <string name="link_home_choose">Con chi vive %s?</string>
     <string name="link_home">%1$s vive con %2$s</string>
     <string name="pet_tab_species">Animale</string>
     <string name="pet_tab_ears">Orecchie</string>

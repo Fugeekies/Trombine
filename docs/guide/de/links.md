@@ -9,4 +9,6 @@ Tippe in einem Profil unter dem Geburtstag auf **Verbindung hinzufügen**. Wähl
 
 Zwei Freunde können eine familiäre Verbindung und eine Beziehung haben. Die Verbindung erscheint von selbst auch im anderen Profil, in der richtigen Richtung: Elternteil auf der einen Seite, Kind auf der anderen.
 
+[Tiere](pets.md) haben dieselben Verbindungen, mit deinen Freunden oder untereinander. Zwischen einem Tier und einer Person kannst du auch notieren, dass sie zusammenleben.
+
 Tippe danach auf die Schaltfläche mit den Verbindungen, um die Liste zu sehen und ein verbundenes Profil zu öffnen. Mit dem Stift änderst du eine Verbindung. Mit dem Papierkorb löschst du sie nach einer Bestätigung aus beiden Profilen.

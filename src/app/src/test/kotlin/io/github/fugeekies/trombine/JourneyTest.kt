@@ -188,16 +188,31 @@ class JourneyTest {
         button("Supprimer le lien avec Awa").assertExists()
     }
 
-    @Test fun `delete the only link of an animal`() {
-        start(EVERYONE)
+    @Test fun `delete every link of an animal with a person at once`() {
+        start(EVERYONE.link("biscotte", "malo", listOf(LinkKind.PARENT, LinkKind.CLOSE_FRIENDS, LinkKind.HUMAN)))
+        val others = saved("malo").links.filter { it.friendId != "biscotte" }
         compose.runOnIdle { model.openFriend("biscotte") }
         text("Vit avec Malo").performClick()
-        button("Supprimer le lien avec Malo").performClick()
+        text("Parent, amis très proches, vit avec").assertExists()
+        button("Supprimer le lien avec Malo").performScrollTo().performClick()
+        text("Tout ce qui relie ces deux fiches sera effacé. Les fiches elles-mêmes sont gardées.").assertIsDisplayed()
         text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(emptyList<Link>(), saved("biscotte").links)
-        assertFalse(saved("malo").links.any { it.friendId == "biscotte" })
-        text("Vit avec…").assertIsDisplayed()
+        assertEquals(others, saved("malo").links)
+        text("Ajouter un lien").assertIsDisplayed()
+    }
+
+    @Test fun `delete a link between two animals`() {
+        start(EVERYONE.link("pixel", "caramel", listOf(LinkKind.CHILD)))
+        compose.runOnIdle { model.openFriend("pixel") }
+        text("2 liens").performClick()
+        button("Supprimer le lien avec Caramel").performScrollTo().performClick()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("ines", LinkKind.HUMAN)), saved("pixel").links)
+        assertFalse(saved("caramel").links.any { it.friendId == "pixel" })
+        text("Vit avec Inès").assertIsDisplayed()
     }
 
     @Test fun `search a link by its name`() {
@@ -280,10 +295,11 @@ class JourneyTest {
         text("Terminé").performClick()
         text("Rex").assertIsDisplayed()
         text("Tailles").assertDoesNotExist()
-        text("Vit avec…").performClick()
-        text("Avec qui vit Rex ?").assertIsDisplayed()
+        text("Ajouter un lien").performClick()
+        text("Un lien avec qui ?").assertIsDisplayed()
         text("Inès").performClick()
-        text("Rex vit avec Inès").assertIsDisplayed()
+        text("Qui est Inès pour Rex ?").assertIsDisplayed()
+        text("Rex vit avec Inès").performClick()
         text("Enregistrer").performScrollTo().performClick()
         button("Fermer").performClick()
         text("Vit avec Inès").assertIsDisplayed()
@@ -298,6 +314,43 @@ class JourneyTest {
         assertEquals(listOf(Detail(DetailKind.CARE, "Vaccin")), rex.details)
         assertEquals(listOf(Link("ines", LinkKind.HUMAN)), rex.links)
         assertTrue(Link(rex.id, LinkKind.PET) in saved("ines").links)
+    }
+
+    @Test fun `an animal is the child of the person it lives with`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("biscotte") }
+        text("Vit avec Malo").performClick()
+        button("Modifier le lien avec Malo").performScrollTo().performClick()
+        text("Parent").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("malo", LinkKind.PARENT), Link("malo", LinkKind.HUMAN)), saved("biscotte").links)
+        assertTrue(saved("malo").links.containsAll(listOf(Link("biscotte", LinkKind.CHILD), Link("biscotte", LinkKind.PET))))
+        text("Parent, vit avec").performScrollTo().performClick()
+        text("2 liens").performClick()
+        text("Enfant, animal").performScrollTo().assertIsDisplayed()
+        button("Modifier le lien avec Biscotte").performScrollTo().performClick()
+        text("Biscotte vit avec Malo").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("malo", LinkKind.PARENT)), saved("biscotte").links)
+    }
+
+    @Test fun `a cat is the parent of another animal`() {
+        start(EVERYONE)
+        compose.runOnIdle { model.openFriend("pixel") }
+        text("Vit avec Inès").performClick()
+        text("Ajouter un lien").performScrollTo().performClick()
+        button("Chercher un ami").performTextInput("caramel")
+        text("Caramel").performClick()
+        text("Pixel vit avec Caramel").assertDoesNotExist()
+        text("Enfant").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(Link("caramel", LinkKind.CHILD) in saved("pixel").links)
+        assertTrue(Link("pixel", LinkKind.PARENT) in saved("caramel").links)
+        button("Fermer").performClick()
+        text("2 liens").assertIsDisplayed()
     }
 
     @Test fun `the dice and undo work on an animal`() {

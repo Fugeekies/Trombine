@@ -1,6 +1,6 @@
 package io.github.fugeekies.trombine.domain
 
-/** [HOME] is between an animal and a person, the others between two people. */
+/** [HOME] is between an animal and a person, the others between any two friends, animals or not. */
 enum class LinkGroup { FAMILY, RELATION, HOME }
 
 /** What the other friend is to the one whose sheet is open, in display order. */
@@ -36,11 +36,11 @@ enum class LinkKind(override val id: String, val group: LinkGroup) : Option {
         }
 }
 
-/** Whether this can be what [other] is to [holder]. Nothing links two animals. */
+/** Whether this can be what [other] is to [holder]: only an animal lives with a person, everything else is for all. */
 fun LinkKind.fits(holder: Friend, other: Friend): Boolean = when (this) {
     LinkKind.HUMAN -> holder.isPet && !other.isPet
     LinkKind.PET -> !holder.isPet && other.isPet
-    else -> !holder.isPet && !other.isPet
+    else -> true
 }
 
 /** The friend [friendId] is the [kind] of the friend holding this link. */
