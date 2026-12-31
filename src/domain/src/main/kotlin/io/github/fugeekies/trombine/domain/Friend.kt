@@ -45,6 +45,8 @@ data class Friend(
     val breed: String = "",
     /** Shared with everyone who was there: change them with [withMoment]. */
     val moments: List<Moment> = emptyList(),
+    /** The user themselves: see [List.me]. */
+    val me: Boolean = false,
 ) {
     val isPet: Boolean get() = pet != null
 

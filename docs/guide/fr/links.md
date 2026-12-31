@@ -12,3 +12,7 @@ Deux amis peuvent avoir un lien de famille et un lien de relation. Le lien appar
 Les [animaux](pets.md) ont les mêmes liens, avec tes amis ou entre eux. Entre un animal et une personne, tu peux aussi noter qu'ils vivent ensemble.
 
 Touche ensuite le bouton des liens pour voir la liste, ouvrir la fiche d'un proche, ou modifier et supprimer un lien.
+
+## Te relier, toi
+
+Crée d'abord [ta fiche](settings.md#ma-fiche) dans **Réglages**. Ajoute ensuite tes liens depuis ta fiche, ou depuis celle d'un ami en choisissant **Moi**, en premier.

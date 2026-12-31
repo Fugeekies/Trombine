@@ -13,6 +13,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.LinkKind
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
 import java.io.File
@@ -144,6 +145,18 @@ class TranslatedScreensTest(private val language: String) {
             shoot("pet-$name")
         }
         model.finishDrawing()
+        model.replaceAll(model.friends!! + ME)
+        model.link("me", "popcorn", listOf(LinkKind.PET))
+        model.back()
+        model.tab = Tab.SETTINGS
+        shoot("settings-me")
+        model.openMe()
+        shoot("me")
+        model.openFriend("yasmine")
+        tap(R.string.add_link)
+        tap(R.string.me)
+        shoot("link-me")
+        compose.onNodeWithContentDescription(text(R.string.close)).performClick()
         model.tab = Tab.FRIENDS
         model.back()
         compose.waitForIdle()

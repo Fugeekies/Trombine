@@ -24,7 +24,7 @@ Open a group and tap **Note a detail**. Tap a note to edit it, move it to anothe
 
 In **Dates**, tap **Add a date**. Write what happened and the year: the day, the month or a season are optional. “Summer 2019” is enough. The dates are listed from the oldest to the newest; a winter counts from December of its year.
 
-Under **Who was there?**, choose the other friends or animals. The date is noted once and appears on each of their profiles, and a change shows everywhere. To take it off one profile only, open it from another one and deselect that friend. The **bin** deletes it from every profile. If you delete a profile, the others keep the date.
+Under **Who was there?**, choose the other friends or animals, or **Me** if you made [your own profile](settings.md). The date is noted once and appears on each of their profiles, and a change shows everywhere. To take it off one profile only, open it from another one and deselect that friend. The **bin** deletes it from every profile. If you delete a profile, the others keep the date.
 
 There is no reminder for these dates.
 

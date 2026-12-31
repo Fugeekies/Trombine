@@ -17,6 +17,8 @@ Sur sa fiche, touche **Ajouter un lien** et choisis une personne ou un autre ani
 
 Le lien apparaît aussi sur l'autre fiche.
 
+S'il vit avec toi, crée d'abord [ta fiche](settings.md#ma-fiche), puis choisis **Moi**. Tes animaux sont tout en haut de la liste.
+
 ## Ce que tu peux noter
 
 - **Goûts** : ce qu'il adore, ce qu'il n'aime pas, ses jeux.

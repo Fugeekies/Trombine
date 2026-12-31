@@ -24,7 +24,7 @@ Apri un gruppo e tocca **Annota un dettaglio**. Tocca una nota per modificarla, 
 
 In **Date**, tocca **Aggiungi una data**. Scrivi cosa è successo e l'anno: il giorno, il mese o una stagione sono facoltativi. «Estate 2019» basta. Le date vanno dalla più vecchia alla più recente; un inverno conta da dicembre del suo anno.
 
-Sotto **Con chi?**, scegli gli altri amici o animali. La data si annota una sola volta e appare in ognuna delle loro schede, e una modifica si vede ovunque. Per toglierla da una sola scheda, aprila da un'altra e deseleziona quell'amico. Il **cestino** la elimina da tutte le schede. Se elimini una scheda, le altre conservano la data.
+Sotto **Con chi?**, scegli gli altri amici o animali, oppure **Io** se hai creato [la tua scheda](settings.md). La data si annota una sola volta e appare in ognuna delle loro schede, e una modifica si vede ovunque. Per toglierla da una sola scheda, aprila da un'altra e deseleziona quell'amico. Il **cestino** la elimina da tutte le schede. Se elimini una scheda, le altre conservano la data.
 
 Per queste date non ci sono promemoria.
 

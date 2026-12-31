@@ -107,11 +107,11 @@ fun MomentPanel(friend: Friend, friends: List<Friend>, initial: Moment?, onSave:
         }
         Text(stringResource(if (impossible) R.string.birthday_invalid else R.string.moment_help), color = if (impossible) Palette.Alert else Palette.Muted, fontSize = 14.sp)
         // Those already there come first, and do not move while they are being chosen.
-        val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedWith(compareBy({ it !in before }, { normalize(it.displayName(resources)) })) }
+        val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedWith(compareBy({ it !in before }, { !it.me }, { normalize(it.displayName(resources)) })) }
         if (others.isNotEmpty()) {
             SectionTitle(stringResource(R.string.moment_who))
             if (others.size > MANY_FRIENDS) PlainField(filter, { filter = it }, stringResource(R.string.link_filter), hint = stringResource(R.string.link_filter), glyph = Glyph.SEARCH)
-            val shown = others.filter { normalize(filter) in normalize(it.displayName(resources)) || normalize(filter) in normalize(it.nickname) }
+            val shown = others.filter { normalize(filter) in normalize(it.tileName(resources)) || normalize(filter) in normalize(it.displayName(resources)) || normalize(filter) in normalize(it.nickname) }
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(shown, key = { it.id }) { other ->
                     PresentTile(other, other.id in withIds) { withIds = if (it) withIds + other.id else withIds - other.id }
@@ -139,7 +139,7 @@ private fun PresentTile(friend: Friend, present: Boolean, onChange: (Boolean) ->
     ) {
         Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(54.dp, 56.dp))
         Text(
-            friend.displayName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
+            friend.tileName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
             fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }

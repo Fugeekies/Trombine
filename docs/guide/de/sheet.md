@@ -24,7 +24,7 @@ Die Gruppen sind als Register angeordnet. Mappen mit Vorschau findest du in [den
 
 Tippe bei **Momente** auf **Moment hinzufügen**. Schreib, was passiert ist, und das Jahr: Tag, Monat oder eine Jahreszeit sind freiwillig. „Sommer 2019“ genügt. Die Momente stehen vom ältesten zum neuesten; ein Winter zählt ab Dezember seines Jahres.
 
-Unter **Wer war dabei?** wählst du die anderen Freunde oder Tiere. Der Moment wird einmal notiert und erscheint in jedem ihrer Profile, und eine Änderung ist überall zu sehen. Um ihn nur aus einem Profil zu nehmen, öffne ihn in einem anderen und wähle diesen Freund ab. Der **Papierkorb** löscht ihn aus allen Profilen. Löschst du ein Profil, behalten die anderen den Moment.
+Unter **Wer war dabei?** wählst du die anderen Freunde oder Tiere, oder **Ich**, wenn du [dein Profil](settings.md) angelegt hast. Der Moment wird einmal notiert und erscheint in jedem ihrer Profile, und eine Änderung ist überall zu sehen. Um ihn nur aus einem Profil zu nehmen, öffne ihn in einem anderen und wähle diesen Freund ab. Der **Papierkorb** löscht ihn aus allen Profilen. Löschst du ein Profil, behalten die anderen den Moment.
 
 Für diese Momente gibt es keine Erinnerung.
 

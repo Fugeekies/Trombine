@@ -32,6 +32,12 @@ Un lien est enregistré sur les deux fiches. `link()` et `without()`, dans `Link
 
 Une date (`Moment`) est copiée, avec le même `id`, sur la fiche de chaque personne ou animal présent. `withMoment()` et `withoutMoment()`, dans `Moment.kt`, changent toutes les copies ensemble ; ne jamais modifier `Friend.moments` à la main. Supprimer une fiche ne laisse donc aucune référence morte. À la lecture d'un fichier, `withMendedMoments()` donne raison à la première fiche si deux copies diffèrent. `MomentDate` accepte un jour, un mois, une saison ou une année seule. Une sauvegarde qui contient une date porte la version 3.
 
+## Ma fiche
+
+La fiche de l'utilisateur est un `Friend` avec `me = true`, dans la même liste : les liens, la fiche et la sauvegarde marchent sans code en plus. Tout ce qui parle des autres (liste, recherche, cadeaux, rappels) passe par `others()` ou `inListOrder()`, dans `Me.kt` ; un nouvel écran doit faire de même. `openMe()` n'en crée jamais une deuxième, et `withSingleMe()` n'en garde qu'une à la lecture d'un fichier.
+
+Une sauvegarde qui la contient porte la version 3 : une version plus ancienne la refuse au lieu d'en faire un ami.
+
 ## Le trajet d'une donnée
 
 1. Au lancement, `FileFriendRepository` lit `friends.json` et `TrombineViewModel` garde la liste en mémoire.

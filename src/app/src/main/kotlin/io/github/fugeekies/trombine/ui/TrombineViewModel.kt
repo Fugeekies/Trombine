@@ -14,6 +14,7 @@ import io.github.fugeekies.trombine.domain.Moment
 import io.github.fugeekies.trombine.domain.PetLook
 import io.github.fugeekies.trombine.domain.Portrait
 import io.github.fugeekies.trombine.domain.link
+import io.github.fugeekies.trombine.domain.me
 import io.github.fugeekies.trombine.domain.nextCardColor
 import io.github.fugeekies.trombine.domain.withMoment
 import io.github.fugeekies.trombine.domain.without
@@ -95,9 +96,9 @@ class TrombineViewModel(
         drawing = true
     }
 
-    fun create(pet: Boolean = false) {
+    fun create(pet: Boolean = false, me: Boolean = false) {
         val list = friends ?: return
-        val friend = Friend(UUID.randomUUID().toString(), card = nextCardColor(list), pet = if (pet) PetLook() else null)
+        val friend = Friend(UUID.randomUUID().toString(), card = nextCardColor(list), pet = if (pet) PetLook() else null, me = me)
         created = friend
         damaged = false
         replaceAll(listOf(friend) + list)
@@ -105,6 +106,12 @@ class TrombineViewModel(
         trail = emptyList()
         openId = friend.id
         draw()
+    }
+
+    /** The sheet of the user: created the first time, opened afterwards. */
+    fun openMe() {
+        val list = friends ?: return
+        list.me?.let { openFriend(it.id) } ?: create(me = true)
     }
 
     /** The "Terminé" button. */

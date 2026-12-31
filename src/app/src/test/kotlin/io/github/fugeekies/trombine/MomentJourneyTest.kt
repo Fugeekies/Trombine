@@ -117,4 +117,17 @@ class MomentJourneyTest {
         compose.waitForIdle()
         assertTrue(Detail(DetailKind.LIKES_EATING, "Crêpes") in repository.saved.single { it.id == "malo" }.details)
     }
+
+    @Test fun `the user can be part of a memory`() {
+        start(EVERYONE_AND_ME, "ines")
+        text("Dates").performClick()
+        text("Ajouter une date").performClick()
+        button("Ce qui s’est passé").performTextInput("Première rencontre")
+        button("Année").performTextInput("2017")
+        text("Moi").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(moments("ines"), moments("me"))
+        button("Avec Camille").assertExists()
+    }
 }

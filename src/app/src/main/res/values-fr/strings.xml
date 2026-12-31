@@ -269,6 +269,9 @@
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
+    <string name="me_title">Ma fiche</string>
+    <string name="me_text">Dessine-toi, puis relie-toi à tes amis et à tes animaux</string>
+    <string name="me">Moi</string>
     <string name="safe_title">Pas de compte, rien à créer</string>
     <string name="safe_text">Tes fiches restent sur ce téléphone. Personne d’autre ne les voit.</string>
     <string name="export_title">Sauvegarder mes fiches</string>

@@ -67,10 +67,11 @@ private fun FriendList(
 ) {
     val resources = LocalResources.current
     val results = remember(friends, query) { search(friends, query, { resources.getString(it.label()) }, { it.dateText(resources) }) { searchableTraits(resources, it) } }
+    val listed = remember(friends) { friends.inListOrder() }
     // The filter is only offered, and only applies, when there are both.
-    val mixed = friends.any { it.isPet } && friends.any { !it.isPet }
-    val shown = remember(friends, filter, mixed) {
-        friends.petsBesideTheirHuman().filter { !mixed || filter == ListFilter.ALL || it.isPet == (filter == ListFilter.PETS) }
+    val mixed = listed.any { it.isPet } && listed.any { !it.isPet }
+    val shown = remember(listed, filter, mixed) {
+        listed.filter { !mixed || filter == ListFilter.ALL || it.isPet == (filter == ListFilter.PETS) }
     }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
@@ -95,7 +96,7 @@ private fun FriendList(
                     if (results.isEmpty()) full { Text(stringResource(R.string.search_nobody), Modifier.padding(horizontal = 6.dp, vertical = 20.dp), Palette.Muted) }
                     items(results, key = { it.friend.id }, span = { GridItemSpan(maxLineSpan) }) { ResultRow(it, friends, onOpen) }
                 }
-                friends.isEmpty() -> full { Welcome(damaged, onCreate) }
+                listed.isEmpty() -> full { Welcome(damaged, onCreate) }
                 else -> {
                     val next = shown.byNextBirthday(today).first()
                     next.birthday?.next(today)?.let { full { NextBirthdayCard(next, it, onOpen) } }

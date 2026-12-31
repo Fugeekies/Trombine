@@ -43,11 +43,12 @@ const val EARLY_REMINDER_DAYS = 7
 /**
  * Reminders to show on [today]: a week before the birthday, then the day itself. When the phone skipped some days since
  * [lastCheck], the early reminder still comes, late, as long as the birthday is ahead.
+ * Nobody needs to be reminded of their own.
  */
 fun remindersFor(friends: List<Friend>, lastCheck: LocalDate?, today: LocalDate): List<Reminder> {
     if (lastCheck != null && lastCheck >= today) return emptyList()
     val skipped = lastCheck?.let { ChronoUnit.DAYS.between(it, today).toInt() - 1 } ?: 0
-    return friends.mapNotNull { friend ->
+    return friends.others().mapNotNull { friend ->
         val next = friend.birthday?.next(today) ?: return@mapNotNull null
         val early = next.inDays in maxOf(1, EARLY_REMINDER_DAYS - skipped)..EARLY_REMINDER_DAYS
         if (early || next.inDays == 0) Reminder(friend, next) else null
