@@ -25,7 +25,7 @@ Il legame appare anche sull'altra scheda.
 - **Date**: [i momenti vissuti insieme](sheet.md#date-importanti).
 - **Contatti**: il numero del veterinario, con **Chiama**.
 
-La razza e il compleanno sono dietro il pulsante a sinistra di **Disegna**.
+La razza e il compleanno sono dietro il pulsante a sinistra di **Disegna**. Il segno zodiacale appare sotto il compleanno.
 
 ## Ritrovarlo
 

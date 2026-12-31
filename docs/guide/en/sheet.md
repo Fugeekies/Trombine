@@ -30,4 +30,4 @@ There is no reminder for these dates.
 
 ## First name, nickname and birthday
 
-Tap the button to the left of **Draw**. The year of birth is optional: without it, no age is shown. **Delete this profile** is in the same place, and it cannot be undone.
+Tap the button to the left of **Draw**. The year of birth is optional: without it, no age is shown. The zodiac sign appears by itself below the birthday. **Delete this profile** is in the same place, and it cannot be undone.

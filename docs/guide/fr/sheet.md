@@ -30,4 +30,4 @@ Ces dates n'ont pas de rappel.
 
 ## Prénom, surnom et anniversaire
 
-Touche le bouton à gauche de **Dessiner**. L'année de naissance est facultative : sans elle, l'âge n'est pas affiché. **Supprimer cette fiche** est au même endroit, et c'est définitif.
+Touche le bouton à gauche de **Dessiner**. L'année de naissance est facultative : sans elle, l'âge n'est pas affiché. Le signe astrologique s'affiche tout seul sous l'anniversaire. **Supprimer cette fiche** est au même endroit, et c'est définitif.

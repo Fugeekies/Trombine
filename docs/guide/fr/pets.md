@@ -25,7 +25,7 @@ Le lien apparaît aussi sur l'autre fiche.
 - **Dates** : [les moments vécus ensemble](sheet.md#dates-importantes).
 - **Contact** : le numéro du vétérinaire, avec **Appeler**.
 
-Sa race et son anniversaire se notent avec le bouton à gauche de **Dessiner**.
+Sa race et son anniversaire se notent avec le bouton à gauche de **Dessiner**. Son signe astrologique s'affiche sous l'anniversaire.
 
 ## Le retrouver
 

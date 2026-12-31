@@ -30,4 +30,4 @@ Für diese Momente gibt es keine Erinnerung.
 
 ## Vorname, Spitzname und Geburtstag
 
-Tippe auf die Schaltfläche links neben **Zeichnen**. Das Geburtsjahr ist freiwillig: Ohne Jahr wird kein Alter angezeigt. **Dieses Profil löschen** findest du an derselben Stelle, und das ist endgültig.
+Tippe auf die Schaltfläche links neben **Zeichnen**. Das Geburtsjahr ist freiwillig: Ohne Jahr wird kein Alter angezeigt. Das Sternzeichen erscheint von selbst unter dem Geburtstag. **Dieses Profil löschen** findest du an derselben Stelle, und das ist endgültig.

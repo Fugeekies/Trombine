@@ -51,9 +51,10 @@ Supprimer un lien demande d'ouvrir sa modification, et supprimer une fiche de pa
 
 ### Jalon 12 — Signe astrologique
 Le déduire de l'anniversaire, sans rien demander de plus. Demande du 31/12/2026.
-- [ ] **Calcul :** d'après le jour et le mois, l'année n'est pas nécessaire. Rien ne s'affiche sans anniversaire.
-- [ ] **Fiche :** le signe affiché avec l'anniversaire.
-- [ ] **Traductions et guide**, dans les cinq langues.
+- [x] **Calcul :** d'après le jour et le mois, l'année n'est pas nécessaire. Rien ne s'affiche sans anniversaire.
+- [x] **Fiche :** le signe affiché avec l'anniversaire.
+- [x] **Traductions et guide**, dans les cinq langues.
+- [ ] **Essai sur un téléphone.**
 
 ### Jalon 13 — Dates importantes
 Garder les moments vécus ensemble : première rencontre, vacances de telle année. Demande du 31/12/2026.

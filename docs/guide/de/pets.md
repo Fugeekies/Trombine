@@ -25,7 +25,7 @@ Die Verbindung erscheint auch im anderen Profil.
 - **Momente**: [was ihr zusammen erlebt habt](sheet.md#wichtige-momente).
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
-Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**.
+Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**. Das Sternzeichen erscheint unter dem Geburtstag.
 
 ## Wiederfinden
 

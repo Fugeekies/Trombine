@@ -30,4 +30,4 @@ Per queste date non ci sono promemoria.
 
 ## Nome, soprannome e compleanno
 
-Tocca il pulsante a sinistra di **Disegna**. L'anno di nascita è facoltativo: senza, l'età non viene mostrata. **Elimina questa scheda** è nello stesso posto, ed è definitivo.
+Tocca il pulsante a sinistra di **Disegna**. L'anno di nascita è facoltativo: senza, l'età non viene mostrata. Il segno zodiacale appare da solo sotto il compleanno. **Elimina questa scheda** è nello stesso posto, ed è definitivo.

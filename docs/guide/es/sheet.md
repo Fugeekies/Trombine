@@ -30,4 +30,4 @@ Estas fechas no tienen aviso.
 
 ## Nombre, apodo y cumpleaños
 
-Toca el botón a la izquierda de **Dibujar**. El año de nacimiento es opcional: sin él, no se muestra la edad. **Eliminar esta ficha** está en el mismo sitio, y es definitivo.
+Toca el botón a la izquierda de **Dibujar**. El año de nacimiento es opcional: sin él, no se muestra la edad. El signo del zodiaco aparece solo, debajo del cumpleaños. **Eliminar esta ficha** está en el mismo sitio, y es definitivo.

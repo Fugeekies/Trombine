@@ -12,6 +12,8 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -19,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.ZodiacSign
 import io.github.fugeekies.trombine.domain.drawing.Pose
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
@@ -53,6 +56,9 @@ fun SheetHeader(friend: Friend, friends: List<Friend>, today: LocalDate, actions
                 friend.birthday?.let {
                     Text(it.dateText(resources), Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
                     Text(it.next(today).countdown(resources))
+                    val sign = stringResource(ZodiacSign.of(it).label())
+                    val spoken = stringResource(R.string.zodiac_sign, sign)
+                    Text(sign, Modifier.semantics { contentDescription = spoken })
                 }
                 if (friends.any { it.id != friend.id && !(friend.isPet && it.isPet) }) LinksPill(friend, friends, actions.onLinks, Modifier.padding(top = 10.dp))
             }
