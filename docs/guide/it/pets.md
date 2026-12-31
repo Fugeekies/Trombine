@@ -17,6 +17,8 @@ Nella sua scheda, tocca **Aggiungi un legame** e scegli una persona o un altro a
 
 Il legame appare anche sull'altra scheda.
 
+Se vive con te, crea prima [la tua scheda](settings.md#la-mia-scheda), poi scegli **Io**. I tuoi animali sono in cima alla lista.
+
 ## Cosa puoi annotare
 
 - **Gusti**: cosa adora, cosa non gli piace, i suoi giochi.

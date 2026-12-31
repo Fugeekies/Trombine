@@ -1,5 +1,6 @@
 package io.github.fugeekies.trombine.ui.sheet
 
+import android.content.res.Resources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -40,7 +41,7 @@ private const val MANY_FRIENDS = 8
 @Composable
 fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave: (String, List<LinkKind>) -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val resources = LocalResources.current
-    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedBy { normalize(it.displayName(resources)) } }
+    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedWith(compareBy({ !it.me }, { normalize(it.displayName(resources)) })) }
     var otherId by rememberSaveable { mutableStateOf(initialId) }
     var family by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.FAMILY)) }
     var relation by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.RELATION)) }
@@ -65,7 +66,7 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
             if (others.size > MANY_FRIENDS) {
                 PlainField(filter, { filter = it }, stringResource(R.string.link_filter), hint = stringResource(R.string.link_filter), glyph = Glyph.SEARCH)
             }
-            val shown = others.filter { normalize(filter) in normalize(it.displayName(resources)) || normalize(filter) in normalize(it.nickname) }
+            val shown = others.filter { normalize(filter) in normalize(it.tileName(resources)) || normalize(filter) in normalize(it.displayName(resources)) || normalize(filter) in normalize(it.nickname) }
             LazyRow(Modifier.selectableGroup(), rememberLazyListState(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(shown, key = { it.id }) { candidate ->
                     FriendTile(candidate, candidate.id == otherId) {
@@ -98,6 +99,9 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
 
 private fun Friend.linkWith(id: String?, group: LinkGroup): LinkKind? = links.find { it.friendId == id && it.kind.group == group }?.kind
 
+/** The user finds themselves as "Me", first in the row. */
+private fun Friend.tileName(resources: Resources): String = if (me) resources.getString(R.string.me) else displayName(resources)
+
 @Composable
 private fun FriendTile(friend: Friend, selected: Boolean, onSelect: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
@@ -108,7 +112,7 @@ private fun FriendTile(friend: Friend, selected: Boolean, onSelect: () -> Unit) 
     ) {
         Avatar(friend.portrait, AvatarCrop.BUST, Modifier.size(70.dp, 72.dp))
         Text(
-            friend.displayName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
+            friend.tileName(LocalResources.current), Modifier.fillMaxWidth().background(Color.White.copy(alpha = .75f)).padding(6.dp),
             fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }

@@ -17,6 +17,8 @@ On its profile, tap **Add a link** and choose a person or another pet.
 
 The link also appears on the other profile.
 
+If it lives with you, first create [your profile](settings.md#my-profile), then choose **Me**. Your own pets are at the very top of the list.
+
 ## What you can note
 
 - **Tastes**: what it loves, what it dislikes, its games.

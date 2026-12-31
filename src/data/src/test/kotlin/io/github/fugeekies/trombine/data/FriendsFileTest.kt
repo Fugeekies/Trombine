@@ -58,6 +58,16 @@ class FriendsFileTest {
         assertTrue("\"version\": 2" in FriendsJson.write(all) && "\"version\": 1" in FriendsJson.write(friends))
     }
 
+    @Test fun `the sheet of the user is read back, and never doubled`() {
+        val all = (friends + Friend("p", pet = PetLook()) + Friend("me", "Camille", me = true)).link("me", "f1", listOf(LinkKind.COUPLE)).link("p", "me", listOf(LinkKind.HUMAN))
+        val text = FriendsJson.write(all)
+        assertEquals(all, FriendsJson.read(text))
+        assertTrue("\"version\": 3" in text)
+        assertNull(FriendsJson.read(FriendsJson.write(friends)).me)
+        val two = FriendsJson.read(FriendsJson.write(listOf(Friend("a", me = true), Friend("b", me = true))))
+        assertEquals(listOf(Friend("a", me = true), Friend("b")), two)
+    }
+
     @Test fun `the family of an animal is read back, and refused by the versions that would lose it`() {
         val pets = listOf(Friend("p", pet = PetLook()), Friend("q", pet = PetLook()))
         val withPerson = (friends + pets).link("p", "f1", listOf(LinkKind.PARENT, LinkKind.CLOSE_FRIENDS, LinkKind.HUMAN))

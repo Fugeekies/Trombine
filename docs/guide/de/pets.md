@@ -17,6 +17,8 @@ Tippe im Profil auf **Verbindung hinzufügen** und wähle eine Person oder ein a
 
 Die Verbindung erscheint auch im anderen Profil.
 
+Lebt es bei dir, erstelle zuerst [dein Profil](settings.md#mein-profil) und wähle dann **Ich**. Deine eigenen Tiere stehen ganz oben in der Liste.
+
 ## Was du notieren kannst
 
 - **Vorlieben**: was es liebt, was es nicht mag, seine Spiele.

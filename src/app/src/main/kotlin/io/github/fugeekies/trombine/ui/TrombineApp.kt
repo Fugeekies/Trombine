@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
+import io.github.fugeekies.trombine.domain.me
 import io.github.fugeekies.trombine.ui.components.Glyph
 import io.github.fugeekies.trombine.ui.components.GlyphIcon
 import io.github.fugeekies.trombine.ui.components.PillButton
@@ -61,9 +62,9 @@ fun TrombineApp(model: TrombineViewModel, today: LocalDate, settings: SettingsAc
                 else -> {
                     Box(Modifier.weight(1f)) {
                         when (model.tab) {
-                            Tab.FRIENDS -> HomeScreen(friends, model.query, model.filter, model.damaged, today, { model.query = it }, { model.filter = it }, model::openFriend, model::create)
+                            Tab.FRIENDS -> HomeScreen(friends, model.query, model.filter, model.damaged, today, { model.query = it }, { model.filter = it }, model::openFriend) { model.create(it) }
                             Tab.GIFTS -> GiftsScreen(friends, today) { id, index -> model.update(id) { it.toggleGift(index) } }
-                            Tab.SETTINGS -> SettingsScreen(settings)
+                            Tab.SETTINGS -> SettingsScreen(settings, friends.me, model::openMe)
                         }
                     }
                     BottomBar(model.tab) { model.tab = it }

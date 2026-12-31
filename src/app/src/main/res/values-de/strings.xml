@@ -246,6 +246,9 @@
 
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
+    <string name="me_title">Mein Profil</string>
+    <string name="me_text">Zeichne dich und verbinde dich mit deinen Freunden und Tieren</string>
+    <string name="me">Ich</string>
     <string name="safe_title">Kein Konto, keine Anmeldung</string>
     <string name="safe_text">Deine Profile bleiben auf diesem Handy. Niemand sonst sieht sie.</string>
     <string name="export_title">Meine Profile sichern</string>

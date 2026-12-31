@@ -6,6 +6,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Added
 
+- Ma fiche, dans Réglages : une seule, avec les mêmes détails qu'un ami. On se relie à ses amis et à ses animaux depuis sa fiche ou la leur, en choisissant « Moi ». Ses animaux passent en tête de la liste.
 - Animaux : chien, chat, lapin, hamster et cochon d'Inde à dessiner, avec leur fiche (goûts, santé, cadeaux, notes, vétérinaire), leur race et la personne avec qui ils vivent. Filtre Tous, Amis ou Animaux au-dessus de la liste.
 - Interface en anglais, allemand, italien et espagnol, en plus du français. Trombine suit la langue du téléphone, en anglais pour les autres langues, ou celle choisie dans Réglages › Langue.
 - Guide d'utilisation dans les cinq langues (`docs/guide/`).

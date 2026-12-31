@@ -12,3 +12,7 @@ Due amici possono avere un legame di famiglia e uno di relazione. Il legame appa
 Gli [animali](pets.md) hanno gli stessi legami, con i tuoi amici o tra loro. Tra un animale e una persona puoi anche annotare che vivono insieme.
 
 Tocca poi il pulsante dei legami per vedere l'elenco, aprire la scheda di una persona vicina, oppure modificare ed eliminare un legame.
+
+## Collegarti ai tuoi amici
+
+Crea prima [la tua scheda](settings.md#la-mia-scheda) nelle **Impostazioni**. Aggiungi poi i tuoi legami dalla tua scheda, oppure da quella di un amico scegliendo **Io**, il primo.
