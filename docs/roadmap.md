@@ -78,7 +78,7 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 ### Jalon 3 — Publication
 - [x] **Clé de signature :** une clé stable, dans les secrets du dépôt.
 - [x] **Release :** workflow « Release » lancé à la main, APK signée dans les Releases de GitHub.
-- [ ] **Première version publiée**, avec l'accord de l'utilisateur.
+- [x] **Première version publiée**, avec l'accord de l'utilisateur : la [0.1.0](https://github.com/Fugeekies/Trombine/releases/tag/v0.1.0), le 30/12/2026.
 - [ ] **Play Store.**
 
 ### Liste d'idées à prioriser
