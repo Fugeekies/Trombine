@@ -130,4 +130,27 @@ class MomentJourneyTest {
         assertEquals(moments("ines"), moments("me"))
         button("Avec Camille").assertExists()
     }
+
+    @Test fun `the dates of the user stay on their sheet, out of the list and the search`() {
+        val trip = Moment("trip", "Croisière", MomentDate(2022))
+        start(EVERYONE_AND_ME.withMoment(trip, listOf("me", "awa")).withMoment(Moment("solo", "Permis de conduire", MomentDate(2012)), listOf("me")), null)
+        text("Camille").assertDoesNotExist()
+        button("Chercher dans toutes les fiches").performTextInput("croisiere")
+        text("Awa").assertIsDisplayed()
+        text("Camille").assertDoesNotExist()
+        button("Chercher dans toutes les fiches").performTextReplacement("permis")
+        text("2022 : Croisière").assertDoesNotExist()
+        text("2012 : Permis de conduire").assertDoesNotExist()
+        compose.runOnIdle { model.openMe() }
+        text("Dates").performClick()
+        text("Permis de conduire").performScrollTo().assertIsDisplayed()
+        button("Avec Awa").assertExists()
+        text("Ajouter une date").performClick()
+        text("Moi").assertDoesNotExist()
+        button("Ce qui s’est passé").performTextInput("Diplôme")
+        button("Année").performTextInput("2015")
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("Permis de conduire", "Diplôme", "Croisière"), moments("me").inOrder().map { it.title })
+    }
 }
