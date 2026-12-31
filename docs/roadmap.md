@@ -26,6 +26,50 @@ Tout ce que montre la maquette, sur un vrai téléphone.
 - [x] **Recherche, cadeaux et réglages :** sauvegarde, reprise, rappels, verrouillage.
 - [ ] **Essai sur un téléphone :** gestes, clavier, notifications, empreinte.
 
+### Jalon 8 — Ma fiche
+Dire à l'application qui l'utilise, pour se relier aux autres sans se créer comme un ami. Demande du 31/12/2026.
+- [x] **Emplacement :** à part, dans Réglages, et non dans la liste des amis. Choix du 31/12/2026.
+- [ ] **À décider :** ce que contient ma fiche, et où se rangent mes animaux dans la liste, puisque je n'y suis pas.
+- [ ] **Maquette :** ma fiche dans Réglages, et mes liens.
+- [ ] **Moi :** une seule fiche « moi », gardée dans la sauvegarde.
+- [ ] **Mes liens :** en couple, famille, amis, notés directement depuis ma fiche ou celle de l'autre.
+- [ ] **Mes animaux :** reliés à moi, sans me créer comme un ami.
+- [ ] **Traductions et guide**, dans les cinq langues.
+
+### Jalon 9 — Les liens des animaux comme ceux des humains
+Aujourd'hui, un animal a un seul lien possible, « Vit avec », et deux animaux ne peuvent pas être reliés. Un animal peut pourtant être l'enfant de quelqu'un, ou avoir des parents, des frères et des sœurs. Demande du 31/12/2026.
+- [ ] **Animal et humain :** tous les liens de famille et de relation, en plus de « Vit avec ».
+- [ ] **Entre animaux :** les mêmes liens, par exemple une chienne et ses chiots.
+- [ ] **Des deux côtés :** chaque lien reste visible sur les deux fiches, dans le bon sens, et les fiches existantes gardent les leurs.
+- [ ] **Traductions et guide**, dans les cinq langues.
+
+### Jalon 10 — Créer une fiche en deux étapes
+Le nom se saisit aujourd'hui en haut de l'éditeur, entre les boutons, et il est illisible. Demande du 31/12/2026.
+- [ ] **Maquette :** la page d'identité, puis le dessin.
+- [ ] **D'abord l'identité :** une page pour le prénom, le surnom et la date de naissance ; pour un animal, le nom, la race et la date de naissance.
+- [ ] **Ensuite le dessin :** l'éditeur s'ouvre après, sans le champ du nom.
+- [ ] **Traductions et guide**, dans les cinq langues.
+
+### Jalon 11 — Supprimer plus simplement
+Supprimer un lien demande d'ouvrir sa modification, et supprimer une fiche de passer par le panneau d'identité. Demande du 31/12/2026.
+- [ ] **Liens :** une petite poubelle sur chaque ligne de la liste des liens.
+- [ ] **Fiches :** une suppression plus facile à trouver, toujours avec une confirmation.
+- [ ] **Traductions et guide**, dans les cinq langues.
+
+### Jalon 12 — Signe astrologique
+Le déduire de l'anniversaire, sans rien demander de plus. Demande du 31/12/2026.
+- [ ] **Calcul :** d'après le jour et le mois, l'année n'est pas nécessaire. Rien ne s'affiche sans anniversaire.
+- [ ] **Fiche :** le signe affiché avec l'anniversaire.
+- [ ] **Traductions et guide**, dans les cinq langues.
+
+### Jalon 13 — Dates importantes
+Garder les moments vécus ensemble : première rencontre, vacances de telle année. Demande du 31/12/2026.
+- [ ] **À décider :** une date partagée entre plusieurs fiches ou notée sur une seule, une date parfois incomplète (« été 2019 »), et un rappel ou non.
+- [ ] **Maquette :** la section dans la fiche, en onglets et en pochettes.
+- [ ] **Section « Dates importantes » :** ajouter, modifier et supprimer une date avec son titre, dans l'ordre du temps.
+- [ ] **Recherche et sauvegarde :** les dates sont trouvées par la recherche et gardées dans le fichier.
+- [ ] **Traductions et guide**, dans les cinq langues.
+
 ### Jalon 2 — Valider l'idée
 Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 - [ ] **Test :** faire essayer l'application à une dizaine de personnes.
