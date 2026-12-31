@@ -17,6 +17,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 - Éditeur de personnage : cheveux, visage, taille, corpulence, habits et accessoires, avec annulation et tirage au hasard.
 - Fiches : allergies, goûts, couleurs, tailles, passe-temps, idées cadeaux et notes, avec surnom et anniversaire.
 - Liens entre les amis : famille (parent, frère ou sœur, cousin…) et relation (en couple, amis très proches, connaissances), visibles sur les deux fiches et trouvés par la recherche.
+- Liens des animaux : les mêmes que ceux des humains, avec une personne ou entre deux animaux, en plus de « Vit avec ». Une sauvegarde qui en contient n'est pas lisible par la version 0.1.0.
 - Recherche dans toutes les fiches, apparence comprise. Les allergies passent en premier, en rouge.
 - Liste des idées cadeaux par ordre d'anniversaire.
 - Rappels d'anniversaire, 7 jours avant puis le jour même.

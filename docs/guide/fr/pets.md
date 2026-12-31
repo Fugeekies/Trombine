@@ -8,9 +8,14 @@ Un animal a sa propre fiche, dans la liste avec tes amis : chien, chat, lapin, h
 
 Sur **Amis**, touche **+**, puis **Un animal**. Écris son nom en haut, puis choisis l'animal, ses oreilles, son pelage, ses yeux, sa bouche, son accessoire et sa taille. Le **dé** en propose un au hasard, la **flèche** annule.
 
-## Avec qui il vit
+## Avec qui il vit, et sa famille
 
-Sur sa fiche, touche **Vit avec…** et choisis une personne. L'animal apparaît aussi dans les liens de cette personne, et juste après elle dans la liste.
+Sur sa fiche, touche **Ajouter un lien** et choisis une personne ou un autre animal.
+
+- Avec une personne, touche par exemple **Rex vit avec Inès** : l'animal se place juste après elle dans la liste.
+- Un animal peut aussi avoir les mêmes [liens](links.md) qu'un ami, avec une personne ou un autre animal : l'enfant d'Inès, le parent d'un chiot, le frère ou la sœur d'un autre chat.
+
+Le lien apparaît aussi sur l'autre fiche.
 
 S'il vit avec toi, crée d'abord [ta fiche](settings.md#ma-fiche), puis choisis **Moi**. Tes animaux sont tout en haut de la liste.
 

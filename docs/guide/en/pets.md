@@ -8,9 +8,14 @@ A pet has its own profile, in the list with your friends: dog, cat, rabbit, hams
 
 On **Friends**, tap **+**, then **A pet**. Type its name at the top, then choose the animal, its ears, coat, eyes, mouth, accessory and size. The **dice** suggests one at random, the **arrow** undoes.
 
-## Who it lives with
+## Who it lives with, and its family
 
-On its profile, tap **Lives with…** and choose a person. The pet also appears in that person's links, and right after them in the list.
+On its profile, tap **Add a link** and choose a person or another pet.
+
+- With a person, tap for example **Rex lives with Inès**: the pet moves right after them in the list.
+- A pet can also have the same [links](links.md) as a friend, with a person or another pet: Inès's child, a puppy's parent, another cat's brother or sister.
+
+The link also appears on the other profile.
 
 If it lives with you, first create [your profile](settings.md#my-profile), then choose **Me**. Your own pets are at the very top of the list.
 

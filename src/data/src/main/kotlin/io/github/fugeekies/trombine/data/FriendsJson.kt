@@ -9,8 +9,8 @@ import kotlinx.serialization.json.Json
 private const val APP = "trombine"
 private const val VERSION = 3
 
-/** Without the sheet of the user, the file stays readable by the versions that would take it for a friend. */
-private const val VERSION_WITHOUT_ME = 2
+/** Before the sheet of the user, and family and relation links for animals. Version 0.1.0 would lose these: it must refuse the file. */
+private const val VERSION_WITH_PETS = 2
 
 /** Without an animal, it stays readable by the first versions. They would lose the animals: they must refuse the others. */
 private const val VERSION_WITHOUT_PETS = 1
@@ -24,11 +24,13 @@ object FriendsJson : BackupFormat {
     }
 
     override fun write(friends: List<Friend>): String =
-        json.encodeToString(FileDto(APP, version(friends), friends.map(FriendDto::of)))
+        json.encodeToString(FileDto(APP, versionFor(friends), friends.map(FriendDto::of)))
 
-    private fun version(friends: List<Friend>) = when {
+    /** The oldest version able to hold these friends. */
+    private fun versionFor(friends: List<Friend>): Int = when {
         friends.me != null -> VERSION
-        friends.any { it.isPet } -> VERSION_WITHOUT_ME
+        friends.any { friend -> friend.isPet && friend.links.any { it.kind.group != LinkGroup.HOME } } -> VERSION
+        friends.any { it.isPet } -> VERSION_WITH_PETS
         else -> VERSION_WITHOUT_PETS
     }
 

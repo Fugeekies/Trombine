@@ -68,6 +68,17 @@ class FriendsFileTest {
         assertEquals(listOf(Friend("a", me = true), Friend("b")), two)
     }
 
+    @Test fun `the family of an animal is read back, and refused by the versions that would lose it`() {
+        val pets = listOf(Friend("p", pet = PetLook()), Friend("q", pet = PetLook()))
+        val withPerson = (friends + pets).link("p", "f1", listOf(LinkKind.PARENT, LinkKind.CLOSE_FRIENDS, LinkKind.HUMAN))
+        val betweenPets = (friends + pets).link("p", "q", listOf(LinkKind.CHILD))
+        for (all in listOf(withPerson, betweenPets)) {
+            val text = FriendsJson.write(all)
+            assertEquals(all, FriendsJson.read(text))
+            assertTrue("\"version\": 3" in text)
+        }
+    }
+
     @Test fun `what an animal cannot have falls back`() {
         val text = FriendsJson.write(listOf(Friend("p", pet = PetLook(Species.CAT, PetEars.TUFTED), details = listOf(Detail(DetailKind.CARE, "Vaccin")))))
         val read = FriendsJson.read(text.replace("\"cat\"", "\"hamster\"").replace("\"care\"", "\"size\"")).single()

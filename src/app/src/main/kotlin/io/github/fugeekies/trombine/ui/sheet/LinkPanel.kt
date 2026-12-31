@@ -41,22 +41,21 @@ private const val MANY_FRIENDS = 8
 @Composable
 fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave: (String, List<LinkKind>) -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val resources = LocalResources.current
-    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id && !(friend.isPet && it.isPet) }.sortedWith(compareBy({ !it.me }, { normalize(it.displayName(resources)) })) }
+    val others = remember(friends, friend.id) { friends.filter { it.id != friend.id }.sortedWith(compareBy({ !it.me }, { normalize(it.displayName(resources)) })) }
     var otherId by rememberSaveable { mutableStateOf(initialId) }
     var family by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.FAMILY)) }
     var relation by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.RELATION)) }
+    var home by rememberSaveable { mutableStateOf(friend.linkWith(initialId, LinkGroup.HOME)) }
     var filter by rememberSaveable { mutableStateOf("") }
     val other = others.find { it.id == otherId }
-    // Between an animal and a person, there is a single possible link.
-    val home = (if (friend.isPet) LinkKind.HUMAN else LinkKind.PET).takeIf { other != null && it.fits(friend, other) }
+    // Only between an animal and a person.
+    val livesWith = (if (friend.isPet) LinkKind.HUMAN else LinkKind.PET).takeIf { other != null && it.fits(friend, other) }
 
     BottomPanel(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val name = friend.displayName(resources)
             val question = when {
-                other == null -> if (friend.isPet) stringResource(R.string.link_home_choose, name) else stringResource(R.string.link_choose)
-                home == LinkKind.HUMAN -> stringResource(R.string.link_home, name, other.displayName(resources))
-                home == LinkKind.PET -> stringResource(R.string.link_home, other.displayName(resources), name)
+                other == null -> stringResource(R.string.link_choose)
                 else -> stringResource(R.string.link_question, other.displayName(resources), name)
             }
             Text(question, Modifier.weight(1f).semantics { heading() }, style = title(20.sp))
@@ -75,16 +74,21 @@ fun LinkPanel(friend: Friend, friends: List<Friend>, initialId: String?, onSave:
                         // A friend already linked keeps their links until something else is chosen.
                         family = friend.linkWith(candidate.id, LinkGroup.FAMILY)
                         relation = friend.linkWith(candidate.id, LinkGroup.RELATION)
+                        home = friend.linkWith(candidate.id, LinkGroup.HOME)
                     }
                 }
             }
         }
         if (other != null) {
-            if (home == null) {
-                Kinds(LinkGroup.FAMILY, family) { family = it }
-                Kinds(LinkGroup.RELATION, relation) { relation = it }
+            if (livesWith != null) {
+                val (pet, person) = if (friend.isPet) friend to other else other to friend
+                KindChip(stringResource(R.string.link_home, pet.displayName(resources), person.displayName(resources)), LinkGroup.HOME, home != null) {
+                    home = if (it) livesWith else null
+                }
             }
-            val kinds = home?.let(::listOf) ?: listOfNotNull(family, relation)
+            Kinds(LinkGroup.FAMILY, family) { family = it }
+            Kinds(LinkGroup.RELATION, relation) { relation = it }
+            val kinds = listOfNotNull(family, relation, home)
             PillButton(
                 stringResource(R.string.ok), { onSave(other.id, kinds) },
                 Modifier.align(Alignment.End), enabled = kinds.isNotEmpty(),
@@ -121,13 +125,17 @@ private fun Kinds(group: LinkGroup, selected: LinkKind?, onSelect: (LinkKind?) -
     SectionTitle(stringResource(group.label()))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         LinkKind.entries.filter { it.group == group }.forEach { kind ->
-            val on = kind == selected
-            val shape = RoundedCornerShape(14.dp)
-            Box(
-                Modifier.heightIn(min = 44.dp).clip(shape).background(group.color).border(3.dp, if (on) Palette.Ink else Color.Transparent, shape)
-                    .toggleable(on, role = Role.Checkbox) { onSelect(if (it) kind else null) }.padding(horizontal = 12.dp, vertical = 6.dp),
-                Alignment.Center,
-            ) { Text(stringResource(kind.label()), fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
+            KindChip(stringResource(kind.label()), group, kind == selected) { onSelect(if (it) kind else null) }
         }
     }
+}
+
+@Composable
+private fun KindChip(text: String, group: LinkGroup, on: Boolean, onToggle: (Boolean) -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        Modifier.heightIn(min = 44.dp).clip(shape).background(group.color).border(3.dp, if (on) Palette.Ink else Color.Transparent, shape)
+            .toggleable(on, role = Role.Checkbox, onValueChange = onToggle).padding(horizontal = 12.dp, vertical = 6.dp),
+        Alignment.Center,
+    ) { Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
 }
