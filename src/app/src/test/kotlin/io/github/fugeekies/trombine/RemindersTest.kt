@@ -48,8 +48,9 @@ class RemindersTest {
         assertTrue(shown.isEmpty())
     }
 
-    @Test fun `the app never asks for the Internet`() {
+    @Test fun `the Internet serves the updates, and calls stay with the phone app`() {
         val permissions = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
-        assertFalse(Manifest.permission.INTERNET in permissions)
+        assertTrue(Manifest.permission.INTERNET in permissions)
+        assertFalse(Manifest.permission.CALL_PHONE in permissions)
     }
 }

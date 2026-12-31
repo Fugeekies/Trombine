@@ -313,6 +313,14 @@
     <string name="lock_unavailable">Configura primero un código o una huella en los ajustes del teléfono.</string>
     <string name="unlock">Desbloquear</string>
     <string name="unlock_prompt">Abre tus fichas</string>
+    <string name="update_title">Actualización</string>
+    <string name="update_text">Versión %s. Toca para buscar una más reciente.</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_none">Versión %s, la más reciente.</string>
+    <string name="update_failed">No se pudo comprobar. Revisa tu conexión y toca para intentarlo de nuevo.</string>
+    <string name="update_found_title">Descargar la versión %s</string>
+    <string name="update_found_text">Tu navegador descarga el archivo. Ábrelo para instalarlo: tus fichas se quedan.</string>
+    <string name="update_no_browser">No hay navegador para descargar la actualización.</string>
 
     <!-- Reminders -->
     <string name="channel_birthdays">Cumpleaños</string>

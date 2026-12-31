@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Birthday reminders, asked when the user turns them on. No Internet permission: the sheets stay on the phone. -->
+    <!-- Birthday reminders, asked when the user turns them on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Only to look for a new version, when the user touches that line in the settings. The sheets stay on the phone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".TrombineApplication"

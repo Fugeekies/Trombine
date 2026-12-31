@@ -34,6 +34,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.fugeekies.trombine.data.FriendsJson
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.Release
 import io.github.fugeekies.trombine.domain.UnreadableBackupException
 import io.github.fugeekies.trombine.platform.AppLock
 import io.github.fugeekies.trombine.platform.BirthdayReminders
@@ -44,13 +45,15 @@ import io.github.fugeekies.trombine.ui.TrombineApp
 import io.github.fugeekies.trombine.ui.TrombineTheme
 import io.github.fugeekies.trombine.ui.TrombineViewModel
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
+import io.github.fugeekies.trombine.ui.settings.UpdateState
 import io.github.fugeekies.trombine.ui.title
 import java.io.IOException
 import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The only window. Talks to the system: files, notifications, unlocking. */
+/** The only window. Talks to the system: files, notifications, unlocking, updates. */
 class MainActivity : FragmentActivity() {
     private val app get() = application as TrombineApplication
     private val model by viewModels<TrombineViewModel> {
@@ -62,6 +65,7 @@ class MainActivity : FragmentActivity() {
     private var lock by mutableStateOf(false)
     private var folders by mutableStateOf(false)
     private var language by mutableStateOf("")
+    private var update by mutableStateOf<UpdateState>(UpdateState.Unknown)
     private var toImport by mutableStateOf<List<Friend>?>(null)
 
     /** The file picker is another app: coming back from it must not ask for the code again. */
@@ -102,7 +106,7 @@ class MainActivity : FragmentActivity() {
             TrombineTheme {
                 if (lock && !model.unlocked) LockScreen(::unlock)
                 else {
-                    TrombineApp(model, today, SettingsActions(reminders, lock, ::pickExport, ::pickImport, ::switchReminders, ::switchLock, folders, ::chooseFolders, language, ::chooseLanguage))
+                    TrombineApp(model, today, SettingsActions(reminders, lock, ::pickExport, ::pickImport, ::switchReminders, ::switchLock, folders, ::chooseFolders, language, ::chooseLanguage, version, update, ::checkUpdate, ::download))
                     toImport?.let { ImportDialog(it) }
                     if (model.saveFailed) {
                         LaunchedEffect(Unit) {
@@ -161,6 +165,32 @@ class MainActivity : FragmentActivity() {
         if (tag == language) return
         language = tag
         if (Language.set(this, tag)) recreate()
+    }
+
+    private val version by lazy { packageManager.getPackageInfo(packageName, 0).versionName.orEmpty() }
+
+    /** The only access to the Internet, and only when the user asks. Not on [TrombineApplication.io]: a slow network must not delay a save. */
+    private fun checkUpdate() {
+        if (update == UpdateState.Checking) return
+        update = UpdateState.Checking
+        lifecycleScope.launch {
+            update = withContext(Dispatchers.IO) {
+                try {
+                    app.releases.latest()?.takeIf { it.isNewerThan(version) }?.let(UpdateState::Available) ?: UpdateState.UpToDate
+                } catch (_: IOException) {
+                    UpdateState.Failed
+                }
+            }
+        }
+    }
+
+    /** The browser downloads the file, then Android installs it over this version. */
+    private fun download(release: Release) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.download)))
+        } catch (_: ActivityNotFoundException) {
+            toast(R.string.update_no_browser)
+        }
     }
 
     /** With the lock on, the sheets do not show in the list of recent apps either. */
