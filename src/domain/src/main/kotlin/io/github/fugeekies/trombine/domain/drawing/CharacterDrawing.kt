@@ -239,6 +239,12 @@ private class CharacterDrawing(private val look: Look, private val pose: Pose) {
     private fun hairBehindBody(): List<Shape> = when (hair) {
         Hair.AFRO -> listOf(Shape(circle(0f, -20f, 61f), dark(hairColor, .15f)))
         Hair.LONG -> listOf(Shape("M-45-14C-45-46-24-58 0-58S45-46 45-14C46 24 60 60 54 98 34 110-34 110-54 98-60 60-46 24-45-14Z", dark(hairColor, .14f)))
+        Hair.LONG_CURLY -> {
+            val color = dark(hairColor, .2f)
+            listOf(Shape("M-46-14C-46-46-24-59 0-59S46-46 46-14L50 88H-50Z", color)) +
+                bothSides(Triple(48f, 4f, 12f), Triple(53f, 24f, 13f), Triple(54f, 46f, 13f), Triple(52f, 68f, 13f), Triple(45f, 86f, 12f), Triple(30f, 94f, 12f), Triple(11f, 96f, 12f))
+                    .map { (x, y, r) -> Shape(circle(x, y, r), color) }
+        }
         else -> emptyList()
     }
 
@@ -248,6 +254,12 @@ private class CharacterDrawing(private val look: Look, private val pose: Pose) {
         Hair.BOB -> listOf(Shape("M-46-10C-46-46-24-58 0-58S46-46 46-10L49 38C38 47 28 45 24 38L-24 38C-28 45-38 47-49 38Z", dark(hairColor, .14f)))
         Hair.BUN -> listOf(Shape(circle(0f, -64f, 19f), hairColor), line("M-10-69C-4-76 6-76 11-70", mix(hairColor, WHITE, .22f), 3.5f))
         Hair.PONYTAIL -> listOf(Shape("M26-46C62-58 74-20 62 20 58 38 50 44 46 48 48 20 44-4 24-24Z", dark(hairColor, .1f)))
+        // The ringlets that fall in front of the shoulders.
+        Hair.LONG_CURLY -> {
+            val ringlets = bothSides(Triple(43f, 4f, 11f), Triple(47f, 20f, 12f), Triple(49f, 37f, 12f), Triple(47f, 54f, 11.5f), Triple(44f, 69f, 10.5f), Triple(42f, 82f, 8.5f))
+            val coils = ringlets.joinToString("") { (x, y, r) -> "M${n(x - r * .6f)} ${n(y - 1)}Q${n(x)} ${n(y + r * .8f)} ${n(x + r * .6f)} ${n(y - 1)}" }
+            ringlets.map { (x, y, r) -> Shape(circle(x, y, r), hairColor) } + line(coils, dark(hairColor, .22f), 2.6f)
+        }
         else -> emptyList()
     }
 
@@ -267,6 +279,10 @@ private class CharacterDrawing(private val look: Look, private val pose: Pose) {
         Hair.AFRO -> listOf(Shape("M-38-2C-42-30-24-46 0-46S42-30 38-2C34-16 28-25 20-28 8-31-8-31-20-28-28-25-34-16-38-2Z", hairColor))
         Hair.BOB -> listOf(Shape("M-43 14C-50-38-28-59 0-59S50-38 43 14C41 4 40-6 37-15 14-11-14-11-37-15-40-6-41 4-43 14Z", hairColor))
         Hair.LONG, Hair.PONYTAIL -> listOf(Shape(PARTED_HAIR, hairColor))
+        Hair.LONG_CURLY -> listOf(Shape(PARTED_HAIR, hairColor)) + curls(
+            9f, hairColor,
+            -41f to -8f, -39f to -24f, -29f to -38f, -15f to -47f, 1f to -50f, 17f to -47f, 30f to -38f, 39f to -24f, 41f to -8f,
+        ) + line("M-31-37Q-26-46-17-48M-3-52Q6-55 14-49M-38-18Q-38-25-34-30", mix(hairColor, WHITE, .22f), 3f)
         Hair.BUN -> listOf(Shape(CAP_HAIR, hairColor), line("M-13-54Q0-48 13-54", 0xff5a4e, 5f))
         Hair.BRAIDS -> listOf(Shape(PARTED_HAIR, hairColor)) + listOf(-1, 1).flatMap { side ->
             List(5) { i ->
@@ -277,6 +293,9 @@ private class CharacterDrawing(private val look: Look, private val pose: Pose) {
 
     private fun curls(radius: Float, color: Int, vararg centers: Pair<Float, Float>) =
         centers.map { (x, y) -> Shape(circle(x, y, radius), color) }
+
+    /** Each circle (x, y, radius) on the left, then on the right. */
+    private fun bothSides(vararg circles: Triple<Float, Float, Float>) = circles.flatMap { (x, y, r) -> listOf(Triple(-x, y, r), Triple(x, y, r)) }
 
     private fun p(x: Float, y: Float) = "${n(CENTER + x)} ${n(y)}"
 

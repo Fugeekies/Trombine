@@ -6,6 +6,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Added
 
+- Coiffure « long bouclé ».
+- Museau écrasé pour les chiens et les chats (carlin, bouledogue, persan), et motif « masque » pour une face et des oreilles d'une autre couleur.
 - Dates importantes : première rencontre, vacances… Une date se note une fois avec ceux qui y étaient et se voit sur chacune de leurs fiches. Elle peut être incomplète (« août 2019 », « été 2019 », « 2019 »), et la recherche la trouve.
 - Ma fiche, dans Réglages : une seule, avec les mêmes détails qu'un ami. On se relie à ses amis et à ses animaux depuis sa fiche ou la leur, en choisissant « Moi ». Ses animaux passent en tête de la liste.
 - Animaux : chien, chat, lapin, hamster et cochon d'Inde à dessiner, avec leur fiche (goûts, santé, cadeaux, notes, vétérinaire), leur race et la personne avec qui ils vivent. Filtre Tous, Amis ou Animaux au-dessus de la liste.
@@ -29,6 +31,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Changed
 
+- Les poils longs d'un animal se voient sur tout le corps, plus seulement sur la tête, le poitrail et la queue.
 - Supprimer est plus simple : une poubelle sur chaque lien de la liste, et une autre en haut de la fiche. Une confirmation est demandée dans les deux cas.
 - Créer une fiche se fait en deux étapes : d'abord le prénom, le surnom et l'anniversaire (nom, race et anniversaire pour un animal), ensuite le dessin. L'éditeur n'a plus de champ pour le nom. Abandonner une fiche commencée demande confirmation.
 - Les cheveux, les yeux et la taille ne sont plus écrits à côté du personnage. La recherche les trouve toujours.

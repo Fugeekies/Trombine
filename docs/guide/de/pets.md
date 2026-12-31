@@ -8,6 +8,8 @@ Ein Tier hat ein eigenes Profil, in der Liste mit deinen Freunden: Hund, Katze, 
 
 Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib Name, Rasse und Geburtstag auf, tippe auf **Zeichnen** und wähle dann Tier, Ohren, Fell, Augen, Mund, Accessoire und Größe. Der **Würfel** schlägt eines zufällig vor, der **Pfeil** macht rückgängig.
 
+Hunde und Katzen können eine **platte** Schnauze haben, unter **Kopf**. Für einen Mops wählst du dazu unter **Fell** das Muster **Maske**, mit Schwarz als zweiter Farbe.
+
 ## Bei wem es lebt, und seine Familie
 
 Tippe im Profil auf **Verbindung hinzufügen** und wähle eine Person oder ein anderes Tier.

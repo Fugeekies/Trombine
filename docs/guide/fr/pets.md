@@ -8,6 +8,8 @@ Un animal a sa propre fiche, dans la liste avec tes amis : chien, chat, lapin, h
 
 Sur **Amis**, touche **+**, puis **Un animal**. Écris son nom, sa race et son anniversaire, touche **Dessiner**, puis choisis l'animal, ses oreilles, son pelage, ses yeux, sa bouche, son accessoire et sa taille. Le **dé** en propose un au hasard, la **flèche** annule.
 
+Un chien ou un chat peut avoir un museau **écrasé**, dans **Tête**. Pour un carlin, ajoute le motif **masque** dans **Pelage**, avec le noir en deuxième couleur.
+
 ## Avec qui il vit, et sa famille
 
 Sur sa fiche, touche **Ajouter un lien** et choisis une personne ou un autre animal.

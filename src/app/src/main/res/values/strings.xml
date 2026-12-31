@@ -197,6 +197,7 @@
     <string name="hair_afro">afro</string>
     <string name="hair_bob">bob</string>
     <string name="hair_long">long</string>
+    <string name="hair_long_curly">long curls</string>
     <string name="hair_bun">bun</string>
     <string name="hair_ponytail">ponytail</string>
     <string name="hair_braids">braids</string>
@@ -376,6 +377,7 @@
     <string name="coat_blaze">blaze</string>
     <string name="coat_patches">patches</string>
     <string name="coat_stripes">stripes</string>
+    <string name="coat_mask">mask</string>
     <string name="fur_short">short</string>
     <string name="fur_long">long</string>
     <string name="fur_black">black</string>
@@ -388,6 +390,9 @@
     <string name="fur_white">white</string>
     <string name="eyes_amber">amber</string>
     <string name="eyes_black">black</string>
+    <string name="pet_muzzle">Muzzle</string>
+    <string name="muzzle_classic">classic</string>
+    <string name="muzzle_flat">flat</string>
     <string name="pet_mouth_happy">happy</string>
     <string name="pet_mouth_tongue">tongue</string>
     <string name="wear_collar">collar</string>
