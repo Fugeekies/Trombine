@@ -30,3 +30,7 @@ Una notifica 7 giorni prima, poi il giorno stesso, verso le 9, con le tue idee r
 ## Blocca Trombine
 
 Chiede l'impronta o il codice del telefono a ogni apertura. Le idee regalo non compaiono più nei promemoria.
+
+## Aggiornamento
+
+Tocca **Aggiornamento** per cercare una versione più recente su GitHub. Se c'è, tocca **Scarica**: il browser scarica il file e tu lo apri per installarlo. Le tue schede restano. Trombine non controlla mai da sola.

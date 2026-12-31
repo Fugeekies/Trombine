@@ -312,6 +312,14 @@
     <string name="lock_unavailable">First set a code or a fingerprint in the phone settings.</string>
     <string name="unlock">Unlock</string>
     <string name="unlock_prompt">Open your profiles</string>
+    <string name="update_title">Update</string>
+    <string name="update_text">Version %s. Tap to look for a newer one.</string>
+    <string name="update_checking">Searching…</string>
+    <string name="update_none">Version %s, the latest.</string>
+    <string name="update_failed">Could not check. Look at your connection, then tap to try again.</string>
+    <string name="update_found_title">Download version %s</string>
+    <string name="update_found_text">Your browser downloads the file. Open it to install it: your profiles stay.</string>
+    <string name="update_no_browser">No browser to download the update.</string>
 
     <!-- Reminders -->
     <string name="channel_birthdays">Birthdays</string>

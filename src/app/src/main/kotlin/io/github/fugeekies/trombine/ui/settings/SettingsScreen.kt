@@ -21,16 +21,29 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.trombine.R
 import io.github.fugeekies.trombine.domain.Friend
+import io.github.fugeekies.trombine.domain.Release
 import io.github.fugeekies.trombine.platform.Language
 import io.github.fugeekies.trombine.ui.Palette
 import io.github.fugeekies.trombine.ui.components.ScreenTitle
 import io.github.fugeekies.trombine.ui.title
+
+/** What is known of a newer version. Unknown until the user asks. */
+sealed interface UpdateState {
+    data object Unknown : UpdateState
+    data object Checking : UpdateState
+    data object UpToDate : UpdateState
+    data object Failed : UpdateState
+    data class Available(val release: Release) : UpdateState
+}
 
 /** What the settings can do; the activity does it, since each one talks to the system. */
 data class SettingsActions(
@@ -45,6 +58,11 @@ data class SettingsActions(
     /** Tag of the chosen language, empty to follow the phone. */
     val language: String = "",
     val onLanguage: (String) -> Unit = {},
+    /** The installed version. */
+    val version: String = "",
+    val update: UpdateState = UpdateState.Unknown,
+    val onCheckUpdate: () -> Unit = {},
+    val onDownload: (Release) -> Unit = {},
 )
 
 @Composable
@@ -64,6 +82,7 @@ fun SettingsScreen(actions: SettingsActions, me: Friend?, onMe: () -> Unit) {
             LanguageChoice(actions.language, actions.onLanguage)
             Line(R.string.reminders_title, R.string.reminders_text, Modifier.toggleable(actions.reminders, role = Role.Switch, onValueChange = actions.onReminders), actions.reminders)
             Line(R.string.lock_title, R.string.lock_text, Modifier.toggleable(actions.lock, role = Role.Switch, onValueChange = actions.onLock), actions.lock)
+            UpdateLine(actions)
         }
     }
 }
@@ -106,11 +125,30 @@ private fun Choice(text: String, on: Boolean, modifier: Modifier = Modifier, onC
 }
 
 @Composable
-private fun Line(title: Int, text: Int, action: Modifier, checked: Boolean? = null) {
+private fun UpdateLine(actions: SettingsActions) {
+    val state = actions.update
+    val text = when (state) {
+        UpdateState.Unknown -> stringResource(R.string.update_text, actions.version)
+        UpdateState.Checking -> stringResource(R.string.update_checking)
+        UpdateState.UpToDate -> stringResource(R.string.update_none, actions.version)
+        UpdateState.Failed -> stringResource(R.string.update_failed)
+        is UpdateState.Available -> stringResource(R.string.update_found_text)
+    }
+    val title = if (state is UpdateState.Available) stringResource(R.string.update_found_title, state.release.version) else stringResource(R.string.update_title)
+    val onClick = { if (state is UpdateState.Available) actions.onDownload(state.release) else actions.onCheckUpdate() }
+    // The answer comes later: a screen reader says it.
+    Line(title, text, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.clickable(state != UpdateState.Checking, role = Role.Button, onClick = onClick))
+}
+
+@Composable
+private fun Line(title: Int, text: Int, action: Modifier, checked: Boolean? = null) = Line(stringResource(title), stringResource(text), action, checked)
+
+@Composable
+private fun Line(title: String, text: String, action: Modifier, checked: Boolean? = null) {
     Row(Modifier.fillMaxWidth().then(action).padding(vertical = 14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(title), fontWeight = FontWeight.Bold)
-            Text(stringResource(text), color = Palette.Muted, fontSize = 15.sp)
+            Text(title, fontWeight = FontWeight.Bold)
+            Text(text, color = Palette.Muted, fontSize = 15.sp)
         }
         if (checked != null) Switch(checked, null)
     }

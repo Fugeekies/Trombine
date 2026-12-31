@@ -4,7 +4,7 @@
 
 ## Où sont mes fiches ?
 
-Seulement sur ton téléphone. Trombine n'a pas la permission d'accéder à Internet et n'est pas dans la sauvegarde automatique de Google.
+Seulement sur ton téléphone. Trombine ne va sur Internet que pour chercher une mise à jour, quand tu le demandes dans les [réglages](settings.md#mise-à-jour), et n'envoie rien de tes fiches. Elle n'est pas dans la sauvegarde automatique de Google.
 
 ## Comment changer de téléphone ?
 

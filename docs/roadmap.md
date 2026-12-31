@@ -46,6 +46,13 @@ Dire à l'application qui l'utilise, pour se relier aux autres sans se créer co
 - [x] **Traductions et guide**, dans les cinq langues.
 - [ ] **Essai sur un téléphone.**
 
+### Jalon 15 — Mise à jour depuis Réglages
+Savoir s'il y a une nouvelle version et la télécharger en un toucher. Demande du 31/12/2026.
+- [x] **Internet :** autorisé pour cela seulement, quand l'utilisateur le demande. Choix du 31/12/2026.
+- [x] **Réglages :** version installée, recherche sur GitHub, puis téléchargement dans le navigateur.
+- [x] **Confidentialité :** site, guide et README corrigés, dans les cinq langues.
+- [ ] **Essai sur un téléphone**, avec deux versions publiées.
+
 ### Jalon 10 — Créer une fiche en deux étapes
 Le nom se saisit aujourd'hui en haut de l'éditeur, entre les boutons, et il est illisible. Demande du 31/12/2026.
 - [x] **Maquette :** la page d'identité, puis le dessin (`creation.html`).

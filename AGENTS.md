@@ -8,7 +8,7 @@ Trombine est une application Android pour dessiner ses amis avec un éditeur de 
 
 Décisions du 30/12/2026 :
 
-- **Aucun compte à créer** : les fiches restent sur le téléphone, l'application n'a pas la permission Internet.
+- **Aucun compte à créer** : les fiches restent sur le téléphone. Internet ne sert qu'à chercher une mise à jour, quand l'utilisateur la demande (décision du 31/12/2026, `docs/adr/0003-internet-for-updates-only.md`).
 - **Android seulement** : pas de version PC.
 - **La maquette de `docs/design/mockups/` fait foi** pour l'apparence et la navigation.
 
@@ -37,7 +37,7 @@ En français, dans `docs/`, sauf le guide d'utilisation (`docs/guide/<langue>/`)
 ## Règles métier
 
 - Une allergie est toujours mise en évidence, en rouge, dans la recherche et dans son propre groupe de la fiche (décision du 30/12/2026, sans bandeau).
-- Appeler et chercher un itinéraire passent par les autres applications du téléphone : Trombine n'a ni permission d'appel, ni Internet.
+- Appeler et chercher un itinéraire passent par les autres applications du téléphone : Trombine n'a pas la permission d'appel, et n'envoie jamais une adresse elle-même.
 - La recherche ignore les accents et les majuscules, et porte aussi sur l'apparence (« yeux verts »).
 - Un lien entre deux amis existe toujours sur les deux fiches, dans le bon sens (parent d'un côté, enfant de l'autre). Deux amis, humains ou animaux, ont au plus un lien de famille et un lien de relation. Entre un animal et une personne, « Vit avec » s'y ajoute (décision du 31/12/2026).
 - Une option de dessin ne change jamais de nom enregistré : les fiches existantes doivent rester lisibles.

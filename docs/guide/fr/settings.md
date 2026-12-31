@@ -30,3 +30,7 @@ Une notification 7 jours avant, puis le jour même, vers 9 h, avec tes idées ca
 ## Verrouiller Trombine
 
 Demande ton empreinte ou le code du téléphone à chaque ouverture. Les idées cadeaux n'apparaissent alors plus dans les rappels.
+
+## Mise à jour
+
+Touche **Mise à jour** pour chercher une version plus récente sur GitHub. S'il y en a une, touche **Télécharger** : ton navigateur récupère le fichier, et tu l'ouvres pour l'installer. Tes fiches restent. Trombine ne vérifie jamais toute seule.

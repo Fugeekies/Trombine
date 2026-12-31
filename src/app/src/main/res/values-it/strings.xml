@@ -314,6 +314,14 @@
     <string name="lock_unavailable">Imposta prima un codice o un’impronta nelle impostazioni del telefono.</string>
     <string name="unlock">Sblocca</string>
     <string name="unlock_prompt">Apri le tue schede</string>
+    <string name="update_title">Aggiornamento</string>
+    <string name="update_text">Versione %s. Tocca per cercarne una più recente.</string>
+    <string name="update_checking">Ricerca…</string>
+    <string name="update_none">Versione %s, la più recente.</string>
+    <string name="update_failed">Impossibile verificare. Controlla la connessione, poi tocca per riprovare.</string>
+    <string name="update_found_title">Scarica la versione %s</string>
+    <string name="update_found_text">Il browser scarica il file. Aprilo per installarlo: le tue schede restano.</string>
+    <string name="update_no_browser">Nessun browser per scaricare l’aggiornamento.</string>
 
     <!-- Reminders -->
     <string name="channel_birthdays">Compleanni</string>

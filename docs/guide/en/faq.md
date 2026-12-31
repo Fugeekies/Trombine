@@ -4,7 +4,7 @@
 
 ## Where are my profiles?
 
-Only on your phone. Trombine does not have permission to access the Internet and is not part of Google's automatic backup.
+Only on your phone. Trombine only goes online to look for an update, when you ask it to in [Settings](settings.md#update), and never sends anything from them. It is not part of Google's automatic backup.
 
 ## How do I change phones?
 

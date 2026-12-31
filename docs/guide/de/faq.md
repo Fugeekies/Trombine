@@ -4,7 +4,7 @@
 
 ## Wo sind meine Profile?
 
-Nur auf deinem Handy. Trombine darf nicht auf das Internet zugreifen und ist nicht Teil der automatischen Google-Sicherung.
+Nur auf deinem Handy. Trombine geht nur ins Internet, um nach einem Update zu suchen, wenn du es in den [Einstellungen](settings.md#update) verlangst, und sendet nichts aus deinen Profilen. Sie ist nicht Teil der automatischen Google-Sicherung.
 
 ## Wie wechsle ich das Handy?
 
