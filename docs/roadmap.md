@@ -96,7 +96,7 @@ Savoir si des gens veulent vraiment dessiner et noter leurs amis.
 
 ## Terminés
 
-### Jalon 14 — Plus de choix dans les dessins — 31/12/2026 · PR [#15](https://github.com/Fugeekies/Trombine/pull/15)
+### Jalon 14 — Plus de choix dans les dessins — 31/12/2026 · PR [#15](https://github.com/Fugeekies/Trombine/pull/15)
 Il manquait de vrais cheveux longs et bouclés, un museau écrasé pour les chiens comme les carlins, et des poils longs sur le corps. Demande du 31/12/2026.
 - [x] **Cheveux :** « long bouclé », en plus de « bouclé ».
 - [x] **Museau :** écrasé, pour les chiens et les chats, et motif « masque » pour la face noire d'un carlin.
