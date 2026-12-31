@@ -9,7 +9,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
@@ -31,7 +30,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,8 +39,6 @@ import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.components.*
 import kotlin.math.roundToInt
 
-const val MAX_NAME = 24
-
 private enum class EditorTab(val label: Int, val pet: Boolean = false) {
     HAIR(R.string.tab_hair), FACE(R.string.tab_face), BODY(R.string.tab_body), CLOTHES(R.string.tab_clothes), ACCESSORIES(R.string.tab_accessories),
     SPECIES(R.string.pet_tab_species, true), EARS(R.string.pet_tab_ears, true), COAT(R.string.pet_tab_coat, true), EYES(R.string.group_eyes, true),
@@ -50,7 +46,7 @@ private enum class EditorTab(val label: Int, val pet: Boolean = false) {
 }
 
 @Composable
-fun EditorScreen(friend: Friend, canUndo: Boolean, onLook: (Portrait) -> Unit, onName: (String) -> Unit, onUndo: () -> Unit, onRandom: () -> Unit, onDone: () -> Unit) {
+fun EditorScreen(friend: Friend, canUndo: Boolean, onLook: (Portrait) -> Unit, onUndo: () -> Unit, onRandom: () -> Unit, onDone: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(if (friend.isPet) EditorTab.SPECIES else EditorTab.HAIR) }
     // While a slider moves, only this preview changes; the friend changes once, when the finger leaves.
     var preview by remember(friend.portrait) { mutableStateOf(friend.portrait) }
@@ -58,11 +54,7 @@ fun EditorScreen(friend: Friend, canUndo: Boolean, onLook: (Portrait) -> Unit, o
         Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             RoundButton(Glyph.UNDO, stringResource(R.string.undo), onUndo, enabled = canUndo)
             RoundButton(Glyph.DICE, stringResource(R.string.random), onRandom)
-            PlainField(
-                friend.name, { onName(it.take(MAX_NAME)) }, stringResource(if (friend.isPet) R.string.pet_name else R.string.first_name), Modifier.weight(1f),
-                hint = stringResource(if (friend.isPet) R.string.unnamed_pet else R.string.unnamed), background = Color.Transparent, style = title(if (friend.name.length > 7) 16.sp else 22.sp).copy(textAlign = TextAlign.Center), padding = 4.dp,
-                keyboard = KeyboardOptions(KeyboardCapitalization.Words),
-            )
+            Spacer(Modifier.weight(1f))
             PillButton(stringResource(R.string.done), onDone)
         }
         Box(Modifier.padding(start = 18.dp, end = 18.dp, top = 4.dp).fillMaxWidth().weight(1f).heightIn(max = 322.dp).clip(RoundedCornerShape(30.dp)).background(friend.card.color)) {

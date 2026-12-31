@@ -3,7 +3,9 @@ package io.github.fugeekies.trombine
 import android.content.Intent
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.dp
 import io.github.fugeekies.trombine.domain.*
 import io.github.fugeekies.trombine.ui.*
 import io.github.fugeekies.trombine.ui.settings.SettingsActions
@@ -39,6 +41,14 @@ class JourneyTest {
         start(emptyList())
         text("Dessiner").performClick()
         button("Prénom").performTextInput("Camille ")
+        button("Surnom").performTextInput("Cam")
+        button("Jour").performTextInput("31")
+        button("Mois").performTextInput("4")
+        text("Cette date n’existe pas.").assertIsDisplayed()
+        text("Dessiner").assertIsNotEnabled()
+        button("Mois").performTextReplacement("5")
+        text("Dessiner").performClick()
+        button("Prénom").assertDoesNotExist()
         text("afro").performScrollTo().performClick()
         button("Couleur : roux").performScrollTo().performClick()
         text("Terminé").performClick()
@@ -48,7 +58,7 @@ class JourneyTest {
         button("Détail à noter").performTextInput("Kiwi")
         button("Enregistrer le détail").performClick()
         val friend = repository.saved.single()
-        assertEquals("Camille", friend.name)
+        assertEquals(listOf("Camille", "Cam", Birthday(31, 5)), listOf(friend.name, friend.nickname, friend.birthday))
         assertEquals(Hair.AFRO to HairColor.RED, friend.look.hair to friend.look.hairColor)
         assertEquals(listOf(Detail(DetailKind.ALLERGY, "Kiwi")), friend.details)
     }
@@ -57,12 +67,97 @@ class JourneyTest {
         start(FRIENDS)
         button("Ajouter").performClick()
         text("Un ami").performClick()
+        text("Nouvel ami").assertIsDisplayed()
+        assertEquals(FRIENDS, repository.saved)
+        button("Retour").performClick()
+        text("Mes amis").assertIsDisplayed()
+        button("Ajouter").performClick()
+        text("Un animal").performClick()
+        text("Dessiner").performClick()
         compose.waitForIdle()
         assertEquals(7, repository.saved.size)
         compose.runOnIdle { assertTrue(model.back()) }
-        compose.waitForIdle()
-        assertEquals(FRIENDS, repository.saved)
+        text("Nouvel animal").assertIsDisplayed()
+        compose.runOnIdle { assertTrue(model.back()) }
         text("Mes amis").assertIsDisplayed()
+        assertEquals(FRIENDS, repository.saved)
+    }
+
+    @Test fun `going back from the drawing loses nothing, giving up asks first`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.create() }
+        button("Prénom").performTextInput("Camille")
+        button("Jour").performTextInput("3")
+        button("Mois").performTextInput("7")
+        text("Dessiner").performClick()
+        text("afro").performScrollTo().performClick()
+        compose.runOnIdle { model.back() }
+        button("Prénom").assertTextEquals("Camille").performTextReplacement("Camille B")
+        button("Jour").assertTextEquals("3")
+        text("Dessiner").performClick()
+        button("Annuler").assertIsEnabled()
+        compose.runOnIdle { model.back() }
+        button("Retour").performClick()
+        text("Abandonner cette fiche ?").assertIsDisplayed()
+        text("Continuer").performClick()
+        button("Prénom").assertTextEquals("Camille B")
+        compose.waitForIdle()
+        repository.saved.first().let { assertEquals(Triple("Camille B", Birthday(3, 7), Hair.AFRO), Triple(it.name, it.birthday, it.look.hair)) }
+        button("Retour").performClick()
+        text("Abandonner").performClick()
+        text("Mes amis").assertIsDisplayed()
+        assertEquals(FRIENDS, repository.saved)
+    }
+
+    @Test fun `an incomplete date alone is not lost without asking`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.create() }
+        button("Jour").performTextInput("3")
+        button("Retour").performClick()
+        text("Abandonner").performClick()
+        text("Mes amis").assertIsDisplayed()
+        assertEquals(FRIENDS, repository.saved)
+    }
+
+    @Test fun `turning the phone keeps the text and the question`() {
+        repository = MemoryRepository(FRIENDS)
+        model = TrombineViewModel(repository, Dispatchers.Unconfined)
+        val phone = StateRestorationTester(compose)
+        phone.setContent { TrombineTheme { TrombineApp(model, MOCKUP_DAY, SettingsActions()) } }
+        compose.runOnIdle { model.create(pet = true) }
+        button("Race").performTextInput("Beagle")
+        button("Jour").performTextInput("31")
+        phone.emulateSavedInstanceStateRestore()
+        button("Race").assertTextEquals("Beagle")
+        button("Jour").assertTextEquals("31")
+        button("Retour").performClick()
+        phone.emulateSavedInstanceStateRestore()
+        text("Continuer").performClick()
+        button("Race").assertTextEquals("Beagle")
+    }
+
+    @Test fun `a reminder opened during a creation keeps what was started`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.create(); model.openFriend("ines") }
+        text("« Nénette »").assertIsDisplayed()
+        assertEquals(FRIENDS, repository.saved)
+        compose.runOnIdle { model.create() }
+        button("Prénom").performTextInput("Camille")
+        compose.runOnIdle { model.openFriend("ines") }
+        text("« Nénette »").assertIsDisplayed()
+        assertEquals(listOf("Camille") + FRIENDS.map { it.name }, repository.saved.map { it.name })
+        compose.runOnIdle { model.back() }
+        text("Mes amis").assertIsDisplayed()
+    }
+
+    @Test fun `drawing again does not go through the identity`() {
+        start(FRIENDS)
+        compose.runOnIdle { model.openFriend("ines") }
+        text("Dessiner").performClick()
+        button("Prénom").assertDoesNotExist()
+        compose.runOnIdle { model.back() }
+        text("« Nénette »").assertIsDisplayed()
+        assertEquals(FRIENDS, repository.saved)
     }
 
     @Test fun `undo gives the previous looks back`() {
@@ -121,9 +216,13 @@ class JourneyTest {
     @Test fun `delete a sheet after confirmation`() {
         start(FRIENDS)
         compose.runOnIdle { model.openFriend("malo") }
-        button("Modifier l’identité").performClick()
-        text("Supprimer cette fiche").performScrollTo().performClick()
-        assertEquals(6, repository.saved.size)
+        button("Supprimer cette fiche").assertTouchWidthIsEqualTo(48.dp).performClick()
+        text("Supprimer la fiche « Malo » ?").assertIsDisplayed()
+        text("Annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Supprimer la fiche « Malo » ?").assertDoesNotExist()
+        button("Supprimer cette fiche").performClick()
         text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(FRIENDS.without("malo"), repository.saved)
@@ -169,11 +268,45 @@ class JourneyTest {
         text("Enregistrer").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(listOf(Link("ines", LinkKind.ACQUAINTANCES)), saved("malo").links)
-        button("Modifier le lien avec Malo").performScrollTo().performClick()
-        button("Supprimer ce lien").performClick()
+        button("Supprimer le lien avec Malo").performScrollTo().performClick()
+        text("Supprimer le lien avec Malo ?").assertIsDisplayed()
+        text("Annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("ines", LinkKind.ACQUAINTANCES)), saved("malo").links)
+        button("Supprimer le lien avec Malo").performScrollTo().performClick()
+        text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(emptyList<Link>(), saved("malo").links)
-        assertFalse(saved("ines").links.any { it.friendId == "malo" })
+        assertEquals(ines.links.filter { it.friendId != "malo" }, saved("ines").links)
+        button("Supprimer le lien avec Malo").assertDoesNotExist()
+        button("Supprimer le lien avec Awa").assertExists()
+    }
+
+    @Test fun `delete every link of an animal with a person at once`() {
+        start(EVERYONE.link("biscotte", "malo", listOf(LinkKind.PARENT, LinkKind.CLOSE_FRIENDS, LinkKind.HUMAN)))
+        val others = saved("malo").links.filter { it.friendId != "biscotte" }
+        compose.runOnIdle { model.openFriend("biscotte") }
+        text("Vit avec Malo").performClick()
+        text("Parent, amis très proches, vit avec").assertExists()
+        button("Supprimer le lien avec Malo").performScrollTo().performClick()
+        text("Tout ce qui relie ces deux fiches sera effacé. Les fiches elles-mêmes sont gardées.").assertIsDisplayed()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(emptyList<Link>(), saved("biscotte").links)
+        assertEquals(others, saved("malo").links)
+        text("Ajouter un lien").assertIsDisplayed()
+    }
+
+    @Test fun `delete a link between two animals`() {
+        start(EVERYONE.link("pixel", "caramel", listOf(LinkKind.CHILD)))
+        compose.runOnIdle { model.openFriend("pixel") }
+        text("2 liens").performClick()
+        button("Supprimer le lien avec Caramel").performScrollTo().performClick()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("ines", LinkKind.HUMAN)), saved("pixel").links)
+        assertFalse(saved("caramel").links.any { it.friendId == "pixel" })
+        text("Vit avec Inès").assertIsDisplayed()
     }
 
     @Test fun `search a link by its name`() {
@@ -249,7 +382,13 @@ class JourneyTest {
         button("Ajouter").performClick()
         text("Qui ajoutes-tu ?").assertIsDisplayed()
         text("Un animal").performClick()
+        button("Surnom").assertDoesNotExist()
         button("Nom").performTextInput("Rex")
+        button("Race").performTextInput("Européen")
+        button("Jour").performTextInput("29")
+        button("Mois").performTextInput("2")
+        text("Dessiner").performClick()
+        button("Nom").assertDoesNotExist()
         text("chat").performClick()
         text("Oreilles").performClick()
         text("touffues").performClick()
@@ -272,6 +411,7 @@ class JourneyTest {
         compose.waitForIdle()
         val rex = repository.saved.single { it.name == "Rex" }
         assertEquals(PetLook(Species.CAT, PetEars.TUFTED), rex.pet)
+        assertEquals("Européen" to Birthday(29, 2), rex.breed to rex.birthday)
         assertEquals(listOf(Detail(DetailKind.CARE, "Vaccin")), rex.details)
         assertEquals(listOf(Link("ines", LinkKind.HUMAN)), rex.links)
         assertTrue(Link(rex.id, LinkKind.PET) in saved("ines").links)
@@ -314,6 +454,25 @@ class JourneyTest {
         text("2 liens").assertIsDisplayed()
     }
 
+    @Test fun `two animals can be linked when there is nobody else`() {
+        start(PETS.filter { it.id == "biscotte" || it.id == "pixel" })
+        compose.runOnIdle { model.openFriend("pixel") }
+        text("Ajouter un lien").performClick()
+        text("Biscotte").performClick()
+        text("Amis très proches").performScrollTo().performClick()
+        text("Enregistrer").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("biscotte", LinkKind.CLOSE_FRIENDS)), saved("pixel").links)
+        assertEquals(listOf(Link("pixel", LinkKind.CLOSE_FRIENDS)), saved("biscotte").links)
+    }
+
+    @Test fun `alone, an animal has nobody to be linked to`() {
+        start(PETS.filter { it.id == "pixel" })
+        compose.runOnIdle { model.openFriend("pixel") }
+        text("Pixel").assertIsDisplayed()
+        text("Ajouter un lien").assertDoesNotExist()
+    }
+
     @Test fun `the dice and undo work on an animal`() {
         start(EVERYONE)
         compose.runOnIdle { model.openFriend("pixel"); model.draw() }
@@ -350,6 +509,7 @@ class JourneyTest {
         text("Réglages").performClick()
         text("Ma fiche").performClick()
         button("Prénom").performTextInput("Camille")
+        text("Dessiner").performClick()
         text("Terminé").performClick()
         text("Ajouter un lien").performClick()
         text("Jules").performScrollTo().performClick()
@@ -377,18 +537,56 @@ class JourneyTest {
     @Test fun `my sheet left untouched is not kept, a deleted one can be made again`() {
         start(FRIENDS + ME)
         compose.runOnIdle { model.tab = Tab.SETTINGS; model.openMe() }
-        button("Modifier l’identité").performClick()
-        text("Supprimer cette fiche").performScrollTo().performClick()
+        button("Supprimer cette fiche").performClick()
+        text("Supprimer la fiche « Camille » ?").assertIsDisplayed()
         text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(FRIENDS, repository.saved)
         text("Ma fiche").performClick()
+        text("Dessiner").performClick()
         compose.waitForIdle()
         assertEquals(7, repository.saved.size)
         compose.runOnIdle { model.back() }
+        compose.runOnIdle { model.back() }
         compose.waitForIdle()
         assertEquals(FRIENDS, repository.saved)
-        text("Ma fiche").assertIsDisplayed()
+        text("Mes amis").assertDoesNotExist()
+        text("Dessine-toi, puis relie-toi à tes amis et à tes animaux").assertIsDisplayed()
+    }
+
+    @Test fun `giving up my sheet leaves nothing and goes back to the settings`() {
+        start(FRIENDS)
+        text("Réglages").performClick()
+        text("Ma fiche").performClick()
+        button("Prénom").performTextInput("Camille")
+        text("Dessiner").performClick()
+        text("afro").performScrollTo().performClick()
+        compose.runOnIdle { model.back() }
+        button("Prénom").assertTextEquals("Camille")
+        button("Retour").performClick()
+        text("Abandonner").performClick()
+        compose.waitForIdle()
+        assertEquals(FRIENDS, repository.saved)
+        text("Dessine-toi, puis relie-toi à tes amis et à tes animaux").assertIsDisplayed()
+    }
+
+    @Test fun `delete a link with me, from my sheet and from the other one`() {
+        start(EVERYONE_AND_ME)
+        compose.runOnIdle { model.openMe() }
+        text("2 liens").performClick()
+        button("Supprimer le lien avec Jules").performScrollTo().performClick()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Link("popcorn", LinkKind.PET)), saved("me").links)
+        assertEquals(emptyList<Link>(), saved("jules").links)
+        compose.runOnIdle { model.openFriend("popcorn") }
+        text("Vit avec Camille").performClick()
+        button("Supprimer le lien avec Camille").performScrollTo().performClick()
+        text("Supprimer le lien avec Camille ?").assertIsDisplayed()
+        text("Supprimer").performClick()
+        compose.waitForIdle()
+        assertEquals(emptyList<Link>(), saved("me").links)
+        assertEquals(emptyList<Link>(), saved("popcorn").links)
     }
 
     @Test fun `I am neither in the list, nor in the search, nor in the presents`() {

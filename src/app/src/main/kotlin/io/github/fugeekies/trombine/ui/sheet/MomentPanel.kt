@@ -8,9 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -56,13 +54,8 @@ fun MomentPanel(friend: Friend, friends: List<Friend>, initial: Moment?, onSave:
     var deleting by rememberSaveable { mutableStateOf(false) }
 
     if (deleting) {
-        AlertDialog(
-            onDismissRequest = { deleting = false },
-            title = { Text(stringResource(R.string.delete_moment_title), style = title(22.sp)) },
-            text = { Text(stringResource(R.string.delete_moment_text, before.joinToString(", ") { it.displayName(resources) })) },
-            confirmButton = { TextButton(onDelete) { Text(stringResource(R.string.delete), color = Palette.Alert, fontWeight = FontWeight.Bold) } },
-            dismissButton = { TextButton({ deleting = false }) { Text(stringResource(R.string.cancel)) } },
-        )
+        val consequence = if (before.isEmpty()) stringResource(R.string.delete_moment_alone) else stringResource(R.string.delete_moment_text, before.joinToString(", ") { it.displayName(resources) })
+        DeleteDialog(stringResource(R.string.delete_moment_title), consequence, onDelete, { deleting = false })
     }
 
     val valid = MomentDate.isValid(year.toIntOrNull() ?: 0, month.toIntOrNull(), day.toIntOrNull(), season)
@@ -71,8 +64,7 @@ fun MomentPanel(friend: Friend, friends: List<Friend>, initial: Moment?, onSave:
     BottomPanel(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.moment_title), Modifier.weight(1f).semantics { heading() }, style = title(22.sp))
-            // On the sheets of others too, it deserves a question.
-            if (initial != null) RoundButton(Glyph.BIN, stringResource(R.string.delete_moment), { if (before.isEmpty()) onDelete() else deleting = true })
+            if (initial != null) RoundButton(Glyph.BIN, stringResource(R.string.delete_moment), { deleting = true })
             RoundButton(Glyph.CLOSE, stringResource(R.string.close), onClose)
         }
         PlainField(

@@ -6,7 +6,7 @@ Una mascota tiene su propia ficha, en la lista con tus amigos: perro, gato, cone
 
 ## Dibujarla
 
-En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre arriba y elige el animal, las orejas, el pelaje, los ojos, la boca, el accesorio y el tamaño. El **dado** propone una al azar, la **flecha** deshace.
+En **Amigos**, toca **+** y luego **Una mascota**. Escribe su nombre, su raza y su cumpleaños, toca **Dibujar** y elige el animal, las orejas, el pelaje, los ojos, la boca, el accesorio y el tamaño. El **dado** propone una al azar, la **flecha** deshace.
 
 ## Con quién vive, y su familia
 
@@ -27,7 +27,7 @@ Si vive contigo, crea primero [tu ficha](settings.md#mi-ficha) y luego elige **Y
 - **Fechas**: [los momentos vividos juntos](sheet.md#fechas-importantes).
 - **Contacto**: el número del veterinario, con **Llamar**.
 
-Su raza y su cumpleaños están tras el botón a la izquierda de **Dibujar**. Su signo del zodiaco aparece debajo del cumpleaños.
+Su nombre, su raza y su cumpleaños se cambian con el botón a la izquierda de **Dibujar**. Su signo del zodiaco aparece debajo del cumpleaños.
 
 ## Encontrarla
 

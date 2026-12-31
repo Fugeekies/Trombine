@@ -77,6 +77,10 @@
     <string name="year">Año</string>
     <string name="birthday_help">El año es opcional.</string>
     <string name="birthday_invalid">Esta fecha no existe.</string>
+    <string name="abandon_title">¿Descartar esta ficha?</string>
+    <string name="abandon_text">Se perderá lo que has escrito y dibujado.</string>
+    <string name="abandon">Descartar</string>
+    <string name="keep_going">Continuar</string>
     <string name="delete_friend">Eliminar esta ficha</string>
     <string name="delete_friend_title">¿Eliminar la ficha «%s»?</string>
     <string name="delete_friend_text">El dibujo y todo lo que has anotado se borrarán del teléfono. Es definitivo.</string>
@@ -118,6 +122,7 @@
     <string name="moment_with">Con %s</string>
     <string name="delete_moment">Eliminar esta fecha</string>
     <string name="delete_moment_title">¿Eliminar esta fecha?</string>
+    <string name="delete_moment_alone">Es definitivo.</string>
     <string name="delete_moment_text">Está compartida con %s: desaparecerá de todas las fichas.</string>
     <string name="moment_date">%1$s de %2$d</string>
     <string name="season_spring">primavera</string>
@@ -134,7 +139,9 @@
     </plurals>
     <string name="add_link">Añadir un vínculo</string>
     <string name="edit_link">Editar el vínculo con %s</string>
-    <string name="delete_link">Eliminar este vínculo</string>
+    <string name="delete_link">Eliminar el vínculo con %s</string>
+    <string name="delete_link_title">¿Eliminar el vínculo con %s?</string>
+    <string name="delete_link_text">Todo lo que une estas dos fichas se borrará. Las fichas se conservan.</string>
     <string name="open_sheet">Abrir la ficha</string>
     <string name="link_choose">¿Un vínculo con quién?</string>
     <string name="link_question">¿Quién es %1$s para %2$s?</string>

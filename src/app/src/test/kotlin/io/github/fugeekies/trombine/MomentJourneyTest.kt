@@ -82,19 +82,23 @@ class MomentJourneyTest {
         assertEquals(4, tops.distinct().size)
     }
 
-    @Test fun `a date of a single sheet is deleted at once, from its folder`() {
+    @Test fun `a date of a single sheet is deleted from its folder, after a question`() {
         start(FRIENDS.withMoment(Moment("m", "Premier marathon", MomentDate(2024)), listOf("ines")), "ines", folders = true)
         text("Premier marathon").performScrollTo().performClick()
         text("2024").performClick()
         button("Supprimer cette date").performClick()
+        text("C’est définitif.").assertIsDisplayed()
+        assertEquals(1, moments("ines").size)
+        text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(FRIENDS, repository.saved)
         text("Ajouter une date").assertIsDisplayed()
     }
 
     @Test fun `deleting a sheet keeps the memories of the others`() {
-        start(WITH_DATES, null)
-        compose.runOnIdle { model.delete("ines") }
+        start(WITH_DATES, "ines")
+        button("Supprimer cette fiche").performClick()
+        text("Supprimer").performClick()
         compose.waitForIdle()
         assertEquals(listOf("corsica"), moments("biscotte").map { it.id })
         assertEquals(listOf("malo", "awa", "biscotte"), repository.saved.sharing("corsica").map { it.id })
@@ -152,5 +156,20 @@ class MomentJourneyTest {
         text("Enregistrer").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(listOf("Permis de conduire", "Diplôme", "Croisière"), moments("me").inOrder().map { it.title })
+    }
+
+    @Test fun `a new identity or drawing keeps the dates`() {
+        start(WITH_DATES, "malo")
+        val before = moments("malo")
+        button("Modifier l’identité").performClick()
+        button("Surnom").performTextReplacement("Grand Malo")
+        text("Enregistrer").performClick()
+        text("Dessiner").performClick()
+        button("Au hasard").performClick()
+        text("Terminé").performClick()
+        compose.waitForIdle()
+        assertEquals("Grand Malo", repository.saved.single { it.id == "malo" }.nickname)
+        assertEquals(2, before.size)
+        assertEquals(before, moments("malo"))
     }
 }

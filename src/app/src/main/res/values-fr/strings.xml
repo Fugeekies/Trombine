@@ -77,6 +77,10 @@
     <string name="year">Année</string>
     <string name="birthday_help">L’année est facultative.</string>
     <string name="birthday_invalid">Cette date n’existe pas.</string>
+    <string name="abandon_title">Abandonner cette fiche ?</string>
+    <string name="abandon_text">Ce que tu as écrit et dessiné sera perdu.</string>
+    <string name="abandon">Abandonner</string>
+    <string name="keep_going">Continuer</string>
     <string name="delete_friend">Supprimer cette fiche</string>
     <string name="delete_friend_title">Supprimer la fiche « %s » ?</string>
     <string name="delete_friend_text">Son dessin et tout ce que tu as noté seront effacés du téléphone. C’est définitif.</string>
@@ -118,6 +122,7 @@
     <string name="moment_with">Avec %s</string>
     <string name="delete_moment">Supprimer cette date</string>
     <string name="delete_moment_title">Supprimer cette date ?</string>
+    <string name="delete_moment_alone">C’est définitif.</string>
     <string name="delete_moment_text">Elle est partagée avec %s : elle disparaîtra de toutes les fiches.</string>
     <string name="moment_date">%1$s %2$d</string>
     <string name="season_spring">printemps</string>
@@ -134,7 +139,9 @@
     </plurals>
     <string name="add_link">Ajouter un lien</string>
     <string name="edit_link">Modifier le lien avec %s</string>
-    <string name="delete_link">Supprimer ce lien</string>
+    <string name="delete_link">Supprimer le lien avec %s</string>
+    <string name="delete_link_title">Supprimer le lien avec %s ?</string>
+    <string name="delete_link_text">Tout ce qui relie ces deux fiches sera effacé. Les fiches elles-mêmes sont gardées.</string>
     <string name="open_sheet">Ouvrir la fiche</string>
     <string name="link_choose">Un lien avec qui ?</string>
     <string name="link_question">Qui est %1$s pour %2$s ?</string>

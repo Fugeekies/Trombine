@@ -6,7 +6,7 @@ Ein Tier hat ein eigenes Profil, in der Liste mit deinen Freunden: Hund, Katze, 
 
 ## Zeichnen
 
-Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib oben den Namen und wähle dann Tier, Ohren, Fell, Augen, Mund, Accessoire und Größe. Der **Würfel** schlägt eines zufällig vor, der **Pfeil** macht rückgängig.
+Tippe unter **Freunde** auf **+**, dann auf **Ein Tier**. Schreib Name, Rasse und Geburtstag auf, tippe auf **Zeichnen** und wähle dann Tier, Ohren, Fell, Augen, Mund, Accessoire und Größe. Der **Würfel** schlägt eines zufällig vor, der **Pfeil** macht rückgängig.
 
 ## Bei wem es lebt, und seine Familie
 
@@ -27,7 +27,7 @@ Lebt es bei dir, erstelle zuerst [dein Profil](settings.md#mein-profil) und wäh
 - **Momente**: [was ihr zusammen erlebt habt](sheet.md#wichtige-momente).
 - **Kontakt**: die Nummer der Tierarztpraxis, mit **Anrufen**.
 
-Rasse und Geburtstag stehen hinter dem Knopf links von **Zeichnen**. Das Sternzeichen erscheint unter dem Geburtstag.
+Name, Rasse und Geburtstag änderst du mit dem Knopf links von **Zeichnen**. Das Sternzeichen erscheint unter dem Geburtstag.
 
 ## Wiederfinden
 

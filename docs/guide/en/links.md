@@ -11,7 +11,7 @@ Two friends can have one family link and one relationship link. The link appears
 
 [Pets](pets.md) have the same links, with your friends or with each other. Between a pet and a person, you can also note that they live together.
 
-Then tap the links button to see the list, open the profile of someone close, or edit and delete a link.
+Then tap the links button to see the list and open the profile of someone close. The pencil edits a link. The bin deletes it from both profiles, after you confirm.
 
 ## Link yourself
 

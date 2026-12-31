@@ -11,7 +11,7 @@ Zwei Freunde können eine familiäre Verbindung und eine Beziehung haben. Die Ve
 
 [Tiere](pets.md) haben dieselben Verbindungen, mit deinen Freunden oder untereinander. Zwischen einem Tier und einer Person kannst du auch notieren, dass sie zusammenleben.
 
-Tippe danach auf die Schaltfläche mit den Verbindungen, um die Liste zu sehen, ein verbundenes Profil zu öffnen oder eine Verbindung zu ändern oder zu löschen.
+Tippe danach auf die Schaltfläche mit den Verbindungen, um die Liste zu sehen und ein verbundenes Profil zu öffnen. Mit dem Stift änderst du eine Verbindung. Mit dem Papierkorb löschst du sie nach einer Bestätigung aus beiden Profilen.
 
 ## Dich selbst verbinden
 

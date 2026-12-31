@@ -129,6 +129,10 @@ class TranslatedScreensTest(private val language: String) {
         compose.onNodeWithContentDescription(text(R.string.close)).performClick()
         model.openFriend("ines")
         shoot("sheet-with-pet")
+        val links = RuntimeEnvironment.getApplication().createConfigurationContext(RuntimeEnvironment.getApplication().resources.configuration).resources.getQuantityString(R.plurals.links, 4, 4)
+        compose.onNodeWithText(links).performClick()
+        shoot("links-list")
+        compose.onNodeWithContentDescription(text(R.string.close)).performClick()
         model.link("popcorn", "yasmine", emptyList())
         model.openFriend("popcorn")
         shoot("pet-no-link")
@@ -162,6 +166,11 @@ class TranslatedScreensTest(private val language: String) {
         compose.waitForIdle()
         compose.onNodeWithContentDescription(text(R.string.add)).performClick()
         shoot("new-sheet")
+        tap(R.string.add_person)
+        shoot("new-friend")
+        model.back()
+        model.create(pet = true)
+        shoot("new-pet")
         assertEquals(emptyList<String>(), cut)
     }
 

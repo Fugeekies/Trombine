@@ -11,7 +11,7 @@ Dos amigos pueden tener un vínculo de familia y uno de relación. El vínculo a
 
 Las [mascotas](pets.md) tienen los mismos vínculos, con tus amigos o entre ellas. Entre una mascota y una persona, también puedes anotar que viven juntas.
 
-Toca después el botón de los vínculos para ver la lista, abrir la ficha de alguien cercano, o editar y eliminar un vínculo.
+Toca después el botón de los vínculos para ver la lista y abrir la ficha de alguien cercano. El lápiz edita un vínculo. La papelera lo elimina de las dos fichas, después de confirmar.
 
 ## Relacionarte con tus amigos
 

@@ -7,7 +7,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,13 +68,24 @@ fun LinksPill(friend: Friend, friends: List<Friend>, onClick: () -> Unit, modifi
 private fun Friend.linkedFriends(friends: List<Friend>): List<Friend> =
     links.sortedBy { it.kind }.map { it.friendId }.distinct().mapNotNull { id -> friends.find { it.id == id } }
 
-/** The friends linked to [friend]: a touch opens their sheet, the pen changes the link. */
+/** The friends linked to [friend]: a touch opens their sheet, the pen changes the link and the bin deletes it from both sheets. */
 @Composable
 fun LinksPanel(
-    friend: Friend, friends: List<Friend>, onOpen: (String) -> Unit, onEdit: (String) -> Unit, onAdd: () -> Unit, onClose: () -> Unit,
-    modifier: Modifier = Modifier,
+    friend: Friend, friends: List<Friend>, onOpen: (String) -> Unit, onEdit: (String) -> Unit, onDelete: (String) -> Unit, onAdd: () -> Unit,
+    onClose: () -> Unit, modifier: Modifier = Modifier,
 ) {
     val resources = LocalResources.current
+    var deletingId by rememberSaveable { mutableStateOf<String?>(null) }
+    friends.find { it.id == deletingId }?.let { other ->
+        DeleteDialog(
+            stringResource(R.string.delete_link_title, other.displayName(resources)), stringResource(R.string.delete_link_text),
+            onDelete = {
+                deletingId = null
+                onDelete(other.id)
+            },
+            onClose = { deletingId = null },
+        )
+    }
     BottomPanel(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.links_title), Modifier.weight(1f).semantics { heading() }, style = title(24.sp))
@@ -90,14 +102,14 @@ fun LinksPanel(
             ) {
                 Avatar(other.portrait, AvatarCrop.BUST, Modifier.align(Alignment.Bottom).size(56.dp, 58.dp))
                 Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                    Text(name, style = title(17.sp))
+                    // One line per word at most: a long name gets smaller rather than broken.
+                    Text(name, style = title(17.sp), maxLines = name.split(' ').size, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(11.sp, 17.sp, .5.sp))
                     Text(links.sortedBy { it.kind }.joinToString(", ") { resources.getString(it.kind.label()) }.asSentence(resources.getString(R.string.language_tag)), fontSize = 15.sp)
                 }
-                Box(
-                    Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button) { onEdit(id) }
-                        .semantics { contentDescription = resources.getString(R.string.edit_link, name) },
-                    Alignment.Center,
-                ) { GlyphIcon(Glyph.PEN, 18.dp) }
+                Row {
+                    LinkButton(Glyph.PEN, stringResource(R.string.edit_link, name)) { onEdit(id) }
+                    LinkButton(Glyph.BIN, stringResource(R.string.delete_link, name)) { deletingId = id }
+                }
             }
         }
         Row(
@@ -109,6 +121,14 @@ fun LinksPanel(
             Text(stringResource(R.string.add_link), fontWeight = FontWeight.SemiBold)
         }
     }
+}
+
+@Composable
+private fun LinkButton(glyph: Glyph, description: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = description },
+        Alignment.Center,
+    ) { GlyphIcon(glyph, 18.dp) }
 }
 
 /** "Frère ou sœur, amis très proches" reads better with a single capital, but German nouns keep theirs. */

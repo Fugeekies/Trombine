@@ -24,10 +24,14 @@ Abre un grupo y toca **Anotar un detalle**. Toca una nota para editarla, cambiar
 
 En **Fechas**, toca **Añadir una fecha**. Escribe qué pasó y el año: el día, el mes o una estación son opcionales. «Verano de 2019» basta. Las fechas van de la más antigua a la más reciente; un invierno cuenta a partir de diciembre de su año.
 
-En **¿Con quién?**, elige a los otros amigos o animales, o **Yo** si has creado [tu ficha](settings.md). La fecha se anota una sola vez y aparece en cada una de sus fichas, y un cambio se ve en todas. Para quitarla de una sola ficha, ábrela desde otra y desmarca a ese amigo. La **papelera** la elimina de todas las fichas. Si eliminas una ficha, las demás conservan la fecha.
+En **¿Con quién?**, elige a los otros amigos o animales, o **Yo** si has creado [tu ficha](settings.md). La fecha se anota una sola vez y aparece en cada una de sus fichas, y un cambio se ve en todas. Para quitarla de una sola ficha, ábrela desde otra y desmarca a ese amigo. La **papelera** la elimina de todas las fichas, tras una confirmación. Si eliminas una ficha, las demás conservan la fecha.
 
 Estas fechas no tienen aviso.
 
 ## Nombre, apodo y cumpleaños
 
-Toca el botón a la izquierda de **Dibujar**. El año de nacimiento es opcional: sin él, no se muestra la edad. El signo del zodiaco aparece solo, debajo del cumpleaños. **Eliminar esta ficha** está en el mismo sitio, y es definitivo.
+Toca el botón a la izquierda de **Dibujar**. El año de nacimiento es opcional: sin él, no se muestra la edad. El signo del zodiaco aparece solo, debajo del cumpleaños.
+
+## Eliminar una ficha
+
+Toca la papelera en la parte superior de la ficha y confirma. Es definitivo.

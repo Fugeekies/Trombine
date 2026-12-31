@@ -4,7 +4,7 @@
 
 ## Mi ficha
 
-Arriba en **Ajustes**, toca **Mi ficha** para dibujarte. Funciona como la de un amigo: cumpleaños, vínculos, gustos, tallas… Después puedes [relacionarte con tus amigos](links.md) y con [tus mascotas](pets.md).
+Arriba en **Ajustes**, toca **Mi ficha**, escribe tu nombre y luego dibújate. Funciona como la de un amigo: cumpleaños, vínculos, gustos, tallas… Después puedes [relacionarte con tus amigos](links.md) y con [tus mascotas](pets.md).
 
 Solo hay una. No aparece en la lista, la búsqueda, los regalos ni los avisos, pero sí está en la copia de seguridad.
 

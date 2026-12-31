@@ -75,6 +75,10 @@
     <string name="year">Jahr</string>
     <string name="birthday_help">Das Jahr ist freiwillig.</string>
     <string name="birthday_invalid">Dieses Datum gibt es nicht.</string>
+    <string name="abandon_title">Dieses Profil verwerfen?</string>
+    <string name="abandon_text">Was du geschrieben und gezeichnet hast, geht verloren.</string>
+    <string name="abandon">Verwerfen</string>
+    <string name="keep_going">Weitermachen</string>
     <string name="delete_friend">Dieses Profil löschen</string>
     <string name="delete_friend_title">Profil „%s“ löschen?</string>
     <string name="delete_friend_text">Die Zeichnung und alle deine Notizen werden vom Handy gelöscht. Das ist endgültig.</string>
@@ -116,6 +120,7 @@
     <string name="moment_with">Mit %s</string>
     <string name="delete_moment">Diesen Moment löschen</string>
     <string name="delete_moment_title">Diesen Moment löschen?</string>
+    <string name="delete_moment_alone">Das ist endgültig.</string>
     <string name="delete_moment_text">Er ist mit %s geteilt und verschwindet aus allen Profilen.</string>
     <string name="moment_date">%1$s %2$d</string>
     <string name="season_spring">Frühling</string>
@@ -131,7 +136,9 @@
     </plurals>
     <string name="add_link">Verbindung hinzufügen</string>
     <string name="edit_link">Verbindung mit %s ändern</string>
-    <string name="delete_link">Diese Verbindung löschen</string>
+    <string name="delete_link">Verbindung mit %s löschen</string>
+    <string name="delete_link_title">Verbindung mit %s löschen?</string>
+    <string name="delete_link_text">Alles, was diese beiden Profile verbindet, wird gelöscht. Die Profile selbst bleiben erhalten.</string>
     <string name="open_sheet">Profil öffnen</string>
     <string name="link_choose">Eine Verbindung mit wem?</string>
     <string name="link_question">Wer ist %1$s für %2$s?</string>

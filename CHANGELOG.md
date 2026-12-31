@@ -28,4 +28,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les v
 
 ### Changed
 
+- Supprimer est plus simple : une poubelle sur chaque lien de la liste, et une autre en haut de la fiche. Une confirmation est demandée dans les deux cas.
+- Créer une fiche se fait en deux étapes : d'abord le prénom, le surnom et l'anniversaire (nom, race et anniversaire pour un animal), ensuite le dessin. L'éditeur n'a plus de champ pour le nom. Abandonner une fiche commencée demande confirmation.
 - Les cheveux, les yeux et la taille ne sont plus écrits à côté du personnage. La recherche les trouve toujours.
+
+### Fixed
+
+- Deux animaux peuvent être reliés même quand aucune fiche n'est celle d'une personne : le bouton des liens restait caché.
